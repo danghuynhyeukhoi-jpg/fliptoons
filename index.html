@@ -1042,15 +1042,69 @@
       display: none !important;
     }
 
-    /* Mobile Opponents & Log Tabs */
+    /* Mobile Opponents (1-column full-width scrollable boards — zero second tap!) & Log Tabs */
     body.mobile-mode #opponents-list {
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 8px;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
     }
-    @media (min-width: 420px) {
-      body.mobile-mode #opponents-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    body.mobile-mode #opponents-section .opp-click-hint {
+      display: none !important;
+    }
+    .mobile-opp-board-vp {
+      position: relative;
+      width: 100%;
+      overflow: visible;
+    }
+    .mobile-opp-board-inner {
+      width: 540px;
+      transform-origin: top left;
+      will-change: transform;
+    }
+    /* Voice Call Room Bar & Floating Pill */
+    .call-eq-bar {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .call-eq-bar span {
+      width: 2.5px;
+      border-radius: 2px;
+      background: #10b981;
+      height: 4px;
+      transition: height 0.12s ease;
+    }
+    .call-speaking .call-eq-bar span:nth-child(1) { animation: callEq 0.45s ease-in-out infinite alternate; }
+    .call-speaking .call-eq-bar span:nth-child(2) { animation: callEq 0.35s ease-in-out 0.12s infinite alternate; }
+    .call-speaking .call-eq-bar span:nth-child(3) { animation: callEq 0.5s ease-in-out 0.2s infinite alternate; }
+    @keyframes callEq {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+    .call-avatar-chip.call-speaking {
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.28);
+      background: #ecfdf5 !important;
+    }
+    #floating-call-pill {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
+      border: 1.5px solid rgba(16, 185, 129, 0.65);
+    }
+    body.mobile-mode #floating-call-pill {
+      bottom: 72px;
+      right: 10px;
     }
     body.mobile-mode #log-section {
       position: static !important;
@@ -2214,7 +2268,7 @@
         <!-- Compact Opponents Panel -->
         <div id="opponents-section" class="toon-panel rounded-2xl p-2 shrink-0 flex flex-col">
           <div class="flex items-center justify-between mb-1 shrink-0">
-            <h2 class="font-cartoon text-sm text-[#2c3540] tracking-wide">Đối thủ <span class="text-[10.5px] font-sans font-normal text-slate-400">(bấm để soi)</span></h2>
+            <h2 class="font-cartoon text-sm text-[#2c3540] tracking-wide">Đối thủ <span class="opp-click-hint text-[10.5px] font-sans font-normal text-slate-400">(bấm để soi)</span></h2>
             <span id="mode-tag" class="text-[10px] font-bold text-[#1c6fa0] bg-[#e9f5fc] px-2 py-0.5 rounded-full">Lưới 3×2</span>
           </div>
           <div id="opponents-list" class="grid grid-cols-2 gap-1.5">
@@ -2233,6 +2287,33 @@
               <button id="btn-close-log-drawer" type="button" class="px-2 py-0.5 rounded-md bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-600 text-xs font-bold border border-[#e2dcd0]">Đóng</button>
             </div>
           </div>
+          <!-- Voice Call Room Bar (Chat Call Mode) -->
+          <div id="voice-call-bar" class="shrink-0 mb-2 p-2 rounded-xl bg-gradient-to-r from-emerald-50/90 to-sky-50/80 border border-emerald-200/90 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="call-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                <span class="text-[11px] font-extrabold text-slate-800 truncate">Phòng Call</span>
+                <span id="call-timer-text" class="hidden text-[10px] font-mono font-bold text-emerald-700 bg-white/90 px-1.5 py-0.5 rounded-md border border-emerald-200">00:00</span>
+              </div>
+              <button id="btn-toggle-call" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition whitespace-nowrap">📞 Tham gia Call</button>
+            </div>
+            <div id="call-active-panel" class="hidden flex flex-col gap-1.5 pt-1 border-t border-emerald-200/70">
+              <div id="call-participants" class="flex flex-wrap items-center gap-1.5"></div>
+              <div class="flex items-center justify-between gap-1 flex-wrap">
+                <div class="flex items-center gap-1">
+                  <button id="btn-call-mic" type="button" class="px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-300 text-slate-700 text-[10.5px] font-bold">🎙️ Bật Mic</button>
+                  <button id="btn-call-deafen" type="button" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-[10.5px] font-bold">🔊 Loa: Bật</button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-call-react="😂" data-call-sfx="laugh" class="w-6 h-6 rounded-lg bg-white hover:bg-amber-50 border border-slate-200 text-xs flex items-center justify-center" title="Cười lớn">😂</button>
+                  <button type="button" data-call-react="👏" data-call-sfx="clap" class="w-6 h-6 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-xs flex items-center justify-center" title="Vỗ tay">👏</button>
+                  <button type="button" data-call-react="🔥" data-call-sfx="fire" class="w-6 h-6 rounded-lg bg-white hover:bg-orange-50 border border-slate-200 text-xs flex items-center justify-center" title="Quá cháy!">🔥</button>
+                  <button type="button" data-call-react="😱" data-call-sfx="gasp" class="w-6 h-6 rounded-lg bg-white hover:bg-sky-50 border border-slate-200 text-xs flex items-center justify-center" title="Giật mình">😱</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div id="action-log" class="flex-1 overflow-y-auto space-y-1.5 text-xs pr-1">
             <!-- Logs -->
           </div>
@@ -5802,6 +5883,25 @@
       return slot;
     }
 
+    function fitMobileOpponentBoards() {
+      if (!document.body.classList.contains('mobile-mode')) return;
+      document.querySelectorAll('.mobile-opp-board-vp').forEach(vp => {
+        const inner = vp.querySelector('.mobile-opp-board-inner');
+        if (!inner) return;
+        inner.style.transform = 'none';
+        vp.style.height = 'auto';
+        const availW = vp.clientWidth;
+        const natW = inner.offsetWidth || 540;
+        const natH = inner.offsetHeight;
+        if (availW > 60 && natW > 0 && natH > 0) {
+          const s = Math.min(1, availW / natW);
+          const offsetX = Math.max(0, (availW - natW * s) / 2);
+          inner.style.transform = `translateX(${offsetX.toFixed(1)}px) scale(${s.toFixed(4)})`;
+          vp.style.height = `${Math.ceil(natH * s) + 6}px`;
+        }
+      });
+    }
+
     function renderOpponents() {
       const list = $('opponents-list');
       list.innerHTML = '';
@@ -5812,9 +5912,82 @@
         return;
       }
       const vp = getViewedPlayer();
+      const isMobFull = document.body.classList.contains('mobile-mode');
+      const botPalette = ['#edf6fc', '#f3eefc', '#edf9f2', '#fef3ea', '#fdf0f5'];
+
       for (const p of state.players) {
         if (p.id === vp.id) continue;
         const isActive = state.phase === 'MARKET_TURN' && state.activeMarketIdx === p.id;
+        const isRoundLeader = Array.isArray(state.roundLeaderIds) && state.roundLeaderIds.includes(p.id) && (state.roundLeaderScore || 0) > 0;
+        const isSpeaking = activeSpeakerNames.has(p.name);
+        const isMutedPeer = mutedPeerNames.has(p.name);
+        const botBg = p.boardColor || botPalette[p.id % botPalette.length];
+
+        if (isMobFull) {
+          // MOBILE MODE: Show FULL proportional 3x2 / 3x3 board directly — just scroll up/down, no second tap!
+          const cardWrap = document.createElement('div');
+          cardWrap.dataset.opponentId = String(p.id);
+          cardWrap.style.backgroundColor = isActive ? '#fff3e6' : botBg;
+          cardWrap.className = `w-full text-left p-2.5 rounded-2xl border-2 transition ${isActive ? 'border-[#e87d2e] shadow-md' : 'border-[#e2dcd0]'} ${isSpeaking ? 'speaking-ring' : ''}`;
+
+          const slotsHTML = [];
+          for (let r = 0; r < p.grid.rows; r++) {
+            for (let c = 0; c < p.grid.cols; c++) {
+              const st = p.grid.cells[`${r},${c}`] || [];
+              if (st.length === 0) {
+                slotsHTML.push(`<div class="empty-slot-placeholder rounded-xl border-2 border-dashed border-slate-300/80 bg-white/40 flex items-center justify-center text-xs font-bold text-slate-400">Ô ${r * p.grid.cols + c + 1}</div>`);
+              } else {
+                const top = st[st.length - 1];
+                const info = p.lastFameBreakdown ? p.lastFameBreakdown[top.uid] : null;
+                const peekBars = st.slice(0, -1).map(sc => {
+                  const sDef = CARD_DEFS[sc.defId];
+                  const label = sc.isFaceDown ? 'ÚP MẶT' : `R${sDef.rank} · ${sDef.vi || sDef.name}`;
+                  return `<div class="stack-peek-bar mb-0.5" style="background:${sc.isFaceDown ? '#475569' : sDef.bg}"><span>${label}</span></div>`;
+                }).join('');
+                slotsHTML.push(`<div class="flex flex-col">${peekBars}<div data-opp-card-uid="${top.uid}">${renderCardHTML(top, { showScoreTag: info ? info.total : null })}</div></div>`);
+              }
+            }
+          }
+
+          cardWrap.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-cartoon text-base text-[#2c3540]">${p.name}</span>
+                ${isRoundLeader ? '<span class="text-[9.5px] px-2 py-0.5 rounded-full font-extrabold round-leader-crown">Nhất vòng</span>' : ''}
+                ${state.firstPlayerIdx === p.id ? `<img src="${FIRST_PLAYER_IMG}" alt="Đi trước" class="h-4 w-auto rounded-[3px] shadow-sm border border-slate-300" />` : ''}
+                ${state.criticsChoiceOwner === p.id ? '<span class="text-[9.5px] bg-[#fdf0e6] text-[#e87d2e] px-1.5 py-0.5 rounded-full font-bold">+3🪙 Phê Bình</span>' : ''}
+                ${(!p.isBot && onlineState.connected) ? `<button type="button" class="peer-mute-btn px-1.5 py-0.5 rounded bg-white/85 border border-slate-200 text-[10px]" data-peer-name="${p.name}">${isMutedPeer ? '🔇' : '🔊'}</button>` : ''}
+              </div>
+              <div class="flex items-center gap-2 text-xs shrink-0">
+                <span class="px-2 py-0.5 rounded-full bg-white/80 text-slate-600 font-bold text-[10.5px]">${countPlayerTotalCards(p)} lá · Loại ${p.dismissed.length}</span>
+                <span class="font-cartoon text-[#e87d2e] text-lg leading-none">${p.fame}🪙</span>
+              </div>
+            </div>
+            <div class="mobile-opp-board-vp">
+              <div class="mobile-opp-board-inner grid grid-cols-3 gap-2.5 items-start">${slotsHTML.join('')}</div>
+            </div>
+            <div class="mt-2">${buildSingleRowFameTrackHTML(p.fame || 0, state.config.targetFame, false)}</div>
+          `;
+          cardWrap.querySelectorAll('.peer-mute-btn').forEach(btn => {
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const pn = btn.dataset.peerName;
+              if (mutedPeerNames.has(pn)) mutedPeerNames.delete(pn);
+              else mutedPeerNames.add(pn);
+              renderOpponents();
+              showToast(mutedPeerNames.has(pn) ? `🔇 Đã tắt tiếng ${pn}.` : `🔊 Đã bật lại tiếng ${pn}.`);
+            });
+          });
+          // Attach mobile long-press guide to each opponent card
+          allGridEntries(p.grid).forEach(e => {
+            const el = cardWrap.querySelector(`[data-opp-card-uid="${e.card.uid}"]`);
+            if (el) attachCardLongHover(el, e.card, p.lastFameBreakdown ? p.lastFameBreakdown[e.card.uid] : null);
+          });
+          list.appendChild(cardWrap);
+          continue;
+        }
+
+        // DESKTOP MODE: Compact 2-col mini-card with click-to-inspect
         const miniDots = [];
         for (let r = 0; r < p.grid.rows; r++) {
           for (let c = 0; c < p.grid.cols; c++) {
@@ -5836,15 +6009,10 @@
           }
         }
 
-        const isRoundLeader = Array.isArray(state.roundLeaderIds) && state.roundLeaderIds.includes(p.id) && (state.roundLeaderScore || 0) > 0;
-        const isSpeaking = activeSpeakerNames.has(p.name);
-        const isMutedPeer = mutedPeerNames.has(p.name);
         const item = document.createElement('div');
         item.role = 'button';
         item.tabIndex = 0;
         item.dataset.opponentId = String(p.id);
-        const botPalette = ['#edf6fc', '#f3eefc', '#edf9f2', '#fef3ea', '#fdf0f5'];
-        const botBg = p.boardColor || botPalette[p.id % botPalette.length];
         item.style.backgroundColor = isActive ? '#fff3e6' : botBg;
         item.className = `w-full text-left p-2 rounded-xl border transition cursor-pointer ${isActive ? 'border-[#e87d2e]' : 'border-[#ebe5d9] hover:border-[#2b9bd8]'} ${isSpeaking ? 'speaking-ring' : ''}`;
         item.innerHTML = `
@@ -5880,6 +6048,10 @@
         });
         list.appendChild(item);
       }
+      if (isMobFull) {
+        fitMobileOpponentBoards();
+        requestAnimationFrame(fitMobileOpponentBoards);
+      }
     }
 
     function cleanLogEmoji(str) {
@@ -5899,11 +6071,21 @@
         sky: 'text-sky-700 font-semibold',
         slate: 'text-slate-700'
       };
-      box.innerHTML = state.logs.map(l => `
-        <div class="leading-snug border-b border-[#efeae0] pb-1.5 ${colorMap[l.tone] || 'text-slate-700'}">
-          <span class="text-[10px] font-mono text-slate-400 font-bold mr-1">[V${l.round}]</span>${cleanLogEmoji(l.msg)}
-        </div>
-      `).join('');
+      box.innerHTML = state.logs.map(l => {
+        if (l.summaryCard) {
+          return `
+            <div class="rounded-xl bg-[#faf8f3] border border-[#dfd8c8] p-2 leading-snug shadow-sm">
+              <div class="text-[11px] font-extrabold text-[#c25b12] mb-1">Tóm tắt Vòng ${l.round}</div>
+              <div class="text-[11px] text-slate-700 space-y-0.5">${l.msg}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="leading-snug border-b border-[#efeae0] pb-1.5 ${colorMap[l.tone] || 'text-slate-700'}">
+            <span class="text-[10px] font-mono text-slate-400 font-bold mr-1">[V${l.round}]</span>${cleanLogEmoji(l.msg)}
+          </div>
+        `;
+      }).join('');
       const countPill = $('log-count-pill');
       if (countPill) countPill.textContent = String(state.logs.length);
       const preview = $('log-latest-preview');
@@ -7027,6 +7209,19 @@
         return;
       }
 
+      const previewCard = state.market[marketIdx];
+      if (onlineState.connected && onlineState.started && onlineState.role === 'host') {
+        sendOnlineMsg({
+          type: 'MARKET_BUY_FX',
+          marketIdx,
+          buyerId: p0.id,
+          cardDefId: previewCard.defId,
+          price
+        });
+        if (p0.id !== onlineState.myIdx) {
+          await animateBotBuyCard(marketIdx, p0, previewCard, price, null);
+        }
+      }
       const [hired] = state.market.splice(marketIdx, 1);
       p0.fameSpent += price;
       p0.actionsLeft -= 1;
@@ -7311,6 +7506,16 @@
             const previewTarget = (previewDef.id === 'pig' || previewDef.id === 'bomber')
               ? (state.players.filter(p => p.id !== bot.id).sort((a, b) => b.fame - a.fame)[0] || bot)
               : null;
+            if (onlineState.connected && onlineState.started && onlineState.role === 'host') {
+              sendOnlineMsg({
+                type: 'MARKET_BUY_FX',
+                marketIdx: act.marketIdx,
+                buyerId: bot.id,
+                cardDefId: previewCard.defId,
+                price,
+                targetId: previewTarget ? previewTarget.id : null
+              });
+            }
             await animateBotBuyCard(act.marketIdx, bot, previewCard, price, previewTarget);
             const [hired] = state.market.splice(act.marketIdx, 1);
             bot.fameSpent += price;
@@ -7487,6 +7692,32 @@
           refillMarket(state);
           addLog('🔄 Loại 2 lá ngoài cùng của Thị trường và nạp bài mới.', 'slate');
         }
+      }
+
+      // Auto-summarize finished round scores & clear verbose per-action logs of this round
+      {
+        const finishedRound = state.round;
+        const ranked = [...state.players].sort((a, b) => (b.fame || 0) - (a.fame || 0));
+        const topFame = ranked[0]?.fame || 0;
+        const leaders = ranked.filter(p => (p.fame || 0) === topFame && topFame > 0).map(p => p.name);
+        const scoresLine = ranked.map((p, i) => {
+          const badge = (i === 0 && topFame > 0) ? ' <b>(Nhất)</b>' : '';
+          const critic = state.criticsChoiceOwner === p.id ? ' · Phê Bình +3🪙' : '';
+          return `<div><b>${p.name}</b>: <span class="text-[#e87d2e] font-bold">${p.fame || 0}🪙</span>${badge} <span class="text-slate-400">(${countPlayerTotalCards(p)} lá, loại ${p.dismissed.length}${critic})</span></div>`;
+        }).join('');
+        const leaderNote = leaders.length
+          ? `<div class="text-emerald-700 font-bold">Dẫn đầu: ${leaders.join(', ')} (${topFame}🪙)</div>`
+          : '';
+        // Remove all detailed logs from the finished round, keeping prior round summaries
+        state.logs = state.logs.filter(l => l.summaryCard && l.round !== finishedRound);
+        state.logs.unshift({
+          summaryCard: true,
+          round: finishedRound,
+          tone: 'amber',
+          msg: `${leaderNote}${scoresLine}`
+        });
+        if (state.logs.length > 30) state.logs.pop();
+        renderLogs();
       }
 
       // Cleanup: Return all grid cards to player decks
@@ -11603,6 +11834,41 @@
         return;
       }
 
+      if (msg.type === 'MARKET_BUY_FX' && state) {
+        const buyer = state.players.find(p => p.id === msg.buyerId);
+        const targetPl = (msg.targetId !== null && msg.targetId !== undefined) ? state.players.find(p => p.id === msg.targetId) : null;
+        if (buyer && msg.buyerId !== onlineState.myIdx) {
+          animateBotBuyCard(msg.marketIdx, buyer, { defId: msg.cardDefId }, msg.price, targetPl);
+        }
+        return;
+      }
+
+      if (msg.type === 'CALL_STATE') {
+        if (typeof voiceCallCtrl !== 'undefined') voiceCallCtrl.handleRemoteState(msg);
+        if (onlineState.role === 'host' && (onlineState.transport === 'webrtc' || onlineState.transport === 'peerjs')) {
+          const relayStr = JSON.stringify({ ...msg });
+          Object.values(onlineState.peers).forEach(p => {
+            if (!p || p.slotIdx === fromSlotIdx) return;
+            if (p.conn && p.conn.open) { try { p.conn.send(relayStr); } catch (e) {} }
+            else if (p.dc && p.dc.readyState === 'open') { try { p.dc.send(relayStr); } catch (e) {} }
+          });
+        }
+        return;
+      }
+
+      if (msg.type === 'CALL_REACT') {
+        if (typeof voiceCallCtrl !== 'undefined') voiceCallCtrl.handleRemoteReact(msg);
+        if (onlineState.role === 'host' && (onlineState.transport === 'webrtc' || onlineState.transport === 'peerjs')) {
+          const relayStr = JSON.stringify({ ...msg });
+          Object.values(onlineState.peers).forEach(p => {
+            if (!p || p.slotIdx === fromSlotIdx) return;
+            if (p.conn && p.conn.open) { try { p.conn.send(relayStr); } catch (e) {} }
+            else if (p.dc && p.dc.readyState === 'open') { try { p.dc.send(relayStr); } catch (e) {} }
+          });
+        }
+        return;
+      }
+
       if (msg.type === 'BET_PREDICT') {
         addLog(`🔮 <b>${msg.sender || 'Bạn chơi'}</b> cược ${msg.choice === 'high' ? '🔥 Ăn đậm (≥12🪙)' : '💀 Xịt rồi (<12🪙)'}!`, 'sky');
         return;
@@ -12792,8 +13058,185 @@
       btn.addEventListener('click', () => {
         activeMobileTab = btn.dataset.mtab;
         applyMobileTabVisibility();
+        if (activeMobileTab === 'opponents') {
+          renderOpponents();
+          requestAnimationFrame(fitMobileOpponentBoards);
+        } else if (activeMobileTab === 'board') {
+          requestAnimationFrame(fitBoardToViewport);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+    });
+
+    // === VOICE CALL ROOM CONTROLLER (Chat Call Mode — Works Offline with Bots & Live Online via WebRTC) ===
+    const voiceCallCtrl = {
+      inCall: false,
+      deafened: false,
+      startedAt: 0,
+      timerId: null,
+      botChatterId: null,
+      remoteMembers: new Map(), // name -> { muted: bool }
+      formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      },
+      async toggleJoin() {
+        if (this.inCall) {
+          this.leave();
+          return;
+        }
+        this.inCall = true;
+        this.startedAt = Date.now();
+        sfx.hire();
+        // Try enabling live microphone (gracefully stay in call as listener if permission denied/unavailable)
+        if (typeof micCtrl !== 'undefined' && !micCtrl.active) {
+          try { await micCtrl.toggle(); } catch (_) {}
+        }
+        this.timerId = setInterval(() => this.updateTimer(), 1000);
+        // Playful cartoon bot voice reactions during Solo/Bot call
+        this.botChatterId = setInterval(() => {
+          if (!this.inCall || this.deafened || !state) return;
+          const bots = state.players.filter(p => p.isBot);
+          if (!bots.length || Math.random() > 0.35) return;
+          const b = bots[Math.floor(Math.random() * bots.length)];
+          const lines = [
+            { e: '😄', t: 'Ván này căng đấy!', s: 'laugh' },
+            { e: '👀', t: 'Đừng cướp bài tôi nha!', s: 'gasp' },
+            { e: '🔥', t: 'Combo mượt quá!', s: 'clap' },
+            { e: '🐷', t: 'Cẩn thận con Heo đó!', s: 'oink' }
+          ];
+          const pick = lines[Math.floor(Math.random() * lines.length)];
+          this.flashParticipant(b.name);
+          spawnEmoteBubble(b.name, pick.e, pick.t, this.deafened ? null : pick.s);
+        }, 14000);
+        this.broadcastState();
+        this.renderUI();
+        showToast('📞 Đã tham gia Phòng Call!');
+      },
+      leave() {
+        this.inCall = false;
+        if (this.timerId) { clearInterval(this.timerId); this.timerId = null; }
+        if (this.botChatterId) { clearInterval(this.botChatterId); this.botChatterId = null; }
+        if (typeof micCtrl !== 'undefined' && micCtrl.active) micCtrl.stop();
+        this.broadcastState();
+        this.renderUI();
+        showToast('📵 Đã rời Phòng Call.');
+      },
+      async toggleMic() {
+        if (!this.inCall) return;
+        if (typeof micCtrl !== 'undefined') await micCtrl.toggle();
+        this.broadcastState();
+        this.renderUI();
+      },
+      toggleDeafen() {
+        this.deafened = !this.deafened;
+        this.renderUI();
+        showToast(this.deafened ? '🔈 Đã tắt loa Phòng Call.' : '🔊 Đã bật lại loa Phòng Call.');
+      },
+      sendReact(emoji, sfxKind) {
+        const myName = (onlineState && onlineState.connected && onlineState.localName) ? onlineState.localName : (getViewedPlayer()?.name || 'Bạn');
+        this.flashParticipant(myName);
+        spawnEmoteBubble(myName, emoji, '', this.deafened ? null : sfxKind);
+        if (onlineState && onlineState.connected) {
+          sendOnlineMsg({ type: 'CALL_REACT', sender: myName, emoji, sfxKind });
+        }
+      },
+      handleRemoteState(msg) {
+        if (!msg || !msg.sender) return;
+        if (msg.inCall) this.remoteMembers.set(msg.sender, { muted: Boolean(msg.muted) });
+        else this.remoteMembers.delete(msg.sender);
+        this.renderUI();
+      },
+      handleRemoteReact(msg) {
+        if (!msg || !msg.sender) return;
+        this.flashParticipant(msg.sender);
+        spawnEmoteBubble(msg.sender, msg.emoji || '🔥', '', this.deafened ? null : (msg.sfxKind || null));
+      },
+      flashParticipant(name) {
+        if (typeof flashSpeakerRing === 'function') flashSpeakerRing(name);
+        setTimeout(() => this.renderUI(), 30);
+        setTimeout(() => this.renderUI(), 2400);
+      },
+      broadcastState() {
+        if (!onlineState || !onlineState.connected) return;
+        const myName = onlineState.localName || 'Bạn';
+        const isMuted = !(typeof micCtrl !== 'undefined' && micCtrl.active);
+        sendOnlineMsg({ type: 'CALL_STATE', sender: myName, inCall: this.inCall, muted: isMuted });
+      },
+      updateTimer() {
+        if (!this.inCall) return;
+        const sec = Math.max(0, Math.floor((Date.now() - this.startedAt) / 1000));
+        const txt = this.formatTime(sec);
+        if ($('call-timer-text')) $('call-timer-text').textContent = txt;
+        if ($('floating-call-timer')) $('floating-call-timer').textContent = txt;
+      },
+      renderUI() {
+        const joinBtn = $('btn-toggle-call');
+        const dot = $('call-status-dot');
+        const timerEl = $('call-timer-text');
+        const activePanel = $('call-active-panel');
+        const micBtn = $('btn-call-mic');
+        const deafenBtn = $('btn-call-deafen');
+        const floatPill = $('floating-call-pill');
+        const floatMic = $('btn-float-call-mic');
+        const partBox = $('call-participants');
+        const micOn = Boolean(typeof micCtrl !== 'undefined' && micCtrl.active);
+
+        if (joinBtn) {
+          joinBtn.textContent = this.inCall ? '📵 Rời Call' : '📞 Tham gia Call';
+          joinBtn.className = this.inCall
+            ? 'px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-[11px] font-bold shadow-sm transition whitespace-nowrap'
+            : 'px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition whitespace-nowrap';
+        }
+        if (dot) dot.className = `w-2 h-2 rounded-full shrink-0 ${this.inCall ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`;
+        if (timerEl) timerEl.classList.toggle('hidden', !this.inCall);
+        if (activePanel) activePanel.classList.toggle('hidden', !this.inCall);
+        if (micBtn) {
+          micBtn.textContent = micOn ? '🎙️ Mic: Bật' : '🔇 Mic: Tắt';
+          micBtn.className = micOn
+            ? 'px-2 py-1 rounded-lg bg-emerald-100 border border-emerald-400 text-emerald-900 text-[10.5px] font-bold'
+            : 'px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 text-[10.5px] font-bold';
+        }
+        if (deafenBtn) {
+          deafenBtn.textContent = this.deafened ? '🔈 Loa: Tắt' : '🔊 Loa: Bật';
+        }
+        if (floatMic) floatMic.textContent = micOn ? '🎙️' : '🔇';
+        if (floatPill) {
+          const logDrawerClosed = $('log-section')?.classList.contains('log-drawer-closed') || (mobileMode && activeMobileTab !== 'log');
+          floatPill.classList.toggle('hidden', !(this.inCall && logDrawerClosed));
+        }
+        if (partBox && this.inCall) {
+          const members = [];
+          const myName = (onlineState && onlineState.connected && onlineState.localName) ? onlineState.localName : (getViewedPlayer()?.name || 'Bạn');
+          members.push({ name: myName, muted: !micOn, isMe: true });
+          if (onlineState && onlineState.connected) {
+            this.remoteMembers.forEach((info, nm) => {
+              if (nm !== myName) members.push({ name: nm, muted: info.muted, isMe: false });
+            });
+          } else if (state) {
+            state.players.filter(p => p.isBot).forEach(b => members.push({ name: b.name, muted: false, isBot: true }));
+          }
+          partBox.innerHTML = members.map(m => {
+            const speaking = activeSpeakerNames.has(m.name) || (m.isMe && micOn && !m.muted);
+            return `
+              <div class="call-avatar-chip inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10.5px] font-bold text-slate-700 ${speaking ? 'call-speaking' : ''}">
+                <span>${m.name}</span>
+                ${m.muted ? '<span class="text-[10px]">🔇</span>' : '<span class="call-eq-bar"><span></span><span></span><span></span></span>'}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    };
+
+    $('btn-toggle-call')?.addEventListener('click', () => voiceCallCtrl.toggleJoin());
+    $('btn-call-mic')?.addEventListener('click', () => voiceCallCtrl.toggleMic());
+    $('btn-call-deafen')?.addEventListener('click', () => voiceCallCtrl.toggleDeafen());
+    $('btn-float-call-mic')?.addEventListener('click', () => voiceCallCtrl.toggleMic());
+    $('btn-float-call-leave')?.addEventListener('click', () => voiceCallCtrl.leave());
+    document.querySelectorAll('[data-call-react]').forEach(btn => {
+      btn.addEventListener('click', () => voiceCallCtrl.sendReact(btn.dataset.callReact, btn.dataset.callSfx));
     });
 
     $('btn-mobile-quick-act').addEventListener('click', () => {
@@ -12926,7 +13369,10 @@
     $('btn-close-emotes')?.addEventListener('click', () => {
       $('emote-bar')?.classList.add('hidden');
     });
-    window.addEventListener('resize', () => requestAnimationFrame(fitBoardToViewport));
+    window.addEventListener('resize', () => {
+      requestAnimationFrame(fitBoardToViewport);
+      requestAnimationFrame(fitMobileOpponentBoards);
+    });
 
     // === LOG DRAWER, MORE TOOLS POPOVER & EMOTE POPOVER WIRING ===
     function toggleLogDrawer(forceOpen = null) {
@@ -12936,6 +13382,7 @@
       const shouldOpen = forceOpen === null ? drawer.classList.contains('log-drawer-closed') : Boolean(forceOpen);
       drawer.classList.toggle('log-drawer-closed', !shouldOpen);
       if (shouldOpen && dot) dot.classList.add('hidden');
+      if (typeof voiceCallCtrl !== 'undefined') voiceCallCtrl.renderUI();
     }
 
     $('btn-toggle-log')?.addEventListener('click', (e) => {
@@ -12981,6 +13428,14 @@
     // Keep stage clean on load (Tập chơi button is prominently available in the top bar)
   })();
   </script>
+  <!-- Floating Mini Voice Call Pill (shown when in Call while Log Drawer is closed) -->
+  <div id="floating-call-pill" class="hidden">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span id="floating-call-timer" class="text-[11px] font-mono font-bold">00:00</span>
+    <button id="btn-float-call-mic" type="button" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold" title="Bật/Tắt Mic">🎙️</button>
+    <button id="btn-float-call-leave" type="button" class="px-2 py-0.5 rounded-full bg-rose-500 hover:bg-rose-600 text-[11px] font-bold" title="Rời Call">📵</button>
+  </div>
+
   <div id="card-hover-backdrop" aria-hidden="true"></div>
   <div id="card-hover-popover" aria-hidden="true"></div>
 </body>

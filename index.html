@@ -234,6 +234,61 @@
       position: relative;
       z-index: 3;
     }
+    .demo-stack-initial {
+      display: none;
+      width: 100%;
+    }
+    .demo-stack-collapsed {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .demo-stack-wrap.is-pre-stack .demo-stack-initial {
+      display: block;
+    }
+    .demo-stack-wrap.is-pre-stack .demo-stack-collapsed {
+      display: none;
+    }
+    @keyframes demoPeekCollapse {
+      0% { opacity: 0; transform: translateY(14px) scaleY(1.45); }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+    .demo-peek-collapse {
+      animation: demoPeekCollapse 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    /* True 3D card flip for guide face-down cards */
+    .demo-flip-stage {
+      perspective: 750px;
+      width: 100%;
+    }
+    .demo-flip-inner {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+    .demo-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .demo-flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      width: 100%;
+    }
+    .demo-flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+    }
+    .demo-badge-delayed {
+      opacity: 0;
+      transform: scale(0.72);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .demo-badge-delayed.revealed {
+      opacity: 1;
+      transform: scale(1);
+    }
     .font-cartoon { font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif; }
     .font-serif-card { font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif; }
 
@@ -730,6 +785,428 @@
       color: #1c6fa0;
       border-color: #2b9bd8;
     }
+
+    /* === V3 INTERACTIVE FX & POLISH === */
+    @keyframes emoteFloatUp {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+      15% { transform: translate(-50%, -22px) scale(1.12); opacity: 1; }
+      80% { transform: translate(-50%, -110px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -165px) scale(0.92); opacity: 0; }
+    }
+    .emote-float-bubble {
+      position: fixed;
+      z-index: 95;
+      pointer-events: none;
+      animation: emoteFloatUp 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 8px 22px rgba(44, 53, 64, 0.22);
+    }
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--cx, 40px), var(--cy, 220px), 0) rotate(var(--cr, 520deg)); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      z-index: 98;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confettiFall 1.25s cubic-bezier(0.18, 0.72, 0.32, 1) forwards;
+    }
+    @keyframes stageShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px) rotate(-0.3deg); }
+      40% { transform: translateX(5px) rotate(0.3deg); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .stage-shake {
+      animation: stageShake 0.42s ease-in-out;
+    }
+    @keyframes ifBadgePop {
+      0% { transform: translate(-50%, 6px) scale(0.6); opacity: 0; }
+      25% { transform: translate(-50%, -16px) scale(1.12); opacity: 1; }
+      80% { transform: translate(-50%, -26px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -36px) scale(0.9); opacity: 0; }
+    }
+    .if-bonus-badge {
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      z-index: 45;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.55);
+      animation: ifBadgePop 1.35s ease-out forwards;
+    }
+    @keyframes perTickPop {
+      0% { transform: translate(-50%, 4px) scale(0.7); opacity: 0; }
+      30% { transform: translate(-50%, -12px) scale(1.18); opacity: 1; }
+      100% { transform: translate(-50%, -28px) scale(0.95); opacity: 0; }
+    }
+    .per-tick-float {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      z-index: 42;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      background: #0ea5e9;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 11px;
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.45);
+      animation: perTickPop 0.55s ease-out forwards;
+    }
+    .speaking-ring {
+      box-shadow: 0 0 0 3px #10b981, 0 0 14px rgba(16, 185, 129, 0.55) !important;
+      border-color: #10b981 !important;
+    }
+    .round-leader-crown {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+    }
+    .pastel-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pastel-swatch.selected {
+      border-color: #2b9bd8;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px #bae6fd;
+    }
+
+    /* === V4 COMBO, PER-TARGET, STACK, IMMUNE & RUN-AWAY ANIMATIONS === */
+    @keyframes perTargetGlowPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07); }
+      100% { transform: scale(1.03); }
+    }
+    .per-target-glow {
+      outline: 3px solid #10b981 !important;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.32), 0 10px 22px rgba(16, 185, 129, 0.35) !important;
+      background-color: #ecfdf5 !important;
+      animation: perTargetGlowPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 18 !important;
+    }
+    @keyframes perFlashAll {
+      0%, 100% { transform: scale(1.02); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.35); }
+      50% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.72), 0 0 24px rgba(16, 185, 129, 0.7); filter: brightness(1.12); }
+    }
+    .per-target-flash {
+      outline: 3px solid #f59e0b !important;
+      animation: perFlashAll 0.38s ease-in-out 2 !important;
+      z-index: 22 !important;
+    }
+    @keyframes perUnitRise {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.7); }
+      25% { opacity: 1; transform: translate(-50%, -10px) scale(1.15); }
+      85% { opacity: 1; transform: translate(-50%, -16px) scale(1.02); }
+      100% { opacity: 0; transform: translate(-50%, -24px) scale(0.95); }
+    }
+    .per-unit-pop {
+      position: absolute;
+      left: 50%;
+      top: -10px;
+      transform: translateX(-50%);
+      z-index: 65;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+      animation: perUnitRise 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .per-unit-pop.amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.45);
+    }
+    .per-unit-pop.sky {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+    .per-unit-pop.rose {
+      background: linear-gradient(135deg, #dc2626, #f43f5e);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+    }
+    @keyframes comboPopIn {
+      0% { opacity: 0; transform: scale(0.6) rotate(-6deg); }
+      55% { opacity: 1; transform: scale(1.16) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .combo-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      border: 2px solid #fef08a;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.42);
+      animation: comboPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .trash-counter-tray {
+      position: absolute;
+      left: 50%;
+      top: -46px;
+      transform: translateX(-50%);
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid #059669;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .trash-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 4px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.85rem;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .trash-chip.counted {
+      background: #d1fae5;
+      border-color: #10b981;
+      transform: scale(1.2);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+    @keyframes demoDealIn {
+      0% { opacity: 0; transform: translateY(-18px) scale(0.86) rotateY(70deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+    }
+    .demo-deal-in {
+      animation: demoDealIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes demoStackDrop {
+      0% { opacity: 0; transform: translate(34px, -42px) scale(1.16) rotate(9deg); box-shadow: 0 14px 24px rgba(0,0,0,0.28); }
+      65% { opacity: 1; transform: translate(-2px, 4px) scale(0.96) rotate(-2deg); }
+      85% { transform: translate(0, -3px) scale(1.04) rotate(0deg); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    }
+    .demo-stack-drop {
+      animation: demoStackDrop 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes demoImmuneShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-5px) rotate(-3deg); }
+      40% { transform: translateX(5px) rotate(3deg); }
+      60% { transform: translateX(-4px) rotate(-2deg); }
+      80% { transform: translateX(4px) rotate(2deg); }
+    }
+    .demo-immune-shake {
+      outline: 3px solid #2b9bd8 !important;
+      box-shadow: 0 0 0 5px rgba(43, 155, 216, 0.32) !important;
+      animation: demoImmuneShake 0.44s ease-in-out !important;
+    }
+    @keyframes cardRunAway {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      22% { opacity: 1; transform: translate(-8px, -6px) rotate(-7deg) scale(1.04); }
+      50% { opacity: 0.95; transform: translate(26px, -12px) rotate(10deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(110px, -28px) rotate(22deg) scale(0.68); }
+    }
+    .demo-run-away {
+      animation: cardRunAway 0.72s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+    }
+    .ghost-run-away {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      animation: cardRunAway 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .demo-action-tag {
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      z-index: 68;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.3);
+      pointer-events: none;
+      animation: comboPopIn 0.24s ease-out;
+    }
+
+    /* === V5 CHOREOGRAPHY, DISTINCT TRASH VS DECK TRAYS, ZONE GLOW & TEST MODE === */
+    .trash-counter-tray {
+      background: linear-gradient(180deg, #fff5f5, #ffe4e6) !important;
+      border: 2px dashed #e11d48 !important;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.22) !important;
+    }
+    .deck-counter-tray {
+      position: absolute;
+      left: 50%;
+      top: -54px;
+      transform: translateX(-50%);
+      z-index: 72;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border: 2px solid #93c5fd;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.35), 0 4px 0 #1e40af;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .mini-tray-card {
+      position: relative;
+      width: 28px;
+      height: 36px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: transform 0.28s, box-shadow 0.28s, outline 0.28s;
+      flex-shrink: 0;
+    }
+    .mini-tray-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mini-tray-card.counted {
+      transform: scale(1.26) translateY(-4px);
+      outline: 2.5px solid #10b981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.7);
+      z-index: 5;
+    }
+    .deck-mini-back {
+      position: relative;
+      width: 26px;
+      height: 34px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #38bdf8, #1d4ed8);
+      border: 1.5px solid #e0f2fe;
+      box-shadow: 2px 2px 0 rgba(15, 23, 42, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffffff;
+      transition: transform 0.28s, box-shadow 0.28s;
+      flex-shrink: 0;
+    }
+    .deck-mini-back.counted {
+      transform: scale(1.24) translateY(-4px);
+      background: linear-gradient(145deg, #34d399, #059669);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.75);
+    }
+    @keyframes zoneBgPulse {
+      0%   { opacity: 0.78; box-shadow: 0 0 16px rgba(245, 158, 11, 0.28), inset 0 0 14px rgba(254, 243, 199, 0.65); }
+      100% { opacity: 1;    box-shadow: 0 0 28px rgba(245, 158, 11, 0.52), inset 0 0 24px rgba(253, 224, 71, 0.75); }
+    }
+    .demo-zone-bg-layer {
+      position: absolute;
+      z-index: 0;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(253, 224, 71, 0.42), rgba(251, 191, 36, 0.28));
+      border: 2px dashed rgba(217, 119, 6, 0.52);
+      pointer-events: none;
+      animation: zoneBgPulse 0.75s ease-in-out infinite alternate;
+    }
+    .demo-slot.in-zone-bg {
+      background: rgba(255, 251, 235, 0.55) !important;
+      border-color: rgba(217, 119, 6, 0.32) !important;
+    }
+    #guide-demo-grid > .demo-slot,
+    [data-hover-demo-grid] > .demo-slot,
+    #player-grid > div:not(.demo-zone-bg-layer) {
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes returnToDeckAnim {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      35% { opacity: 1; transform: translate(0, -14px) scale(0.92) rotate(-8deg); }
+      100% { opacity: 0; transform: translate(-95px, 38px) scale(0.45) rotate(-28deg); }
+    }
+    .demo-return-deck {
+      animation: returnToDeckAnim 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+    }
+    @keyframes transferOrbFly {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+      20% { opacity: 1; transform: translate(0, -10px) scale(1.25); }
+      85% { opacity: 1; transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1.15); }
+      100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.8); }
+    }
+    .transfer-point-orb {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      border: 2px solid #fef08a;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.5);
+      animation: transferOrbFly 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes demoSlideToTarget {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      40% { opacity: 1; transform: translate(calc(var(--dx, 0px) * 0.45), calc(var(--dy, 0px) * 0.45 - 24px)) scale(1.12) rotate(-5deg); }
+      100% { opacity: 0.95; transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.94) rotate(0deg); }
+    }
+    .demo-slide-ghost {
+      position: fixed;
+      z-index: 9998;
+      pointer-events: none;
+      animation: demoSlideToTarget 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .demo-slot-hidden {
+      opacity: 0 !important;
+      transform: scale(0.84) !important;
+      pointer-events: none !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-300 selection:text-slate-900">
@@ -782,6 +1259,8 @@
           </button>
           <button id="btn-card-guide" class="toon-btn px-2.5 py-1.5 rounded-lg bg-[#e9f5fc] hover:bg-[#d7edf9] text-[#186492] text-xs font-bold">📚 Từ điển Thẻ</button>
           <button id="btn-art-studio" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold">🎨 Ảnh nhân vật</button>
+          <button id="btn-test-deck" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-300 font-bold text-xs">🧪 Test bộ bài</button>
+          <button id="btn-records" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold" title="Kỷ lục cá nhân & Hướng dẫn nhanh 1 phút">🏆 Kỷ lục</button>
           <button id="btn-rules" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold">📖 Luật & Thẻ</button>
         </div>
       </div>
@@ -828,9 +1307,14 @@
               <span id="player-fame" class="font-cartoon text-base text-[#e87d2e] leading-none">0🪙</span>
               <span id="player-fame-goal" class="hidden"></span>
             </button>
+            <span id="round-leader-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold round-leader-crown">👑 Nhất vòng</span>
             <div id="actions-left-box" class="hidden items-center gap-1.5 bg-[#e9f5fc] px-2.5 py-1 rounded-full text-xs font-bold text-[#1c6fa0]">
               <span>Hành động còn:</span>
               <span id="actions-left" class="text-[#e87d2e] text-sm">2</span>
+            </div>
+            <div id="market-timer-pill" class="hidden items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 px-2.5 py-1 rounded-full text-xs font-extrabold">
+              <span>⏱️</span>
+              <span id="market-timer-val">30s</span>
             </div>
           </div>
 
@@ -853,6 +1337,33 @@
         <!-- Multiplayer Human Switcher Tabs -->
         <div id="stage-player-tabs" class="hidden flex flex-wrap items-center gap-1.5 bg-[#f8f6f0] p-1.5 rounded-xl"></div>
 
+        <!-- Interactive 1-Minute Tutorial Banner -->
+        <div id="test-mode-banner" class="hidden mb-2.5 px-3 py-2 rounded-xl bg-purple-50 border-2 border-purple-300 text-xs font-bold text-purple-900 flex flex-wrap items-center justify-between gap-2">
+          <span id="test-mode-banner-text">🧪 <b>CHẾ ĐỘ TEST BỘ BÀI:</b> Chia đúng thứ tự đã chọn và tính điểm ngay trên bàn chơi!</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-test-reflip" type="button" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold">▶ Lật đúng thứ tự</button>
+            <button id="btn-test-reflip-shuffle" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">🔀 Lật xáo ngẫu nhiên</button>
+            <button id="btn-test-edit" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 text-purple-800 border border-purple-300 text-[11px] font-bold">✏️ Chọn bài & Thứ tự</button>
+            <button id="btn-test-exit" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold">🚪 Thoát Test</button>
+          </div>
+        </div>
+        <div id="tutorial-banner" class="hidden flex flex-wrap items-center justify-between gap-2 bg-amber-50 border-2 border-amber-400 rounded-xl px-3 py-2 text-xs text-amber-950 shadow-sm">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]" id="tutorial-step-tag">Bước 1/3</span>
+            <span id="tutorial-step-text" class="font-bold">Bấm nút "🎲 Lật bài!" để lật 6 nhân vật lên sân khấu.</span>
+          </div>
+          <button id="btn-close-tutorial" type="button" class="px-2 py-0.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900">Đóng hướng dẫn</button>
+        </div>
+
+        <!-- Live Flip Prediction Bar (Cược vui khi xem người khác lật) -->
+        <div id="flip-predict-bar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 text-xs">
+          <span id="flip-predict-label" class="font-bold text-indigo-900">🔮 Dự đoán vòng này:</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-predict-high" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[11px] shadow-sm">🔥 Ăn đậm (≥12🪙)</button>
+            <button id="btn-predict-low" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold text-[11px] shadow-sm">💀 Xịt rồi (&lt;12🪙)</button>
+          </div>
+        </div>
+
         <!-- Live Physical Score Track (Thước điểm trực tiếp) -->
         <div id="player-live-ruler" class="cursor-pointer" title="Bấm để xem toàn bộ Thước điểm 1–40"></div>
 
@@ -865,8 +1376,22 @@
         </div>
 
         <!-- Standard Grid (3x2 or 3x3) -->
-        <div id="player-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3.5 flex-1 items-start">
+        <div id="player-grid" class="relative grid grid-cols-3 gap-2.5 sm:gap-3.5 flex-1 items-start">
           <!-- Slots rendered dynamically -->
+        </div>
+
+        <!-- Quick Emote & Taunt Bar -->
+        <div id="emote-bar" class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[#eee9de] text-xs">
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="text-[11px] font-bold text-slate-400 mr-1">Biểu cảm:</span>
+            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-amber-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="😂" data-text="Hahaha!" data-sfx="laugh">😂 Haha</button>
+            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-sky-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="😱" data-text="Ối giời ơi!" data-sfx="gasp">😱 Ối!</button>
+            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-emerald-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="👏" data-text="Quá đỉnh!" data-sfx="clap">👏 Đỉnh</button>
+            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-orange-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="🔥" data-text="Cháy quá!" data-sfx="fire">🔥 Cháy</button>
+            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-pink-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="🐷" data-text="Tặng bạn con Heo!" data-sfx="oink">🐷 Tặng Heo!</button>
+            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-rose-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="💣" data-text="Coi chừng Bom!" data-sfx="boom">💣 Coi chừng Bom!</button>
+          </div>
+          <span class="text-[10px] text-slate-400 hidden sm:inline">Giữ phím <kbd class="px-1 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-600 font-mono">Space</kbd> để nói khi bật Mic</span>
         </div>
 
         <!-- Player Deck & Dismissed Footer -->
@@ -1042,6 +1567,15 @@
                 <option value="1">1 hành động</option>
                 <option value="2" selected>2 hành động (Chuẩn)</option>
                 <option value="3">3 hành động</option>
+              </select>
+            </div>
+            <div>
+              <label for="select-turn-timer" class="block text-[10px] font-bold text-slate-500 mb-1">⏱️ Giới hạn lượt mua</label>
+              <select id="select-turn-timer" class="w-full bg-white border border-[#dfd8c8] rounded-lg px-2 py-1.5 text-xs font-bold text-slate-800">
+                <option value="0" selected>Không giới hạn</option>
+                <option value="20">20 giây / lượt</option>
+                <option value="30">30 giây / lượt</option>
+                <option value="45">45 giây / lượt</option>
               </select>
             </div>
           </div>
@@ -1234,6 +1768,68 @@
       bad() { this.tone(240, 0.16, 'sawtooth', 0.08); this.tone(180, 0.22, 'sawtooth', 0.08, 0.14); }
       fanfare() {
         [523, 659, 784, 1046].forEach((f, idx) => this.tone(f, 0.22, 'triangle', 0.14, idx * 0.09));
+      }
+      scoreEscalating(step = 0, isIfBonus = false) {
+        // Arcade combo climbing scale (pentatonic/major climbing across 2+ octaves)
+        const scale = [392.0, 440.0, 493.9, 523.3, 587.3, 659.3, 740.0, 784.0, 880.0, 987.8, 1046.5, 1174.7, 1318.5, 1480.0, 1568.0];
+        const idx = Math.max(0, Math.min(scale.length - 1, step));
+        const f = scale[idx];
+        const energy = Math.min(1, 0.65 + idx * 0.035);
+        // Punchy arcade coin/marimba hit + bright fifth + sparkle overtone
+        this.tone(f * 0.5, 0.09, 'triangle', 0.10 * energy, 0);
+        this.tone(f, 0.14, 'triangle', 0.17 * energy, 0);
+        this.tone(f * 1.25, 0.14, 'sine', 0.13 * energy, 0.04);
+        this.tone(f * 1.5, 0.16, 'triangle', 0.11 * energy, 0.08);
+        if (idx >= 3) {
+          this.tone(f * 2.0, 0.18, 'sine', 0.09 * energy, 0.11);
+        }
+        if (isIfBonus) {
+          // Electrifying arcade power-up arpeggio!
+          [1.0, 1.25, 1.5, 2.0, 2.5].forEach((mult, i) => {
+            this.tone(f * mult, 0.19, i % 2 === 0 ? 'triangle' : 'sine', 0.15, 0.04 + i * 0.055);
+          });
+        }
+      }
+      countStep(k = 0) {
+        // Snappy rising arcade counter tick!
+        const freq = 523.25 * Math.pow(2, Math.min(18, Math.max(0, k)) / 12);
+        this.tone(freq, 0.085, 'triangle', 0.14, 0);
+        this.tone(freq * 1.5, 0.06, 'sine', 0.08, 0.02);
+      }
+      countFinish(step = 0) {
+        // Triumphant final total chime after PER counting!
+        const base = 587.33 * Math.pow(2, Math.min(12, Math.max(0, step)) / 12);
+        this.tone(base, 0.14, 'triangle', 0.16, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.15, 0.05);
+        this.tone(base * 1.5, 0.22, 'sine', 0.16, 0.1);
+        this.tone(base * 2.0, 0.24, 'sine', 0.12, 0.14);
+      }
+      immuneBlock() {
+        // Shielded metallic bounce ("boing-clink!")
+        this.tone(330, 0.07, 'square', 0.08, 0);
+        this.tone(660, 0.11, 'triangle', 0.13, 0.05);
+        this.tone(880, 0.14, 'sine', 0.1, 0.1);
+      }
+      runAway() {
+        // Cartoon slide-whoosh when card runs off the board
+        [680, 560, 440, 320, 220].forEach((f, i) => {
+          this.tone(f, 0.075, 'triangle', 0.1, i * 0.055);
+        });
+      }
+      timerTick(urgent = false) {
+        this.tone(urgent ? 920 : 660, 0.06, 'square', urgent ? 0.08 : 0.04);
+      }
+      roundLeader() {
+        [587.3, 739.99, 880, 1174.7].forEach((f, idx) => this.tone(f, 0.18, 'triangle', 0.12, idx * 0.075));
+      }
+      emoteSfx(kind) {
+        if (kind === 'laugh') { [520, 620, 540, 660].forEach((f, i) => this.tone(f, 0.07, 'triangle', 0.1, i * 0.075)); }
+        else if (kind === 'gasp') { this.tone(360, 0.09, 'sine', 0.1); this.tone(720, 0.16, 'sine', 0.11, 0.08); }
+        else if (kind === 'clap') { [800, 960, 1120].forEach((f, i) => this.tone(f, 0.05, 'triangle', 0.09, i * 0.07)); }
+        else if (kind === 'fire') { [440, 554, 659, 880].forEach((f, i) => this.tone(f, 0.11, 'sawtooth', 0.07, i * 0.055)); }
+        else if (kind === 'oink') { this.tone(210, 0.09, 'sawtooth', 0.11); this.tone(290, 0.13, 'sawtooth', 0.1, 0.09); }
+        else if (kind === 'boom') { this.tone(130, 0.22, 'sawtooth', 0.14); this.tone(85, 0.28, 'triangle', 0.15, 0.08); }
+        else { this.tone(660, 0.1, 'sine', 0.1); }
       }
     }
     const sfx = new SoundFX();
@@ -1601,6 +2197,267 @@
       }
     }
     const micCtrl = new MicController();
+    const mutedPeerNames = new Set();
+    const activeSpeakerNames = new Set();
+    const PASTEL_COLORS = [
+      { id: 'cream', hex: '#fffdf7', border: '#e6dfd1', label: 'Kem ấm' },
+      { id: 'mint',  hex: '#ecfdf5', border: '#a7f3d0', label: 'Xanh bạc hà' },
+      { id: 'sky',   hex: '#eff6ff', border: '#bfdbfe', label: 'Xanh da trời' },
+      { id: 'rose',  hex: '#fdf2f8', border: '#fbcfe8', label: 'Hồng phấn' },
+      { id: 'lilac', hex: '#f5f3ff', border: '#ddd6fe', label: 'Tím oải hương' },
+      { id: 'butter',hex: '#fefce8', border: '#fef08a', label: 'Vàng bơ' }
+    ];
+    const IF_CARDS = new Set(['donkey','dog','goat','sheep','camel','lion','bull','deer','platypus','capybara','clownfish','fox','sloth','chameleon','director_duck','bomber','jester']);
+    const PER_CARD_UNITS = {
+      dragonfly: 1, rooster: 1, cat: 1, tiger: 1, bear: 1, goldfish: 1, hen: 1, shark: 1,
+      opossum: 2, hippopotamus: 2, octopus: 2, vampire: 2, magnet: 2,
+      rhinoceros: 3, firefighter: 5
+    };
+
+    function launchConfetti(count = 24, originEl = null) {
+      const colors = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6'];
+      let cx = window.innerWidth / 2;
+      let cy = window.innerHeight * 0.35;
+      if (originEl && originEl.getBoundingClientRect) {
+        const r = originEl.getBoundingClientRect();
+        cx = r.left + r.width / 2;
+        cy = r.top + r.height / 2;
+      }
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${cx + (Math.random() - 0.5) * 80}px`;
+        piece.style.top = `${cy + (Math.random() - 0.5) * 40}px`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--cx', `${Math.round((Math.random() - 0.5) * 320)}px`);
+        piece.style.setProperty('--cy', `${Math.round(120 + Math.random() * 240)}px`);
+        piece.style.setProperty('--cr', `${Math.round((Math.random() - 0.5) * 720)}deg`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1300);
+      }
+    }
+
+    function shakeStage() {
+      const st = $('stage-section');
+      if (!st) return;
+      st.classList.remove('stage-shake');
+      void st.offsetWidth;
+      st.classList.add('stage-shake');
+    }
+
+    function spawnEmoteBubble(sender, emoji, text, sfxKind = null) {
+      if (sfxKind) sfx.emoteSfx(sfxKind);
+      const b = document.createElement('div');
+      b.className = 'emote-float-bubble bg-white border-2 border-[#2c3540] rounded-2xl px-3.5 py-2 flex items-center gap-2 text-xs font-extrabold text-slate-900';
+      const xPct = 28 + Math.random() * 44;
+      const yPct = 42 + Math.random() * 22;
+      b.style.left = `${xPct}%`;
+      b.style.top = `${yPct}%`;
+      b.innerHTML = `<span class="text-2xl leading-none">${emoji}</span><div><div class="text-[10px] text-[#1c6fa0]">${sender}</div><div>${text}</div></div>`;
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 2400);
+    }
+
+    function flashSpeakerRing(senderName) {
+      if (!senderName) return;
+      activeSpeakerNames.add(senderName);
+      if (typeof renderOpponents === 'function' && state) renderOpponents();
+      setTimeout(() => {
+        activeSpeakerNames.delete(senderName);
+        if (typeof renderOpponents === 'function' && state) renderOpponents();
+      }, 3200);
+    }
+
+    // Personal Records (localStorage wrapped in try/catch)
+    function loadPersonalRecords() {
+      const def = { games: 0, wins: 0, streak: 0, bestStreak: 0, bestRound: 0 };
+      try {
+        const raw = localStorage.getItem('fliptoons_records_v1');
+        if (!raw) return def;
+        return { ...def, ...JSON.parse(raw) };
+      } catch (_) { return def; }
+    }
+    function savePersonalRecords(rec) {
+      try { localStorage.setItem('fliptoons_records_v1', JSON.stringify(rec)); } catch (_) {}
+    }
+    function recordRoundBest(score) {
+      if (!score || score <= 0) return;
+      const rec = loadPersonalRecords();
+      if (score > rec.bestRound) {
+        rec.bestRound = score;
+        savePersonalRecords(rec);
+      }
+    }
+    function recordGameResult(didWin, myBestRound) {
+      const rec = loadPersonalRecords();
+      rec.games += 1;
+      if (didWin) {
+        rec.wins += 1;
+        rec.streak += 1;
+        if (rec.streak > rec.bestStreak) rec.bestStreak = rec.streak;
+      } else {
+        rec.streak = 0;
+      }
+      if (myBestRound > rec.bestRound) rec.bestRound = myBestRound;
+      savePersonalRecords(rec);
+    }
+
+    // Interactive 1-Minute Tutorial State
+    let tutorialStep = 0; // 0 = off, 1 = flip, 2 = market, 3 = end turn
+    function updateTutorialUI() {
+      const box = $('tutorial-banner');
+      if (!box) return;
+      if (!tutorialStep) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      const tag = $('tutorial-step-tag');
+      const txt = $('tutorial-step-text');
+      if (tutorialStep === 1) {
+        tag.textContent = 'Bước 1/3';
+        txt.textContent = 'Bấm nút "🎲 Lật bài!" bên phải để lật 6 nhân vật lên sân khấu và xem điểm tự động cộng!';
+      } else if (tutorialStep === 2) {
+        tag.textContent = 'Bước 2/3';
+        txt.textContent = 'Rất tốt! Giờ hãy bấm vào 1 thẻ trên Thị trường để mua (hoặc bấm Loại bỏ để dọn lá 0🪙).';
+      } else if (tutorialStep === 3) {
+        tag.textContent = 'Bước 3/3';
+        txt.textContent = 'Tuyệt vời! Bấm "⏭️ Xong lượt" để qua vòng mới. Ai chạm mốc 30🪙 trước sẽ mở Lượt Lật Cuối!';
+      }
+    }
+
+    // Flip Prediction State ("Cược vui")
+    let currentPrediction = null; // { targetId, choice: 'high'|'low' }
+    function updatePredictionBarUI() {
+      const bar = $('flip-predict-bar');
+      if (!bar || !state) return;
+      const isOnlineWatch = onlineState.connected && onlineState.started && state.onlineSequentialFlip
+        && ['READY_TO_FLIP', 'FINAL_FLIP', 'TIE_BREAKER', 'FLIP_RESOLVING'].includes(state.phase)
+        && state.activeFlipIdx !== onlineState.myIdx;
+      if (!isOnlineWatch) {
+        bar.classList.add('hidden');
+        return;
+      }
+      const target = state.players[state.activeFlipIdx];
+      if (!target) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      $('flip-predict-label').textContent = currentPrediction && currentPrediction.targetId === target.id
+        ? `🔮 Bạn đã cược ${target.name}: ${currentPrediction.choice === 'high' ? '🔥 Ăn đậm (≥12🪙)' : '💀 Xịt rồi (<12🪙)'}`
+        : `🔮 Cược vui lượt lật của ${target.name}:`;
+    }
+    function resolvePredictionForPlayer(p) {
+      if (!currentPrediction || !p || currentPrediction.targetId !== p.id) return;
+      const isHigh = (p.fame || 0) >= 12;
+      const hit = (currentPrediction.choice === 'high' && isHigh) || (currentPrediction.choice === 'low' && !isHigh);
+      if (hit) {
+        sfx.hire();
+        showToast(`🎯 Dự đoán chuẩn phóc! ${p.name} đạt ${p.fame}🪙!`);
+        addLog(`🔮 Bạn đoán TRÚNG lượt của <b>${p.name}</b> (${p.fame}🪙)!`, 'emerald');
+      } else {
+        showToast(`😅 Trật lất rồi! ${p.name} đạt ${p.fame}🪙.`);
+      }
+      currentPrediction = null;
+      updatePredictionBarUI();
+    }
+
+    // Market Turn Countdown Timer
+    let marketTimerId = null;
+    let marketTimeLeft = 0;
+    let marketTimerOwnerKey = null;
+    function clearMarketTimer() {
+      if (marketTimerId) { clearInterval(marketTimerId); marketTimerId = null; }
+      marketTimerOwnerKey = null;
+      const pill = $('market-timer-pill');
+      if (pill) pill.classList.add('hidden');
+    }
+    function syncMarketTimer() {
+      const pill = $('market-timer-pill');
+      const valEl = $('market-timer-val');
+      if (!pill || !valEl || !state) return;
+      const limit = Number(state.config?.turnTimerSec || 0);
+      const isHumanMarket = state.phase === 'MARKET_TURN' && state.players[state.activeMarketIdx] && !state.players[state.activeMarketIdx].isBot;
+      const isMyTurn = !onlineState.connected || !onlineState.started || state.activeMarketIdx === onlineState.myIdx;
+      if (!limit || !isHumanMarket || !isMyTurn) {
+        clearMarketTimer();
+        return;
+      }
+      const key = `${state.round}_${state.activeMarketIdx}`;
+      if (marketTimerOwnerKey === key && marketTimerId) return;
+      clearMarketTimer();
+      marketTimerOwnerKey = key;
+      marketTimeLeft = limit;
+      pill.classList.remove('hidden');
+      pill.classList.add('flex');
+      valEl.textContent = `${marketTimeLeft}s`;
+      marketTimerId = setInterval(() => {
+        if (!state || state.phase !== 'MARKET_TURN') { clearMarketTimer(); return; }
+        marketTimeLeft -= 1;
+        valEl.textContent = `${Math.max(0, marketTimeLeft)}s`;
+        if (marketTimeLeft <= 5 && marketTimeLeft > 0) {
+          pill.className = 'flex items-center gap-1 bg-rose-100 border border-rose-400 text-rose-700 px-2.5 py-1 rounded-full text-xs font-extrabold animate-pulse';
+          sfx.timerTick(true);
+        } else {
+          pill.className = 'flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 px-2.5 py-1 rounded-full text-xs font-extrabold';
+        }
+        if (marketTimeLeft <= 0) {
+          clearMarketTimer();
+          showToast('⏱️ Hết giờ mua sắm — tự động chuyển lượt!');
+          const endBtn = $('btn-end-market');
+          if (endBtn && !endBtn.classList.contains('hidden')) endBtn.click();
+        }
+      }, 1000);
+    }
+
+    // Smart Combo Helper for Market Hover (Item 9)
+    function getMarketComboHint(def, player) {
+      if (!def || !player) return '';
+      const owned = new Set([
+        ...(player.deck || []).map(c => c.defId),
+        ...allGridEntries(player.grid).map(e => e.card.defId)
+      ]);
+      const hasFish = Array.from(owned).some(id => (CARD_DEFS[id]?.flags || []).includes('FISH'));
+      if (def.id === 'bull' && (owned.has('eagle') || owned.has('elephant') || owned.has('starfish') || owned.has('swordfish'))) {
+        return '🔥 Siêu hợp! Bạn đang có lá tạo úp mặt để kích hoạt Bò tót (+10🪙)!';
+      }
+      if (['eagle', 'elephant', 'starfish', 'swordfish'].includes(def.id) && owned.has('bull')) {
+        return '🔥 Rất hợp với Bò tót bạn đang có — tạo lá úp để Bò tót ăn +10🪙!';
+      }
+      if ((def.flags || []).includes('FISH') && (hasFish || owned.has('shark'))) {
+        return '🔥 Cộng hưởng Thẻ Cá cực mạnh với dàn Cá / Cá mập bạn đang có!';
+      }
+      if (def.id === 'shark' && hasFish) {
+        return '🔥 Bạn đang có Thẻ Cá — Cá mập sẽ ăn thêm điểm mỗi vòng!';
+      }
+      if (['ostrich', 'rabbit', 'monkey', 'turkey', 'gorilla', 'rat', 'mole', 'panther', 'sloth'].includes(def.id) && (owned.has('bear') || owned.has('sloth'))) {
+        return '🔥 Giúp xếp chồng thêm bài — cực hợp với Gấu đại ca / Con lười của bạn!';
+      }
+      if (['butterfly', 'panther', 'vulture', 'alligator', 'skunk'].includes(def.id) && (owned.has('cat') || owned.has('tiger') || owned.has('opossum'))) {
+        return '🔥 Dọn bài tự động giúp tăng điểm mạnh cho Mèo / Hổ / Chồn túi của bạn!';
+      }
+      if (def.id === 'firefighter' && (owned.has('bomber') || owned.has('pig') || owned.has('jester'))) {
+        return '🔥 Giải cứu ngay lá điểm âm trong bộ bài bạn để ăn +5🪙 mỗi lá!';
+      }
+      if (['eagle', 'elephant', 'swordfish'].includes(def.id)) {
+        return '⚠️ Lưu ý: Lá này sẽ lật úp lá bên cạnh (nên phối hợp với lá miễn nhiễm hoặc Bò tót).';
+      }
+      return '';
+    }
+
+    // Push-to-Talk via Spacebar when Mic is ON (Item 1)
+    let spacePttHeld = false;
+    document.addEventListener('keydown', (e) => {
+      if (e.code !== 'Space' || e.repeat || spacePttHeld) return;
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (['input', 'textarea', 'select', 'button'].includes(tag)) return;
+      if (micCtrl.active && !micCtrl.recording) {
+        e.preventDefault();
+        spacePttHeld = true;
+        micCtrl.toggleRecording();
+      }
+    });
+    document.addEventListener('keyup', (e) => {
+      if (e.code === 'Space' && spacePttHeld) {
+        spacePttHeld = false;
+        if (micCtrl.recording) micCtrl.stopRecording(false);
+      }
+    });
 
     // =========================================================================
     // 2B. CUSTOM CHARACTER ART STORAGE (localStorage + Canvas Resize)
@@ -2435,10 +3292,16 @@
         if (challenge === 'chaos' && !excludedSet.has('bomber')) {
           deck.push(makeInstance('bomber', p));
         }
+        const humanColors = config.humanColors || [];
+        const assignedColor = isBot
+          ? PASTEL_COLORS[(p + 1) % PASTEL_COLORS.length].hex
+          : (humanColors[p] || PASTEL_COLORS[p % PASTEL_COLORS.length].hex);
         players.push({
           id: p,
           name: isBot ? botNames[p - humanCount] : (humanNames[p] || `Người ${p + 1}`),
           isBot,
+          boardColor: assignedColor,
+          stats: { pigsBombsSent: 0, bestRoundScore: 0, totalDismissed: 0, totalStacks: 0 },
           starterSeason: useS2Starter ? 'S2' : 'S1',
           deck,
           dismissed: [],
@@ -2461,7 +3324,7 @@
       return {
         seed,
         rng,
-        config: { ...config, challenge, pack, humanCount, botCount, rows, cols, targetFame, isSolo, marketSize, maxDeckSize, actionsPerTurn, isCombined },
+        config: { ...config, challenge, pack, humanCount, botCount, rows, cols, targetFame, isSolo, marketSize, maxDeckSize, actionsPerTurn, turnTimerSec: Number(config.turnTimerSec) || 0, isCombined },
         phase: 'READY_TO_FLIP',
         round: 1,
         firstPlayerIdx: 0,
@@ -2509,7 +3372,9 @@
     function resolvePlayerFlip(state, player) {
       const events = [];
       player.grid = createEmptyGrid(state.config.rows, state.config.cols);
-      player.deck = seededShuffle(player.deck, state.rng);
+      if (!(isTestMode && player.id === 0 && testDeckConfig.preserveOrder)) {
+        player.deck = seededShuffle(player.deck, state.rng);
+      }
       for (const c of player.deck) {
         c.isFaceDown = false;
         c.placedOrder = 0;
@@ -2944,7 +3809,7 @@
           } else if (def.id === 'cat') {
             if (dismissedStarters > 0) {
               pts += dismissedStarters;
-              parts.push(`+${dismissedStarters} (${dismissedStarters} thẻ khởi đầu đã Dismiss)`);
+              parts.push(`+${dismissedStarters} (${dismissedStarters} thẻ khởi đầu đã Loại bỏ)`);
             }
           } else if (def.id === 'lion') {
             const adj = getAdjacentFaceUpCards(p.grid, r, c);
@@ -2962,7 +3827,7 @@
           } else if (def.id === 'tiger') {
             if (p.dismissed.length > 0) {
               pts += p.dismissed.length;
-              parts.push(`+${p.dismissed.length} (${p.dismissed.length} thẻ đã Dismiss)`);
+              parts.push(`+${p.dismissed.length} (${p.dismissed.length} thẻ đã Loại bỏ)`);
             }
           } else if (def.id === 'deer') {
             if (allUnique) {
@@ -2986,7 +3851,7 @@
           } else if (def.id === 'opossum') {
             if (dismissedPairs > 0) {
               pts += dismissedPairs * 2;
-              parts.push(`+${dismissedPairs * 2} (${dismissedPairs} cặp giống nhau đã Dismiss)`);
+              parts.push(`+${dismissedPairs * 2} (${dismissedPairs} cặp giống nhau đã Loại bỏ)`);
             }
           } else if (def.id === 'clownfish') {
             const adjFish = getAdjacentFaceUpCards(p.grid, r, c).some(x => hasFlag(x.card, 'FISH'));
@@ -3253,7 +4118,7 @@
     // 8. UI CONTROLLER & ANIMATION RUNTIME
     // =========================================================================
     let state = null;
-    let speedMultiplier = 1; // 1, 0.45, 0
+    let speedMultiplier = 1.45; // 1.45 (Chậm dễ xem), 0.65 (Nhanh), 0 (Tức thì)
     let dismissMode = false;
     let isAnimating = false;
     let selectedGridMode = '3x2';
@@ -3453,6 +4318,19 @@
 
       // Player Stats
       $('stage-owner-label').textContent = `⭐ Sân khấu của ${vp.name}`;
+      const stageSec = $('stage-section');
+      if (stageSec) {
+        stageSec.style.backgroundColor = vp.boardColor || '#ffffff';
+      }
+      const crownBadge = $('round-leader-badge');
+      if (crownBadge) {
+        const isLeader = Array.isArray(state.roundLeaderIds) && state.roundLeaderIds.includes(vp.id) && (state.roundLeaderScore || 0) > 0;
+        crownBadge.classList.toggle('hidden', !isLeader);
+        if (isLeader) crownBadge.textContent = `👑 Nhất vòng (${state.roundLeaderScore}🪙)`;
+      }
+      syncMarketTimer();
+      updatePredictionBarUI();
+      updateTutorialUI();
       const myOnlineIdx = (onlineState.connected && onlineState.started) ? (onlineState.myIdx || 0) : vp.id;
       const isMyMarket = state.phase === 'MARKET_TURN' && state.activeMarketIdx === myOnlineIdx && state.activeMarketIdx === vp.id && !vp.isBot && !isAnimating;
       $('player-fame').textContent = `${isMyMarket ? budget : vp.fame}🪙`;
@@ -3569,12 +4447,18 @@
            </div>`
         : '';
       const demoHTML = typeof buildVisualDemoBoard === 'function' ? buildVisualDemoBoard(d, 0, true) : '';
+      const isInMarket = Boolean(anchorEl && anchorEl.closest && anchorEl.closest('#market-row'));
+      const comboHint = (isInMarket && state) ? getMarketComboHint(d, getViewedPlayer()) : '';
+      const comboBlock = comboHint
+        ? `<div class="mb-2 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-[11px] font-bold leading-snug">${comboHint}</div>`
+        : '';
       pop.innerHTML = `
         <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-[#eee9de]">
           <div class="font-cartoon text-base text-[#e87d2e] leading-tight">${d.emoji} ${d.vi || d.name}</div>
           <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f8f6f0] border border-[#e4ddd0] text-slate-700 shrink-0">Hạng ${d.rank} · ${d.baseFame}🪙</span>
         </div>
         ${scoreBlock}
+        ${comboBlock}
         <div class="text-[11px] text-slate-700 leading-snug mb-2 px-1">${info.how}</div>
         ${demoHTML}
       `;
@@ -3804,14 +4688,23 @@
           }
         }
 
-        const item = document.createElement('button');
-        item.className = `w-full text-left p-2.5 rounded-xl border transition ${isActive ? 'bg-[#fdf0e6] border-[#e87d2e]' : 'bg-[#faf8f4] border-[#ebe5d9] hover:border-[#2b9bd8]'}`;
+        const isRoundLeader = Array.isArray(state.roundLeaderIds) && state.roundLeaderIds.includes(p.id) && (state.roundLeaderScore || 0) > 0;
+        const isSpeaking = activeSpeakerNames.has(p.name);
+        const isMutedPeer = mutedPeerNames.has(p.name);
+        const item = document.createElement('div');
+        item.role = 'button';
+        item.tabIndex = 0;
+        item.style.backgroundColor = isActive ? '#fdf0e6' : (p.boardColor || '#faf8f4');
+        item.className = `w-full text-left p-2.5 rounded-xl border transition cursor-pointer ${isActive ? 'border-[#e87d2e]' : 'border-[#ebe5d9] hover:border-[#2b9bd8]'} ${isSpeaking ? 'speaking-ring' : ''}`;
         item.innerHTML = `
           <div class="flex items-center justify-between mb-1.5">
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="w-2.5 h-2.5 rounded-full border border-slate-400/50 shrink-0" style="background:${p.boardColor || '#fffdf7'}"></span>
               <span class="font-bold text-xs text-[#2c3540]">${p.name}</span>
+              ${isRoundLeader ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full font-extrabold round-leader-crown">👑 Nhất vòng</span>' : ''}
               ${state.firstPlayerIdx === p.id ? `<img src="${FIRST_PLAYER_IMG}" alt="Người Đi Trước" title="Người Đi Trước" class="h-4 w-auto rounded-[3px] shadow-sm border border-slate-300" />` : ''}
               ${state.criticsChoiceOwner === p.id ? '<span class="text-[9px] bg-[#fdf0e6] text-[#e87d2e] px-1.5 rounded-full font-bold">+3🏆</span>' : ''}
+              ${(!p.isBot && onlineState.connected) ? `<button type="button" class="peer-mute-btn ml-0.5 px-1.5 py-0.5 rounded bg-white/80 hover:bg-white border border-slate-200 text-[10px]" data-peer-name="${p.name}" title="${isMutedPeer ? 'Bỏ tắt tiếng người này' : 'Tắt tiếng người này'}">${isMutedPeer ? '🔇' : '🔊'}</button>` : ''}
             </div>
             <div class="flex items-center gap-2 text-xs">
               <span class="text-slate-400 font-medium">${countPlayerTotalCards(p)} lá</span>
@@ -3821,7 +4714,19 @@
           <div class="grid grid-cols-3 gap-1">${miniDots.join('')}</div>
           ${buildSingleRowFameTrackHTML(p.fame || 0, state.config.targetFame, false)}
         `;
-        item.addEventListener('click', () => inspectPlayerModal(p));
+        item.addEventListener('click', (ev) => {
+          const muteBtn = ev.target.closest('.peer-mute-btn');
+          if (muteBtn) {
+            ev.stopPropagation();
+            const pn = muteBtn.dataset.peerName;
+            if (mutedPeerNames.has(pn)) mutedPeerNames.delete(pn);
+            else mutedPeerNames.add(pn);
+            renderOpponents();
+            showToast(mutedPeerNames.has(pn) ? `🔇 Đã tắt tiếng ${pn}.` : `🔊 Đã bật lại tiếng ${pn}.`);
+            return;
+          }
+          inspectPlayerModal(p);
+        });
         list.appendChild(item);
       }
     }
@@ -3875,6 +4780,520 @@
         sfx.hire();
         showToast('🎲 Tới lượt BẠN lật bài!');
       }
+    }
+
+    function updateRoundLeadersAndStats(participants) {
+      if (!participants || !participants.length) return;
+      let best = -999;
+      for (const p of participants) {
+        if (!p.stats) p.stats = { pigsBombsSent: 0, bestRoundScore: 0, totalDismissed: 0, totalStacks: 0 };
+        if ((p.fame || 0) > p.stats.bestRoundScore) p.stats.bestRoundScore = p.fame || 0;
+        const stacksHere = allGridEntries(p.grid).length - (p.grid.rows * p.grid.cols);
+        if (stacksHere > 0) p.stats.totalStacks += stacksHere;
+        if ((p.fame || 0) > best) best = p.fame || 0;
+      }
+      if (best > 0) {
+        state.roundLeaderIds = participants.filter(p => (p.fame || 0) === best).map(p => p.id);
+        state.roundLeaderScore = best;
+        const names = state.roundLeaderIds.map(id => state.players[id]?.name).filter(Boolean).join(', ');
+        sfx.roundLeader();
+        addLog(`👑 <b>Nhất Vòng ${state.round}:</b> ${names} với <b>${best}🪙</b>!`, 'amber');
+        showToast(`👑 Nhất Vòng ${state.round}: ${names} (${best}🪙)!`);
+      }
+      const myIdx = (onlineState.connected && onlineState.started) ? (onlineState.myIdx || 0) : 0;
+      if (state.players[myIdx]) recordRoundBest(state.players[myIdx].fame || 0);
+    }
+
+    function showLiveComboBadge(comboStep) {
+      const stageHdr = $('stage-owner-label')?.parentElement;
+      if (!stageHdr) return;
+      let pill = $('live-combo-pill');
+      if (comboStep < 2) {
+        if (pill) pill.remove();
+        return;
+      }
+      if (!pill) {
+        pill = document.createElement('span');
+        pill.id = 'live-combo-pill';
+        stageHdr.appendChild(pill);
+      }
+      pill.className = 'combo-live-pill';
+      pill.textContent = `🔥 COMBO ×${comboStep}`;
+      pill.style.animation = 'none';
+      void pill.offsetWidth;
+      pill.style.animation = '';
+    }
+
+    function spawnFloatingUnit(el, text, tone = '') {
+      if (!el) return;
+      const host = el.classList.contains('card-slot') || el.classList.contains('demo-slot') ? el : (el.parentElement || el);
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      const pop = document.createElement('div');
+      pop.className = `per-unit-pop ${tone}`;
+      pop.textContent = text;
+      host.appendChild(pop);
+      setTimeout(() => pop.remove(), 1300);
+    }
+
+    function animateCardRunAway(cardUid, badgeText = '💨 Chạy khỏi bàn!') {
+      const el = document.querySelector(`#player-grid [data-uid="${cardUid}"], #extra-row-grid [data-uid="${cardUid}"]`);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const ghost = el.cloneNode(true);
+      ghost.classList.add('ghost-run-away');
+      ghost.style.left = `${rect.left}px`;
+      ghost.style.top = `${rect.top}px`;
+      ghost.style.width = `${rect.width}px`;
+      ghost.style.height = `${rect.height}px`;
+      const tag = document.createElement('div');
+      tag.className = 'demo-action-tag';
+      tag.textContent = badgeText;
+      ghost.appendChild(tag);
+      document.body.appendChild(ghost);
+      sfx.runAway();
+      setTimeout(() => ghost.remove(), 760);
+    }
+
+    function renderTrayMiniCardHTML(defId, badge = '') {
+      const cd = CARD_DEFS[defId] || CARD_DEFS.bee;
+      const art = customArtMap[cd.id]
+        ? `<img src="${customArtMap[cd.id]}" alt="${cd.name}" />`
+        : `<span style="line-height:1">${cd.emoji}</span>`;
+      return `<span class="mini-tray-card" style="background:${cd.bg}" title="${cd.name}">${art}${badge ? `<span style="position:absolute;bottom:0;right:0;background:rgba(15,23,42,0.85);color:#fff;font-size:7px;padding:0 2px;border-radius:3px;font-weight:900">${badge}</span>` : ''}</span>`;
+    }
+
+    function animatePointTransferOrb(fromEl, toEl, labelText) {
+      if (!fromEl || !toEl) return;
+      const fr = fromEl.getBoundingClientRect();
+      const tr = toEl.getBoundingClientRect();
+      const orb = document.createElement('div');
+      orb.className = 'transfer-point-orb';
+      orb.textContent = labelText;
+      orb.style.left = `${fr.left + fr.width / 2 - 28}px`;
+      orb.style.top = `${fr.top + fr.height / 2 - 14}px`;
+      orb.style.setProperty('--tx', `${Math.round((tr.left + tr.width / 2) - (fr.left + fr.width / 2))}px`);
+      orb.style.setProperty('--ty', `${Math.round((tr.top + tr.height / 2) - (fr.top + fr.height / 2))}px`);
+      document.body.appendChild(orb);
+      setTimeout(() => orb.remove(), 860);
+    }
+
+    function animateCardSlideGhost(fromEl, toEl, overrideCardHTML = null) {
+      if (!fromEl || !toEl) return;
+      const fr = fromEl.getBoundingClientRect();
+      const tr = toEl.getBoundingClientRect();
+      const ghost = overrideCardHTML ? document.createElement('div') : fromEl.cloneNode(true);
+      if (overrideCardHTML) {
+        ghost.className = 'demo-slot demo-slide-ghost';
+        ghost.innerHTML = overrideCardHTML;
+      } else {
+        ghost.classList.remove('demo-slot-hidden');
+        ghost.classList.add('demo-slide-ghost');
+      }
+      ghost.style.left = `${fr.left}px`;
+      ghost.style.top = `${fr.top}px`;
+      ghost.style.width = `${fr.width}px`;
+      ghost.style.height = `${fr.height}px`;
+      ghost.style.setProperty('--dx', `${Math.round(tr.left - fr.left)}px`);
+      ghost.style.setProperty('--dy', `${Math.round(tr.top - fr.top)}px`);
+      document.body.appendChild(ghost);
+      setTimeout(() => ghost.remove(), 750);
+    }
+
+    function getPerTargetsForCard(p0, card, r, c) {
+      const id = card.defId;
+      const allFaceUp = allGridEntries(p0.grid).filter(e => !e.card.isFaceDown);
+      if (id === 'dragonfly') {
+        const seen = new Set();
+        const targets = [];
+        for (const adj of getAdjacentFaceUpCards(p0.grid, r, c)) {
+          if (!seen.has(adj.card.defId)) {
+            seen.add(adj.card.defId);
+            targets.push(adj.card.uid);
+          }
+        }
+        return { mode: 'slots', uids: targets, unit: 1 };
+      }
+      if (id === 'vampire') {
+        return { mode: 'slots', uids: getAdjacentFaceUpCards(p0.grid, r, c).map(a => a.card.uid), unit: 2 };
+      }
+      if (id === 'rhinoceros') {
+        const adj = getAdjacentFaceUpCards(p0.grid, r, c).filter(a => a.card.defId !== 'rhinoceros');
+        return { mode: 'slots', uids: adj.map(a => a.card.uid), unit: 3 };
+      }
+      if (id === 'camel') {
+        const camels = allFaceUp.filter(e => e.card.defId === 'camel').map(e => e.card.uid);
+        return { mode: 'camel_count', uids: camels, unit: 0 };
+      }
+      if (id === 'cat') {
+        const starters = (p0.dismissed || []).filter(dCard => CARD_DEFS[dCard.defId]?.starter);
+        return { mode: 'trash', defIds: starters.map(x => x.defId), unit: 1, label: 'Thùng rác' };
+      }
+      if (id === 'tiger') {
+        return { mode: 'trash', defIds: (p0.dismissed || []).map(x => x.defId), unit: 1, label: 'Thùng rác' };
+      }
+      if (id === 'opossum') {
+        const counts = {};
+        (p0.dismissed || []).forEach(x => { counts[x.defId] = (counts[x.defId] || 0) + 1; });
+        const pairs = [];
+        Object.entries(counts).forEach(([k, n]) => {
+          const pCount = Math.floor(n / 2);
+          for (let i = 0; i < pCount; i++) pairs.push(k);
+        });
+        return { mode: 'trash', defIds: pairs, unit: 2, label: 'Cặp thùng rác' };
+      }
+      if (id === 'capybara') {
+        const rem = (p0.deck || []).length;
+        return { mode: 'deck', count: rem, unit: 0, label: 'Chồng rút' };
+      }
+      if (id === 'cow') {
+        const adj = getAdjacentFaceUpCards(p0.grid, r, c);
+        return { mode: 'cow_copy', adj };
+      }
+      if (id === 'bear') {
+        return { mode: 'slots', uids: allFaceUp.map(e => e.card.uid), unit: 1 };
+      }
+      if (id === 'rooster' || id === 'hen') {
+        const uids = allFaceUp.filter(e => e.card.uid !== card.uid && (e.card.defId === 'rooster' || e.card.defId === 'hen' || e.card.defId === 'chicken')).map(e => e.card.uid);
+        return { mode: 'slots', uids, unit: 1 };
+      }
+      if (id === 'goldfish' || id === 'shark') {
+        const uids = allFaceUp.filter(e => hasFlag(e.card, 'FISH')).map(e => e.card.uid);
+        return { mode: 'slots', uids, unit: 1 };
+      }
+      if (id === 'hippopotamus') {
+        const rem = (p0.deck || []).length;
+        return { mode: 'deck', count: rem, unit: 2, label: 'Chồng rút' };
+      }
+      if (id === 'octopus') {
+        const sameRow = allFaceUp.filter(e => e.r === r && e.card.uid !== card.uid).map(e => e.card.uid);
+        return { mode: 'slots', uids: sameRow, unit: 2 };
+      }
+      if (id === 'firefighter') {
+        const negs = allFaceUp.filter(e => (CARD_DEFS[e.card.defId]?.baseFame || 0) < 0).map(e => e.card.uid);
+        return { mode: 'slots', uids: negs, unit: 5 };
+      }
+      if (id === 'magnet') {
+        const hi = allFaceUp.filter(e => e.r === r && e.card.uid !== card.uid && (CARD_DEFS[e.card.defId]?.rank || 0) > 16).map(e => e.card.uid);
+        return { mode: 'slots', uids: hi, unit: 2 };
+      }
+      return null;
+    }
+
+    async function animateCardScoreStep(p0, entry, info, idx, totalEntries, combo, isOnlineHost = false) {
+      const { card, r, c } = entry;
+      const def = CARD_DEFS[card.defId];
+      const pts = info ? info.total : 0;
+      const base = !card.isFaceDown && def ? (def.baseFame || 0) : 0;
+      const bonus = pts - base;
+      const isLastSuspense = idx === totalEntries - 1 && combo.runningTotal >= (state.config.targetFame - 10);
+
+      if (isLastSuspense) await sleep(520);
+
+      const cardEl = document.querySelector(`#player-grid [data-uid="${card.uid}"], #extra-row-grid [data-uid="${card.uid}"]`);
+      if (cardEl) cardEl.classList.add('scoring-active');
+
+      const updateLiveMeter = (delta) => {
+        const prevScore = Math.max(0, combo.runningTotal);
+        combo.runningTotal += delta;
+        const liveScore = Math.max(0, combo.runningTotal);
+        if (isOnlineHost) {
+          p0.fame = liveScore;
+          state.flipLiveScoringCardUid = card.uid;
+          renderAll();
+          broadcastOnlineState();
+        } else {
+          $('player-fame').textContent = `${liveScore}🪙`;
+          updatePlayerLiveRuler(liveScore, state.config.targetFame);
+        }
+        if (prevScore < state.config.targetFame && liveScore >= state.config.targetFame) {
+          launchConfetti(32, cardEl);
+          shakeStage();
+        }
+      };
+
+      const popCardScore = (val, isBigIf = false, customPrefix = '') => {
+        if (!cardEl || !cardEl.parentElement) return;
+        const popup = document.createElement('div');
+        popup.className = `score-float ${val < 0 ? 'neg' : ''}`;
+        const scaleFont = Math.min(1.9, 1.15 + combo.step * 0.065 + (isBigIf ? 0.2 : 0));
+        popup.style.fontSize = `${scaleFont.toFixed(2)}rem`;
+        popup.textContent = `${customPrefix}${val > 0 ? '+' : ''}${val}🪙`;
+        cardEl.parentElement.appendChild(popup);
+        setTimeout(() => popup.remove(), 1900);
+      };
+
+      // Ladybug special visual: flash adjacent cards "Loại bỏ còn 3🪙" without score escalation
+      if (!card.isFaceDown && card.defId === 'ladybug') {
+        const adj = getAdjacentFaceUpCards(p0.grid, r, c);
+        for (let k = 0; k < adj.length; k++) {
+          const adjEl = document.querySelector(`#player-grid [data-uid="${adj[k].card.uid}"]`);
+          if (adjEl) {
+            adjEl.classList.add('per-target-glow');
+            spawnFloatingUnit(adjEl, 'Loại bỏ còn 3🪙', 'sky');
+            sfx.countStep(k);
+            await sleep(480);
+          }
+        }
+        await sleep(520);
+        document.querySelectorAll('.scoring-active, .synergy-highlight, .per-target-glow, .per-target-flash').forEach(el => el.classList.remove('scoring-active', 'synergy-highlight', 'per-target-glow', 'per-target-flash'));
+        return;
+      }
+
+      // If total is 0 and no positive base -> skip combo escalation & celebration
+      if (pts === 0 && base <= 0) {
+        await sleep(360);
+        document.querySelectorAll('.scoring-active, .synergy-highlight, .per-target-glow, .per-target-flash').forEach(el => el.classList.remove('scoring-active', 'synergy-highlight', 'per-target-glow', 'per-target-flash'));
+        return;
+      }
+
+      // PHASE 1: BASE POINTS FIRST (if card has base > 0)
+      if (!card.isFaceDown && base > 0 && bonus > 0) {
+        combo.step += 1;
+        showLiveComboBadge(combo.step);
+        sfx.scoreEscalating(combo.step, false);
+        popCardScore(base, false);
+        updateLiveMeter(base);
+        await sleep(740);
+      }
+
+      // PHASE 2: BONUS EFFECT (PER target-by-target green highlight / Trash tray / Camel count / IF burst)
+      const perUnit = !card.isFaceDown ? PER_CARD_UNITS[card.defId] : null;
+      const isIfTriggered = !card.isFaceDown && IF_CARDS.has(card.defId) && bonus > 0;
+      const perInfo = !card.isFaceDown ? getPerTargetsForCard(p0, card, r, c) : null;
+
+      // Live board background zone emphasis layer for positional cards (Cừu bông, Dê núi, Tắc kè, Chú lừa, Cua cảnh sát)
+      const showLiveZoneBg = (cellIndices, separatePads = false, label = '') => {
+        const gridEl = $('player-grid');
+        if (!gridEl) return;
+        gridEl.querySelectorAll('.demo-zone-bg-layer').forEach(n => n.remove());
+        const cellEls = Array.from(gridEl.querySelectorAll(':scope > div:not(.demo-zone-bg-layer)'));
+        const targets = cellIndices.map(i => cellEls[i]).filter(Boolean);
+        if (!targets.length) return;
+        const pad = 6;
+        const makeLayer = (l, t, w, h) => {
+          const layer = document.createElement('div');
+          layer.className = 'demo-zone-bg-layer';
+          layer.style.left = `${l - pad}px`;
+          layer.style.top = `${t - pad}px`;
+          layer.style.width = `${w + pad * 2}px`;
+          layer.style.height = `${h + pad * 2}px`;
+          gridEl.insertBefore(layer, gridEl.firstChild);
+        };
+        if (separatePads) {
+          targets.forEach(el => makeLayer(el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight));
+        } else {
+          const minL = Math.min(...targets.map(el => el.offsetLeft));
+          const minT = Math.min(...targets.map(el => el.offsetTop));
+          const maxR = Math.max(...targets.map(el => el.offsetLeft + el.offsetWidth));
+          const maxB = Math.max(...targets.map(el => el.offsetTop + el.offsetHeight));
+          makeLayer(minL, minT, maxR - minL, maxB - minT);
+        }
+        if (label && cardEl && cardEl.parentElement) {
+          const tag = document.createElement('div');
+          tag.className = 'demo-action-tag';
+          tag.textContent = label;
+          cardEl.parentElement.appendChild(tag);
+          setTimeout(() => tag.remove(), 1400);
+        }
+      };
+
+      if (!card.isFaceDown) {
+        const rowsN = state.config.rows || 2;
+        const colsN = state.config.cols || 3;
+        if (card.defId === 'sheep' && bonus > 0) {
+          const midCol = Array.from({ length: rowsN }, (_, rr) => rr * colsN + 1);
+          showLiveZoneBg(midCol, false, '✨ Nằm ở Cột giữa!');
+          await sleep(420);
+        } else if (card.defId === 'goat' && bonus > 0) {
+          showLiveZoneBg([0, 1, 2], false, '✨ Nằm ở Hàng trên!');
+          await sleep(420);
+        } else if (card.defId === 'chameleon' && bonus > 0) {
+          const corners = [0, colsN - 1, (rowsN - 1) * colsN, rowsN * colsN - 1];
+          showLiveZoneBg(corners, true, '✨ Nằm ở Ô góc!');
+          await sleep(420);
+        } else if (card.defId === 'donkey' && bonus > 0) {
+          const botRow = Array.from({ length: colsN }, (_, cc) => (rowsN - 1) * colsN + cc);
+          showLiveZoneBg(botRow, false, '✨ Hàng dưới +5🪙!');
+          await sleep(420);
+        } else if (card.defId === 'crab' && pts > 0 && (c === 0 || c === colsN - 1)) {
+          const sideCol = Array.from({ length: rowsN }, (_, rr) => rr * colsN + c);
+          showLiveZoneBg(sideCol, false, c === 0 ? '🦀 Cột trái an toàn!' : '🦀 Cột phải an toàn!');
+          await sleep(420);
+        }
+      }
+
+      if ((bonus > 0 || card.defId === 'cow') && (perUnit || card.defId === 'camel' || card.defId === 'capybara' || card.defId === 'hippopotamus' || card.defId === 'cow') && perInfo) {
+        if (perInfo.mode === 'cow_copy' && perInfo.adj && perInfo.adj.length > 0 && pts > 0) {
+          let bestEl = null;
+          let bestVal = -999;
+          for (let k = 0; k < perInfo.adj.length; k++) {
+            const adj = perInfo.adj[k];
+            const adjEl = document.querySelector(`#player-grid [data-uid="${adj.card.uid}"], #extra-row-grid [data-uid="${adj.card.uid}"]`);
+            const v = CARD_DEFS[adj.card.defId]?.baseFame || 0;
+            if (adjEl) {
+              adjEl.classList.add('per-target-glow');
+              spawnFloatingUnit(adjEl, `🔍 ${v}🪙`, 'sky');
+              sfx.countStep(k);
+              if (v >= bestVal) { bestVal = v; bestEl = adjEl; }
+              await sleep(460);
+            }
+          }
+          if (bestEl && cardEl) {
+            bestEl.classList.add('per-target-flash');
+            spawnFloatingUnit(bestEl, `★ Cao nhất: ${pts}🪙!`, 'amber');
+            await sleep(460);
+            animatePointTransferOrb(bestEl, cardEl, `⚡ +${pts}🪙`);
+            sfx.scoreEscalating(++combo.step, true);
+            showLiveComboBadge(combo.step);
+            await sleep(620);
+          }
+          popCardScore(pts, true);
+          updateLiveMeter(pts);
+        } else if (perInfo.mode === 'deck' && cardEl && cardEl.parentElement) {
+          const showN = Math.min(6, Math.max(1, perInfo.count));
+          const tray = document.createElement('div');
+          tray.className = 'deck-counter-tray';
+          tray.innerHTML = `<span class="text-[10px] font-extrabold text-sky-100">🃏 Chồng bài:</span>` +
+            Array.from({ length: showN }, (_, i) => `<span class="deck-mini-back" data-di="${i}">${i + 1}</span>`).join('');
+          cardEl.parentElement.appendChild(tray);
+          const backs = Array.from(tray.querySelectorAll('.deck-mini-back'));
+          for (let k = 0; k < backs.length; k++) {
+            backs[k].classList.add('counted');
+            if (perInfo.unit > 0) spawnFloatingUnit(backs[k], `+${perInfo.unit}🪙`);
+            sfx.countStep(combo.step + k);
+            await sleep(380);
+          }
+          await sleep(500);
+          tray.remove();
+          combo.step += 2;
+          showLiveComboBadge(combo.step);
+          sfx.scoreEscalating(combo.step, true);
+          popCardScore(bonus, true, base > 0 ? 'Thưởng ' : '');
+          updateLiveMeter(bonus);
+        } else if (perInfo.mode === 'slots' && perInfo.uids.length > 0) {
+          const targetEls = [];
+          for (let k = 0; k < perInfo.uids.length; k++) {
+            const tEl = document.querySelector(`#player-grid [data-uid="${perInfo.uids[k]}"], #extra-row-grid [data-uid="${perInfo.uids[k]}"]`);
+            if (tEl) {
+              targetEls.push(tEl);
+              tEl.classList.add('per-target-glow');
+              spawnFloatingUnit(tEl, `+${perInfo.unit}🪙`);
+              sfx.countStep(combo.step + k);
+              await sleep(520);
+            }
+          }
+          // Flash ALL counted targets together!
+          targetEls.forEach(tEl => tEl.classList.add('per-target-flash'));
+          await sleep(700);
+          combo.step += 1;
+          showLiveComboBadge(combo.step);
+          sfx.countFinish(combo.step);
+          popCardScore(bonus, false, base > 0 ? 'Thưởng ' : '');
+          updateLiveMeter(bonus);
+        } else if (perInfo.mode === 'camel_count' && perInfo.uids.length > 0) {
+          const targetEls = [];
+          for (let k = 0; k < perInfo.uids.length; k++) {
+            const tEl = document.querySelector(`#player-grid [data-uid="${perInfo.uids[k]}"], #extra-row-grid [data-uid="${perInfo.uids[k]}"]`);
+            if (tEl) {
+              targetEls.push(tEl);
+              tEl.classList.add('per-target-glow');
+              spawnFloatingUnit(tEl, `🐪 #${k + 1}`, 'amber');
+              sfx.countStep(combo.step + k);
+              await sleep(480);
+            }
+          }
+          targetEls.forEach(tEl => tEl.classList.add('per-target-flash'));
+          await sleep(640);
+          combo.step += 2;
+          showLiveComboBadge(combo.step);
+          sfx.scoreEscalating(combo.step, true);
+          if (cardEl && cardEl.parentElement) {
+            const badge = document.createElement('div');
+            badge.className = 'if-bonus-badge';
+            badge.textContent = '✨ KÍCH HOẠT NẾU!';
+            cardEl.parentElement.appendChild(badge);
+            setTimeout(() => badge.remove(), 1400);
+            launchConfetti(14, cardEl);
+          }
+          popCardScore(bonus, true, base > 0 ? 'Thưởng ' : '');
+          updateLiveMeter(bonus);
+        } else if (perInfo.mode === 'trash' && perInfo.defIds && perInfo.defIds.length > 0 && cardEl && cardEl.parentElement) {
+          const tray = document.createElement('div');
+          tray.className = 'trash-counter-tray';
+          tray.innerHTML = `<span class="text-[10px] font-extrabold text-rose-700">🗑️ ${perInfo.label}:</span>` +
+            perInfo.defIds.slice(0, 8).map(did => renderTrayMiniCardHTML(did, perInfo.unit === 2 ? '×2' : '')).join('');
+          cardEl.parentElement.appendChild(tray);
+          const chips = Array.from(tray.querySelectorAll('.mini-tray-card'));
+          for (let k = 0; k < chips.length; k++) {
+            chips[k].classList.add('counted');
+            spawnFloatingUnit(chips[k], `+${perInfo.unit}🪙`);
+            sfx.countStep(combo.step + k);
+            await sleep(520);
+          }
+          await sleep(620);
+          tray.remove();
+          combo.step += 1;
+          showLiveComboBadge(combo.step);
+          sfx.countFinish(combo.step);
+          popCardScore(bonus, false, base > 0 ? 'Thưởng ' : '');
+          updateLiveMeter(bonus);
+        } else {
+          // Fallback counter ticks on the card itself
+          const stepsCount = Math.min(10, Math.max(1, Math.round(bonus / (perUnit || 1))));
+          for (let k = 1; k <= stepsCount; k++) {
+            sfx.countStep(combo.step + k);
+            spawnFloatingUnit(cardEl, `+${perUnit || 1}🪙 (${k}/${stepsCount})`);
+            await sleep(420);
+          }
+          combo.step += 1;
+          showLiveComboBadge(combo.step);
+          sfx.countFinish(combo.step);
+          popCardScore(bonus, false, base > 0 ? 'Thưởng ' : '');
+          updateLiveMeter(bonus);
+        }
+      } else if (bonus > 0) {
+        // Non-PER bonus (IF bonus or special bonus)
+        combo.step += isIfTriggered ? 2 : 1;
+        showLiveComboBadge(combo.step);
+        sfx.scoreEscalating(combo.step, isIfTriggered);
+        if (isIfTriggered && cardEl && cardEl.parentElement) {
+          const badge = document.createElement('div');
+          badge.className = 'if-bonus-badge';
+          badge.textContent = '✨ KÍCH HOẠT NẾU!';
+          cardEl.parentElement.appendChild(badge);
+          setTimeout(() => badge.remove(), 1400);
+          launchConfetti(16, cardEl);
+        }
+        popCardScore(bonus, isIfTriggered, base > 0 ? 'Thưởng ' : '');
+        updateLiveMeter(bonus);
+      } else if (pts > 0) {
+        // Pure base card (no extra bonus)
+        combo.step += 1;
+        showLiveComboBadge(combo.step);
+        sfx.scoreEscalating(combo.step, false);
+        popCardScore(pts, false);
+        updateLiveMeter(pts);
+      } else if (pts < 0) {
+        combo.step = 0;
+        showLiveComboBadge(0);
+        sfx.bad();
+        popCardScore(pts, false);
+        updateLiveMeter(pts);
+      }
+
+      if (pts >= 8) {
+        launchConfetti(28, cardEl);
+        shakeStage();
+      }
+
+      if (!card.isFaceDown) {
+        addLog(`⭐ <b>${isOnlineHost ? p0.name + ' — ' : ''}${def.name}</b>: ${pts >= 0 ? '+' : ''}${pts}🪙 (${info.reason})`, pts > 0 ? 'emerald' : 'rose');
+        if (isOnlineHost) renderLogs();
+      }
+
+      await sleep(isIfTriggered ? 1350 : 1050);
+      document.querySelectorAll('#player-grid .demo-zone-bg-layer').forEach(n => n.remove());
+      document.querySelectorAll('.scoring-active, .synergy-highlight, .per-target-glow, .per-target-flash').forEach(el => el.classList.remove('scoring-active', 'synergy-highlight', 'per-target-glow', 'per-target-flash'));
     }
 
     async function runOnlineSinglePlayerFlip() {
@@ -3959,44 +5378,20 @@
       state.phase = 'CHECK_FAME';
       const breakdowns = scoreAllPlayers(state);
       const entries = allGridEntries(p0.grid);
-      let runningTotal = 0;
+      const combo = { step: 0, runningTotal: 0 };
       p0.fame = 0;
       renderAll();
       broadcastOnlineState();
 
       for (let i = 0; i < entries.length; i++) {
-        const { card, r, c } = entries[i];
-        const info = breakdowns[p0.id][card.uid];
-        const pts = info ? info.total : 0;
-        runningTotal += pts;
-        p0.fame = Math.max(0, runningTotal);
-        state.flipLiveScoringCardUid = card.uid;
-
-        renderAll();
-        const cardEl = document.querySelector(`#player-grid [data-uid="${card.uid}"], #extra-row-grid [data-uid="${card.uid}"]`);
-        if (cardEl) {
-          cardEl.classList.add('scoring-active');
-          const popup = document.createElement('div');
-          popup.className = `score-float ${pts < 0 ? 'neg' : ''}`;
-          popup.textContent = `${pts >= 0 ? '+' : ''}${pts}🪙`;
-          cardEl.parentElement.appendChild(popup);
-          setTimeout(() => popup.remove(), 2000);
-        }
-
-        if (pts > 0) sfx.score(i);
-        else if (pts < 0) sfx.bad();
-
-        if (!card.isFaceDown && pts !== 0) {
-          addLog(`⭐ <b>${p0.name} — ${CARD_DEFS[card.defId].name}</b>: ${pts >= 0 ? '+' : ''}${pts}🪙 (${info.reason})`, pts > 0 ? 'emerald' : 'rose');
-          renderLogs();
-        }
-        broadcastOnlineState();
-        await sleep(760);
+        const info = breakdowns[p0.id][entries[i].card.uid];
+        await animateCardScoreStep(p0, entries[i], info, i, entries.length, combo, true);
       }
 
       // Restore exact final score & pause briefly so everyone can admire the board
       scoreAllPlayers(state);
       state.flipLiveScoringCardUid = null;
+      resolvePredictionForPlayer(p0);
       addLog(`${p0.isBot ? '🤖' : '👤'} <b>${p0.name}</b> chốt điểm vòng này: <b>${p0.fame}🪙</b>!`, 'emerald');
       renderAll();
       broadcastOnlineState();
@@ -4019,6 +5414,7 @@
       const participants = isTie
         ? state.players.filter(p => state.tieBreakerIds.includes(p.id))
         : state.players;
+      updateRoundLeadersAndStats(participants);
 
       if (isFinal || isTie) {
         const finalScores = participants.map(p => ({
@@ -4126,7 +5522,7 @@
 
       await showCinemaBanner(
         isTie ? '⚔️ ĐẤU PHỤ TIE-BREAKER!' : (isFinal ? '🏁 FINAL FLIP!' : `VÒNG ${state.round} — ACTION!`),
-        isFinal ? 'Ai cao điểm nhất lượt này sẽ thắng chung cuộc!' : 'Đang xáo bài và lật từng lá vào sân khấu...'
+        isFinal ? 'Ai cao điểm nhất lượt này sẽ thắng chung cuộc!' : (isTestMode && testDeckConfig.preserveOrder ? 'Chế độ Test: Chia bài theo đúng thứ tự bạn đã chọn...' : 'Đang xáo bài và lật từng lá vào sân khấu...')
       );
 
       // Determine participating players (all unless Tie-Breaker)
@@ -4151,42 +5547,96 @@
         p0.grid = createEmptyGrid(state.config.rows, state.config.cols);
         renderPlayerGrid(p0, false, 0);
 
+        const popLiveTag = (targetEl, text, dur = 1200) => {
+          if (!targetEl || !targetEl.parentElement) return;
+          const tag = document.createElement('div');
+          tag.className = 'demo-action-tag';
+          tag.textContent = text;
+          targetEl.parentElement.style.position = 'relative';
+          targetEl.parentElement.appendChild(tag);
+          setTimeout(() => tag.remove(), dur);
+        };
+        const getLiveCellEl = (rr, cc) => {
+          if (rr === -1) {
+            const extraCells = Array.from(document.querySelectorAll('#extra-row-grid > div'));
+            return extraCells[cc] || null;
+          }
+          const gridCells = Array.from(document.querySelectorAll('#player-grid > div:not(.demo-zone-bg-layer)'));
+          return gridCells[rr * (state.config.cols || 3) + cc] || null;
+        };
+
         for (const ev of playerEvents) {
           if (ev.type === 'PLACE_CARD') {
             ensureCell(p0.grid, ev.r, ev.c).push(ev.card);
             sfx.flip();
             renderPlayerGrid(p0, false, 0);
             const cardEl = document.querySelector(`#player-grid [data-uid="${ev.card.uid}"], #extra-row-grid [data-uid="${ev.card.uid}"]`);
-            if (cardEl) cardEl.classList.add('flip-enter');
+            if (cardEl) {
+              cardEl.classList.add(ev.stacked ? 'demo-stack-drop' : 'flip-enter');
+              if (ev.faceDown) {
+                popLiveTag(cardEl, '🔄 Bị úp (0🪙)!', 1100);
+                cardEl.classList.add('demo-anim-flip3d');
+              } else if (ev.stacked) {
+                popLiveTag(cardEl, '📚 Xếp chồng!', 1000);
+              }
+            }
             if (ev.note) addLog(`✨ ${ev.note}`, 'sky');
-            await sleep(340);
+            await sleep(480);
           } else if (ev.type === 'TRIGGER_NOTE') {
             addLog(`⚡ ${ev.text}`, 'amber');
             await sleep(240);
           } else if (ev.type === 'FLIP_CARD_STATE') {
-            const loc = findCardLocation(p0.grid, ev.uid);
-            if (loc) loc.stack[loc.idx].isFaceDown = ev.isFaceDown;
+            const beforeEl = document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`);
+            if (beforeEl) {
+              popLiveTag(beforeEl, ev.isFaceDown ? '🔄 Lật úp (0🪙)!' : '✨ Lật ngửa!', 1200);
+              beforeEl.classList.add('demo-anim-flip3d');
+            }
             sfx.bad();
             addLog(`🔄 ${ev.text}`, 'rose');
-            renderPlayerGrid(p0, false, 0);
             await sleep(340);
+            const loc = findCardLocation(p0.grid, ev.uid);
+            if (loc) loc.stack[loc.idx].isFaceDown = ev.isFaceDown;
+            renderPlayerGrid(p0, false, 0);
+            const afterEl = document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`);
+            if (afterEl) afterEl.classList.add('flip-enter');
+            await sleep(420);
           } else if (ev.type === 'MOVE_CARD') {
+            const fromEl = document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`);
+            const toCellEl = getLiveCellEl(ev.toR, ev.toC);
+            if (fromEl && toCellEl) {
+              popLiveTag(fromEl, '🦘 Di chuyển!', 1000);
+              animateCardSlideGhost(fromEl, toCellEl);
+              fromEl.style.opacity = '0.15';
+              sfx.flip();
+              await sleep(480);
+            } else {
+              sfx.flip();
+            }
             const loc = findCardLocation(p0.grid, ev.uid);
             if (loc) {
               const [moved] = loc.stack.splice(loc.idx, 1);
               ensureCell(p0.grid, ev.toR, ev.toC).push(moved);
             }
-            sfx.flip();
             addLog(`🦘 ${ev.text}`, 'sky');
             renderPlayerGrid(p0, false, 0);
-            await sleep(340);
+            const landedEl = document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`);
+            if (landedEl) landedEl.classList.add('demo-stack-drop');
+            await sleep(460);
           } else if (ev.type === 'RETURN_CARD') {
+            const retEl = document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`);
+            if (retEl) {
+              popLiveTag(retEl, '↩️ Về đáy bộ bài!', 1100);
+              retEl.classList.add('demo-return-deck');
+              sfx.runAway();
+              await sleep(620);
+            } else {
+              sfx.dismiss();
+            }
             const loc = findCardLocation(p0.grid, ev.uid);
             if (loc) loc.stack.splice(loc.idx, 1);
-            sfx.dismiss();
             addLog(`🦓 ${ev.text}`, 'amber');
             renderPlayerGrid(p0, false, 0);
-            await sleep(340);
+            await sleep(320);
           }
         }
         p0.grid = finalGridSnapshot;
@@ -4199,54 +5649,22 @@
 
       if (participants.some(p => p.id === p0.id)) {
         const entries = allGridEntries(p0.grid);
-        let runningTotal = 0;
+        const combo = { step: 0, runningTotal: 0 };
         $('player-fame').textContent = '0🪙';
         updatePlayerLiveRuler(0, state.config.targetFame);
 
         for (let i = 0; i < entries.length; i++) {
-          const { card, r, c } = entries[i];
-          const info = breakdowns[p0.id][card.uid];
-          const pts = info ? info.total : 0;
-
-          const cardEl = document.querySelector(`#player-grid [data-uid="${card.uid}"], #extra-row-grid [data-uid="${card.uid}"]`);
-          if (cardEl) {
-            cardEl.classList.add('scoring-active');
-            // Highlight orthogonal neighbors if synergy card
-            if (['dragonfly', 'cow', 'chameleon', 'lion', 'clownfish', 'rhinoceros'].includes(card.defId) && !card.isFaceDown) {
-              for (const adj of getAdjacentFaceUpCards(p0.grid, r, c)) {
-                const adjEl = document.querySelector(`#player-grid [data-uid="${adj.card.uid}"]`);
-                if (adjEl) adjEl.classList.add('synergy-highlight');
-              }
-            }
-            // Spawn floating score popup
-            const popup = document.createElement('div');
-            popup.className = `score-float ${pts < 0 ? 'neg' : ''}`;
-            popup.textContent = `${pts >= 0 ? '+' : ''}${pts}🪙`;
-            cardEl.parentElement.appendChild(popup);
-            setTimeout(() => popup.remove(), 2000);
-          }
-
-          if (pts > 0) sfx.score(i);
-          else if (pts < 0) sfx.bad();
-
-          runningTotal += pts;
-          const liveScore = Math.max(0, runningTotal);
-          $('player-fame').textContent = `${liveScore}🪙`;
-          updatePlayerLiveRuler(liveScore, state.config.targetFame);
-
-          if (!card.isFaceDown && pts !== 0) {
-            addLog(`⭐ <b>${CARD_DEFS[card.defId].name}</b>: ${pts >= 0 ? '+' : ''}${pts}🪙 (${info.reason})`, pts > 0 ? 'emerald' : 'rose');
-          }
-
-          await sleep(760);
-          document.querySelectorAll('.scoring-active, .synergy-highlight').forEach(el => el.classList.remove('scoring-active', 'synergy-highlight'));
+          const info = breakdowns[p0.id][entries[i].card.uid];
+          await animateCardScoreStep(p0, entries[i], info, i, entries.length, combo, false);
         }
       }
 
-      // Log other participants' totals
+      // Log other participants' totals & crown round leader
       for (const p of participants) {
         if (p.id !== p0.id) addLog(`${p.isBot ? '🤖' : '👤'} <b>${p.name}</b> đạt <b>${p.fame}🪙</b> ở vòng này.`, p.isBot ? 'slate' : 'sky');
       }
+      updateRoundLeadersAndStats(participants);
+      if (tutorialStep === 1) { tutorialStep = 2; updateTutorialUI(); }
 
       // Check Final Flip / Tie-Breaker resolution
       if (isFinal || isTie) {
@@ -4384,8 +5802,10 @@
       const def = CARD_DEFS[hired.defId];
       sfx.hire();
 
+      if (tutorialStep === 2) { tutorialStep = 3; updateTutorialUI(); }
       // Special ON_HIRE triggers
       if (def.id === 'pig' || def.id === 'bomber') {
+        if (p0.stats) p0.stats.pigsBombsSent += 1;
         const msg = def.id === 'bomber'
           ? `${p0.name} vừa thuê Bom Hẹn Giờ (-2🪙)! Chọn bộ bài để gài bom (hoặc tự giữ để ghép Lính Cứu Hỏa):`
           : `${p0.name} vừa thuê Heo! Chọn nơi nhét lá Heo (-1🪙):`;
@@ -4471,6 +5891,10 @@
     function executeDismiss(player, cardUid, costPaid) {
       const loc = findCardLocation(player.grid, cardUid);
       if (!loc) return;
+      if (!player.isBot) {
+        const runMsg = CARD_DEFS[loc.stack[loc.idx]?.defId]?.id === 'donkey' ? '🛒 Đi chợ xong!' : '💨 Xóa khỏi bàn!';
+        animateCardRunAway(cardUid, runMsg);
+      }
       const [removed] = loc.stack.splice(loc.idx, 1);
       const def = CARD_DEFS[removed.defId];
 
@@ -4483,6 +5907,8 @@
       }
 
       player.dismissed.push(removed);
+      if (player.stats) player.stats.totalDismissed += 1;
+      if (tutorialStep === 2) { tutorialStep = 3; updateTutorialUI(); }
       if (def.id === 'crow' && player.isBot && state.market.length > 0) {
         // Bot takes highest-rank non-pig card from Market for free
         let bestI = 0;
@@ -4502,6 +5928,12 @@
     }
 
     async function finishCurrentMarketTurn() {
+      clearMarketTimer();
+      if (tutorialStep === 3) {
+        tutorialStep = 0;
+        updateTutorialUI();
+        showToast('🎓 Hoàn thành hướng dẫn 1 phút! Chúc bạn chơi vui vẻ!');
+      }
       dismissMode = false;
       refillMarket(state);
 
@@ -4907,10 +6339,34 @@
         `;
       }).join('');
 
+      const myIdx = (onlineState.connected && onlineState.started) ? (onlineState.myIdx || 0) : 0;
+      const myPlayer = state.players[myIdx];
+      recordGameResult(winnerId === myIdx, myPlayer?.stats?.bestRoundScore || myPlayer?.fame || 0);
+      launchConfetti(42);
+
+      const pickTop = (fn) => {
+        let bestP = null, bestV = 0;
+        for (const p of state.players) {
+          const v = fn(p) || 0;
+          if (v > bestV) { bestV = v; bestP = p; }
+        }
+        return bestP ? { name: bestP.name, val: bestV } : null;
+      };
+      const awLuck = pickTop(p => p.stats?.bestRoundScore || p.fame || 0);
+      const awClean = pickTop(p => (p.stats?.totalDismissed || 0) || (p.dismissed?.length || 0));
+      const awTroll = pickTop(p => p.stats?.pigsBombsSent || 0);
+      const awStack = pickTop(p => p.stats?.totalStacks || 0);
+      const awardCards = [
+        awLuck ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold text-amber-700">🍀 Thánh Nhân Phẩm</div><div class="font-extrabold text-xs text-slate-900">${awLuck.name} (${awLuck.val}🪙/vòng)</div></div>` : '',
+        awClean ? `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold text-emerald-700">🧹 Chuyên Gia Dọn Rác</div><div class="font-extrabold text-xs text-slate-900">${awClean.name} (bỏ ${awClean.val} lá)</div></div>` : '',
+        awTroll ? `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200"><div class="text-[10px] font-bold text-rose-700">🐷 Trùm Phá Đám</div><div class="font-extrabold text-xs text-slate-900">${awTroll.name} (nhét ${awTroll.val} lá)</div></div>` : '',
+        awStack ? `<div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200"><div class="text-[10px] font-bold text-sky-700">🏗️ Kiến Trúc Sư Xếp Chồng</div><div class="font-extrabold text-xs text-slate-900">${awStack.name} (+${awStack.val} tầng)</div></div>` : ''
+      ].filter(Boolean).join('');
+
       openModal(
-        winnerId === 0 ? '🎉 CHÚC MỪNG! BẠN ĐÃ CHIẾN THẮNG!' : (winnerId === null ? '💀 HẾT BÀI — THUA SOLO!' : `🏆 ${state.players[winnerId].name} CHIẾN THẮNG!`),
+        winnerId === myIdx ? '🎉 CHÚC MỪNG! BẠN ĐÃ CHIẾN THẮNG!' : (winnerId === null ? '💀 HẾT BÀI — THUA SOLO!' : `🏆 ${state.players[winnerId].name} CHIẾN THẮNG!`),
         `Bảng xếp hạng chung cuộc sau Vòng ${state.round} (Lưới ${state.config.gridMode})`,
-        `<div class="space-y-2">${rows}</div>`,
+        `<div class="space-y-2">${rows}</div>${awardCards ? `<div class="mt-3 pt-3 border-t border-[#e4ddd0]"><div class="font-cartoon text-sm text-[#1c6fa0] mb-2">🏅 Danh hiệu vui cuối trận</div><div class="grid grid-cols-2 gap-2">${awardCards}</div></div>` : ''}`,
         `<button id="btn-play-again" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm">🔄 Chơi ván mới</button>`
       );
       $('btn-play-again').addEventListener('click', () => {
@@ -5139,6 +6595,7 @@
         marketSize: Number($('select-market-size').value) || 5,
         maxDeckSize: Number($('select-max-deck').value) || 0,
         actionsPerTurn: Number($('select-actions-turn').value) || 2,
+        turnTimerSec: Number($('select-turn-timer')?.value || 0),
         humanCount,
         botCount,
         humanNames,
@@ -5205,7 +6662,333 @@
       $('btn-ptt').addEventListener('click', () => micCtrl.toggleRecording());
     }
 
-    const speedMap = { 'speed-1x': 1, 'speed-2x': 0.45, 'speed-instant': 0 };
+    document.querySelectorAll('.emote-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const emoji = btn.dataset.emote || '😂';
+        const text = btn.dataset.text || '';
+        const sfxKind = btn.dataset.sfx || null;
+        const sender = (onlineState.connected && onlineState.localName) ? onlineState.localName : (getViewedPlayer()?.name || 'Bạn');
+        spawnEmoteBubble(sender, emoji, text, sfxKind);
+        if (onlineState.connected) {
+          sendOnlineMsg({ type: 'EMOTE', sender, emoji, text, sfxKind });
+        }
+      });
+    });
+
+    const castPrediction = (choice) => {
+      if (!state) return;
+      const target = state.players[state.activeFlipIdx];
+      if (!target) return;
+      currentPrediction = { targetId: target.id, choice };
+      sfx.flip();
+      updatePredictionBarUI();
+      if (onlineState.connected) {
+        sendOnlineMsg({ type: 'BET_PREDICT', sender: onlineState.localName || 'Bạn', choice });
+      }
+      showToast(`🔮 Đã cược ${target.name}: ${choice === 'high' ? '🔥 Ăn đậm (≥12🪙)' : '💀 Xịt rồi (<12🪙)'}!`);
+    };
+    if ($('btn-predict-high')) $('btn-predict-high').addEventListener('click', () => castPrediction('high'));
+    if ($('btn-predict-low')) $('btn-predict-low').addEventListener('click', () => castPrediction('low'));
+
+    if ($('btn-close-tutorial')) {
+      $('btn-close-tutorial').addEventListener('click', () => {
+        tutorialStep = 0;
+        updateTutorialUI();
+      });
+    }
+
+
+    // =========================================================================
+    // V5 LIVE DECK SANDBOX / TEST MODE (Chạy thử bộ bài đúng thứ tự trên bàn chơi!)
+    // =========================================================================
+    let isTestMode = false;
+    let testDeckConfig = {
+      gridMode: '3x2',
+      preserveOrder: true,
+      deckIds: ['ostrich', 'dragonfly', 'camel', 'camel', 'sheep', 'cat', 'bee', 'snail'],
+      trashIds: ['caterpillar', 'caterpillar', 'skunk', 'bee']
+    };
+
+    function updateTestModeBannerText() {
+      const el = $('test-mode-banner-text');
+      if (!el) return;
+      const orderTag = testDeckConfig.preserveOrder ? '🔒 Đúng thứ tự' : '🔀 Xáo ngẫu nhiên';
+      el.innerHTML = `🧪 <b>CHẾ ĐỘ TEST (${testDeckConfig.gridMode} · ${orderTag}):</b> ${testDeckConfig.deckIds.length} lá trong bộ · ${testDeckConfig.trashIds.length} lá Thùng rác`;
+    }
+
+    function launchTestDeckMatch(autoRun = true) {
+      if (!testDeckConfig.deckIds.length) {
+        showToast('⚠️ Hãy chọn ít nhất 1 lá bài để test!');
+        return;
+      }
+      if (onlineState.connected) disconnectOnline(true);
+      clearMarketTimer();
+      isTestMode = true;
+      const gMode = testDeckConfig.gridMode === '3x3' ? '3x3' : '3x2';
+      state = createInitialState({
+        gridMode: gMode,
+        humanCount: 1,
+        botCount: 1,
+        targetFame: gMode === '3x3' ? 45 : 30,
+        marketSize: 6,
+        maxDeckSize: 0,
+        actionsPerTurn: 3,
+        pack: 'all',
+        bigButton: true,
+        turnTimerSec: 0
+      });
+      const p0 = state.players[0];
+      p0.name = 'Bạn (Test)';
+      p0.deck = testDeckConfig.deckIds.map(id => makeInstance(id, 0));
+      p0.dismissed = testDeckConfig.trashIds.map(id => makeInstance(id, 0));
+      if (state.players[1]) state.players[1].name = 'Bot Đối chiếu';
+      viewedPlayerIdx = 0;
+      $('test-mode-banner')?.classList.remove('hidden');
+      updateTestModeBannerText();
+      closeModal();
+      renderAll();
+      addLog(`🧪 <b>Chế độ Test Bộ Bài (${gMode}):</b> Đã nạp <b>${p0.deck.length} lá</b> (${testDeckConfig.preserveOrder ? 'chia đúng thứ tự' : 'xáo ngẫu nhiên'}) và <b>${p0.dismissed.length} lá</b> trong Thùng rác.`, 'sky');
+      if (autoRun) {
+        setTimeout(() => {
+          if (!isAnimating && state && state.phase === 'READY_TO_FLIP') runFlipPhase();
+        }, 120);
+      } else {
+        showToast('🧪 Đã nạp bộ test lên bàn! Bấm "Lật bài!" để chạy thử.');
+      }
+    }
+
+    function resetAndReflipTestDeck(forceShuffle = false) {
+      if (!isTestMode || isAnimating) return;
+      testDeckConfig.preserveOrder = !forceShuffle;
+      const p0 = state.players[0];
+      p0.grid = createEmptyGrid(state.config.rows, state.config.cols);
+      p0.deck = testDeckConfig.deckIds.map(id => makeInstance(id, 0));
+      p0.dismissed = testDeckConfig.trashIds.map(id => makeInstance(id, 0));
+      p0.fame = 0;
+      p0.fameSpent = 0;
+      p0.bigButtonReady = true;
+      if (state.players[1]) {
+        state.players[1].grid = createEmptyGrid(state.config.rows, state.config.cols);
+        state.players[1].fame = 0;
+      }
+      state.phase = 'READY_TO_FLIP';
+      viewedPlayerIdx = 0;
+      updateTestModeBannerText();
+      renderAll();
+      runFlipPhase();
+    }
+
+    function openTestDeckModal() {
+      let searchQ = '';
+      let targetTab = 'deck'; // 'deck' | 'trash'
+      const presets = [
+        { name: '🪲 Chuồn chuồn + Bọ rùa', deck: ['dragonfly', 'ladybug', 'bee', 'snail', 'camel', 'sheep', 'bee', 'snail'], trash: [] },
+        { name: '🦩 Xếp chồng Đà điểu + Thỏ + Gấu', deck: ['ostrich', 'snail', 'eagle', 'caterpillar', 'rabbit', 'bear', 'sheep', 'camel'], trash: [] },
+        { name: '🦅 Lật úp Đại bàng + Voi + Bò tót', deck: ['eagle', 'caterpillar', 'elephant', 'bull', 'swordfish', 'bee', 'snail'], trash: [] },
+        { name: '🐱 Mèo + Hổ + Chồn túi (Thùng rác)', deck: ['cat', 'tiger', 'opossum', 'capybara', 'cow', 'elephant', 'bee', 'snail', 'camel'], trash: ['caterpillar', 'caterpillar', 'skunk', 'bee', 'spider', 'spider'] },
+        { name: '🫏 Chú lừa + Sóc đất + Kỳ nhông', deck: ['salamander', 'caterpillar', 'donkey', 'groundhog', 'monkey', 'snake', 'bee', 'snail'], trash: [] }
+      ];
+
+      const renderModal = () => {
+        const q = searchQ.trim().toLowerCase();
+        const defs = Object.values(CARD_DEFS).filter(d => !q || d.name.toLowerCase().includes(q) || (d.vi || '').toLowerCase().includes(q)).sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
+        const slotCount = testDeckConfig.gridMode === '3x3' ? 9 : 6;
+
+        const renderOrderedDeckChips = (arr) => arr.length
+          ? arr.map((id, idx) => {
+              const cd = CARD_DEFS[id] || CARD_DEFS.bee;
+              const isOnBoard = idx < slotCount;
+              const posLabel = isOnBoard ? `Ô ${idx + 1}` : `Dự bị #${idx + 1}`;
+              return `
+                <div class="inline-flex items-center gap-1 pl-1.5 pr-1 py-0.5 rounded-xl text-[11px] font-bold text-white shadow-sm border ${isOnBoard ? 'border-white/90' : 'border-dashed border-white/60 opacity-90'}" style="background:${cd.bg}">
+                  <span class="px-1 py-0.2 rounded-md bg-black/25 text-[9.5px] font-extrabold">${posLabel}</span>
+                  <span>${cd.emoji} ${cd.name}</span>
+                  <button type="button" data-move-dir="-1" data-move-idx="${idx}" ${idx === 0 ? 'disabled' : ''} class="w-4 h-4 rounded bg-black/20 hover:bg-black/40 disabled:opacity-30 text-[9px] leading-none flex items-center justify-center" title="Dời lên trước">◀</button>
+                  <button type="button" data-move-dir="1" data-move-idx="${idx}" ${idx === arr.length - 1 ? 'disabled' : ''} class="w-4 h-4 rounded bg-black/20 hover:bg-black/40 disabled:opacity-30 text-[9px] leading-none flex items-center justify-center" title="Dời ra sau">▶</button>
+                  <button type="button" data-rm-kind="deck" data-rm-idx="${idx}" class="w-4 h-4 rounded bg-black/25 hover:bg-rose-600 text-[10px] leading-none flex items-center justify-center" title="Gỡ lá này">×</button>
+                </div>
+              `;
+            }).join('')
+          : `<span class="text-[11px] text-slate-400 italic">Trống — bấm lá bài bên dưới để thêm theo thứ tự Ô 1, Ô 2...</span>`;
+
+        const renderTrashChips = (arr) => arr.length
+          ? arr.map((id, idx) => {
+              const cd = CARD_DEFS[id] || CARD_DEFS.bee;
+              return `<button type="button" data-rm-kind="trash" data-rm-idx="${idx}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold text-white shadow-sm hover:opacity-80" style="background:${cd.bg}" title="Bấm để gỡ">${cd.emoji} ${cd.name} ×</button>`;
+            }).join('')
+          : `<span class="text-[11px] text-slate-400 italic">Trống — bấm lá bài bên dưới để thêm vào Thùng rác</span>`;
+
+        const html = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#faf8f3] border border-[#e4ddd0] rounded-xl px-2.5 py-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-extrabold text-slate-700">Bàn chơi:</span>
+                <button type="button" data-test-grid="3x2" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${testDeckConfig.gridMode === '3x2' ? 'bg-[#2b9bd8] text-white shadow-sm' : 'bg-white text-slate-600 border border-[#dfd8c8]'}">3×2 (6 ô)</button>
+                <button type="button" data-test-grid="3x3" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${testDeckConfig.gridMode === '3x3' ? 'bg-[#2b9bd8] text-white shadow-sm' : 'bg-white text-slate-600 border border-[#dfd8c8]'}">3×3 (9 ô)</button>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-900 cursor-pointer select-none">
+                <input id="chk-test-preserve-order" type="checkbox" ${testDeckConfig.preserveOrder ? 'checked' : ''} class="w-4 h-4 accent-purple-600 rounded" />
+                <span>🔒 Chia đúng thứ tự đã xếp (không xáo)</span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${presets.map((pr, i) => `<button type="button" data-preset="${i}" class="px-2.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-900 text-[11px] font-bold">${pr.name}</button>`).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              <div class="md:col-span-2 p-2.5 rounded-2xl border-2 ${targetTab === 'deck' ? 'border-blue-500 bg-blue-50/40' : 'border-[#e4ddd0] bg-white'}">
+                <div class="flex items-center justify-between mb-1.5">
+                  <button type="button" data-tab="deck" class="text-xs font-extrabold text-blue-800">🃏 Thứ tự chia bài (${testDeckConfig.deckIds.length} lá · bấm ◀ ▶ để đổi vị trí)</button>
+                  <button type="button" id="btn-clear-test-deck" class="text-[10px] font-bold text-rose-600 hover:underline">Xóa hết</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">${renderOrderedDeckChips(testDeckConfig.deckIds)}</div>
+              </div>
+              <div class="p-2.5 rounded-2xl border-2 ${targetTab === 'trash' ? 'border-rose-500 bg-rose-50/40' : 'border-[#e4ddd0] bg-white'}">
+                <div class="flex items-center justify-between mb-1.5">
+                  <button type="button" data-tab="trash" class="text-xs font-extrabold text-rose-700">🗑️ Thùng rác (${testDeckConfig.trashIds.length} lá)</button>
+                  <button type="button" id="btn-clear-test-trash" class="text-[10px] font-bold text-rose-600 hover:underline">Xóa hết</button>
+                </div>
+                <div class="flex flex-wrap gap-1 max-h-28 overflow-y-auto">${renderTrashChips(testDeckConfig.trashIds)}</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="test-deck-search" type="text" value="${searchQ}" placeholder="🔍 Tìm tên nhân vật để thêm vào ${targetTab === 'deck' ? 'Thứ tự chia bài' : 'Thùng rác'}..." class="flex-1 min-w-[180px] bg-white border border-[#dfd8c8] rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800" />
+              <button type="button" id="btn-load-test-only" class="px-3 py-1.5 rounded-xl bg-white hover:bg-purple-50 text-purple-800 border border-purple-300 font-bold text-xs">📋 Nạp lên bàn</button>
+              <button type="button" id="btn-run-test-deck" class="toon-btn px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-sm">▶ Chia bài & Tính điểm ngay!</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 max-h-56 overflow-y-auto pr-1">
+              ${defs.map(d => `
+                <button type="button" data-add-card="${d.id}" class="text-left p-1.5 rounded-xl border border-[#e4ddd0] bg-white hover:border-purple-400 hover:bg-purple-50/40 flex items-center gap-1.5 transition">
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center overflow-hidden shrink-0 border border-white shadow-sm" style="background:${d.bg}">
+                    ${customArtMap[d.id] ? `<img src="${customArtMap[d.id]}" class="w-full h-full object-cover" />` : `<span class="text-base">${d.emoji}</span>`}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[10.5px] font-bold text-slate-800 truncate">${d.name}</div>
+                    <div class="text-[9.5px] text-slate-500">H${d.rank} · ${d.baseFame}🪙</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        openModal(
+          '🧪 Phòng Test Bộ Bài (Chạy thử ngoài bàn chơi)',
+          'Chọn từng lá theo đúng thứ tự chia bài (Ô 1 → Ô 6/9), dùng ◀ ▶ để sắp xếp rồi bấm chạy để bàn chơi tự lật và tính điểm.',
+          html
+        );
+
+        $('test-deck-search')?.addEventListener('input', e => {
+          searchQ = e.target.value;
+          const pos = e.target.selectionStart;
+          renderModal();
+          const inp = $('test-deck-search');
+          if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        });
+        $('chk-test-preserve-order')?.addEventListener('change', e => {
+          testDeckConfig.preserveOrder = e.target.checked;
+        });
+        document.querySelectorAll('[data-test-grid]').forEach(b => b.addEventListener('click', () => {
+          testDeckConfig.gridMode = b.dataset.testGrid;
+          renderModal();
+        }));
+        $('btn-run-test-deck')?.addEventListener('click', () => launchTestDeckMatch(true));
+        $('btn-load-test-only')?.addEventListener('click', () => launchTestDeckMatch(false));
+        $('btn-clear-test-deck')?.addEventListener('click', () => { testDeckConfig.deckIds = []; renderModal(); });
+        $('btn-clear-test-trash')?.addEventListener('click', () => { testDeckConfig.trashIds = []; renderModal(); });
+        document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { targetTab = b.dataset.tab; renderModal(); }));
+        document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+          const pr = presets[Number(b.dataset.preset)];
+          testDeckConfig.deckIds = [...pr.deck];
+          testDeckConfig.trashIds = [...pr.trash];
+          renderModal();
+        }));
+        document.querySelectorAll('[data-add-card]').forEach(b => b.addEventListener('click', () => {
+          if (targetTab === 'deck') testDeckConfig.deckIds.push(b.dataset.addCard);
+          else testDeckConfig.trashIds.push(b.dataset.addCard);
+          sfx.flip();
+          renderModal();
+        }));
+        document.querySelectorAll('[data-move-dir]').forEach(b => b.addEventListener('click', () => {
+          const idx = Number(b.dataset.moveIdx);
+          const dir = Number(b.dataset.moveDir);
+          const next = idx + dir;
+          if (next >= 0 && next < testDeckConfig.deckIds.length) {
+            const arr = testDeckConfig.deckIds;
+            [arr[idx], arr[next]] = [arr[next], arr[idx]];
+            sfx.flip();
+            renderModal();
+          }
+        }));
+        document.querySelectorAll('[data-rm-kind]').forEach(b => b.addEventListener('click', () => {
+          const idx = Number(b.dataset.rmIdx);
+          if (b.dataset.rmKind === 'deck') testDeckConfig.deckIds.splice(idx, 1);
+          else testDeckConfig.trashIds.splice(idx, 1);
+          renderModal();
+        }));
+      };
+      renderModal();
+    }
+
+    if ($('btn-test-deck')) $('btn-test-deck').addEventListener('click', openTestDeckModal);
+    if ($('btn-test-reflip')) $('btn-test-reflip').addEventListener('click', () => resetAndReflipTestDeck(false));
+    if ($('btn-test-reflip-shuffle')) $('btn-test-reflip-shuffle').addEventListener('click', () => resetAndReflipTestDeck(true));
+    if ($('btn-test-edit')) $('btn-test-edit').addEventListener('click', openTestDeckModal);
+    if ($('btn-test-exit')) $('btn-test-exit').addEventListener('click', () => {
+      isTestMode = false;
+      $('test-mode-banner')?.classList.add('hidden');
+      $('btn-new-game')?.click();
+    });
+
+    if ($('btn-records')) {
+      $('btn-records').addEventListener('click', () => {
+        const rec = loadPersonalRecords();
+        const winRate = rec.games > 0 ? Math.round((rec.wins / rec.games) * 100) : 0;
+        openModal(
+          '🏆 Kỷ Lục Cá Nhân & Hướng Dẫn 1 Phút',
+          'Thành tích được lưu tự động trên trình duyệt này.',
+          `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+            <div class="p-3 rounded-2xl bg-[#faf8f3] border border-[#e4ddd0] text-center">
+              <div class="text-[11px] font-bold text-slate-500">Tổng số ván</div>
+              <div class="font-cartoon text-2xl text-[#1c6fa0]">${rec.games}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+              <div class="text-[11px] font-bold text-emerald-700">Thắng (${winRate}%)</div>
+              <div class="font-cartoon text-2xl text-emerald-600">${rec.wins}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+              <div class="text-[11px] font-bold text-amber-700">Chuỗi thắng tốt nhất</div>
+              <div class="font-cartoon text-2xl text-amber-600">🔥 ${rec.bestStreak}</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+              <div class="text-[11px] font-bold text-rose-700">Kỷ lục 1 vòng</div>
+              <div class="font-cartoon text-2xl text-rose-600">${rec.bestRound}🪙</div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-slate-700">
+              <div class="font-bold text-[#1c6fa0] mb-0.5">🎓 Mới chơi FlipToons lần đầu?</div>
+              <div>Bật thanh hướng dẫn từng bước ngay trên bàn chơi (chỉ mất 1 phút để nắm luật!).</div>
+            </div>
+            <button id="btn-start-tutorial" type="button" class="px-3.5 py-2 rounded-xl bg-[#2b9bd8] hover:bg-[#228ac4] text-white font-bold text-xs shadow-sm">Bắt đầu Hướng dẫn</button>
+          </div>`,
+          `<button id="btn-close-rec-ok" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">Đóng</button>`
+        );
+        if ($('btn-close-rec-ok')) $('btn-close-rec-ok').addEventListener('click', closeModal);
+        if ($('btn-start-tutorial')) {
+          $('btn-start-tutorial').addEventListener('click', () => {
+            closeModal();
+            tutorialStep = state && state.phase === 'MARKET_TURN' ? 2 : 1;
+            updateTutorialUI();
+            showToast('🎓 Đã bật hướng dẫn 1 phút ngay trên sân khấu!');
+          });
+        }
+      });
+    }
+
+    const speedMap = { 'speed-1x': 1.45, 'speed-2x': 0.65, 'speed-instant': 0 };
     Object.keys(speedMap).forEach(id => {
       $(id).addEventListener('click', () => {
         speedMultiplier = speedMap[id];
@@ -5852,22 +7635,22 @@
         }
         if (d.id === 'caterpillar') {
           return [
-            sc('Loại bỏ giá rẻ (3🪙)', [
-              mk('caterpillar', { role: 'focus', tag: 'Dismiss 3🪙' }), mk('snail', { tag: '+2🪙' }), mk('bee', { tag: '+1🪙' }),
+            sc('Loại bỏ giá rẻ (còn 3🪙)', [
+              mk('caterpillar', { role: 'focus', tag: 'Loại bỏ còn 3🪙' }), mk('snail', { tag: '+2🪙' }), mk('bee', { tag: '+1🪙' }),
               mk('camel', { tag: '+4🪙' }), mk('dragonfly'), mk('snail')
-            ], 'Chi phí Loại bỏ: chỉ 3🪙 (thay vì 5🪙 như lá thường)')
+            ], 'Chi phí Loại bỏ: chỉ còn 3🪙 (thay vì 5🪙 như lá thường)')
           ];
         }
         if (d.id === 'ladybug') {
           return [
             sc('TH 1: Nằm Ô 2 (giảm giá 3 ô kề)', [
-              mk('mosquito', { role: 'synergy', tag: 'Dismiss 3🪙' }), mk('ladybug', { role: 'focus', tag: 'Giảm giá' }), mk('crow', { role: 'synergy', tag: 'Dismiss 3🪙' }),
-              mk('spider'), mk('mosquito', { role: 'synergy', tag: 'Dismiss 3🪙' }), mk('grasshopper')
-            ], '3 ô kề 4 cạnh (trái, phải, dưới) chỉ tốn 3🪙 để Dismiss!'),
+              mk('mosquito', { role: 'synergy', tag: 'Loại bỏ còn 3🪙' }), mk('ladybug', { role: 'focus', tag: 'Giảm giá kề' }), mk('crow', { role: 'synergy', tag: 'Loại bỏ còn 3🪙' }),
+              mk('spider'), mk('mosquito', { role: 'synergy', tag: 'Loại bỏ còn 3🪙' }), mk('grasshopper')
+            ], '3 ô kề 4 cạnh (trái, phải, dưới) giảm phí Loại bỏ còn 3🪙!'),
             sc('TH 2: Nằm góc Ô 1 (giảm giá 2 ô kề)', [
-              mk('ladybug', { role: 'focus', tag: 'Giảm giá' }), mk('mosquito', { role: 'synergy', tag: 'Dismiss 3🪙' }), mk('grasshopper'),
-              mk('crow', { role: 'synergy', tag: 'Dismiss 3🪙' }), mk('spider'), mk('mosquito')
-            ], 'Ở góc chỉ có 2 ô kề (phải, dưới) được giảm còn 3🪙')
+              mk('ladybug', { role: 'focus', tag: 'Giảm giá kề' }), mk('mosquito', { role: 'synergy', tag: 'Loại bỏ còn 3🪙' }), mk('grasshopper'),
+              mk('crow', { role: 'synergy', tag: 'Loại bỏ còn 3🪙' }), mk('spider'), mk('mosquito')
+            ], 'Ở góc chỉ có 2 ô kề (phải, dưới) giảm phí Loại bỏ còn 3🪙!')
           ];
         }
         if (d.id === 'skunk') {
@@ -5887,7 +7670,7 @@
             sc('TH 1: Điểm thấp nhất duy nhất (+2🪙)', [
               mk('firefly', { role: 'focus', tag: '+2🪙 thưởng' }), mk('mosquito'), mk('spider', { tag: '+1🪙' }),
               mk('grasshopper', { tag: '+2🪙' }), mk('mosquito'), mk('spider', { tag: '+1🪙' })
-            ], '4🪙 + 2🪙 từ Đom đóm = 6🪙 để chi tiêu Thị trường!', '📊 Điểm vòng này: Bạn 4🪙 (Thấp nhất duy nhất) · Bot A 7🪙'),
+            ], 'Đom đóm nhận: +2🪙 thưởng (nâng tổng bàn 4🪙 → 6🪙)!', '📊 Điểm vòng này: Bạn 4🪙 (Thấp nhất duy nhất) · Bot A 7🪙'),
             sc('TH 2: Không thấp nhất (0🪙)', [
               mk('firefly', { role: 'focus', tag: '0🪙' }), mk('hen', { tag: '+4🪙' }), mk('spider', { tag: '+1🪙' }),
               mk('grasshopper', { tag: '+2🪙' }), mk('fox', { tag: '+6🪙' }), mk('spider', { tag: '+1🪙' })
@@ -5907,16 +7690,16 @@
               mk('bee', { tag: '+1🪙' }), mk('camel', { tag: '+4🪙' }),
               mk('goat', { tag: '+1🪙' }), mk('sheep', { tag: '+5🪙' }), mk('snail', { tag: '+2🪙' })
             ], `${d.name} (${base}🪙) xếp chồng Stack ×2 giúp 6 ô chứa tới 7 lá bài!`),
-            sc(isRat ? 'TH 2: Giảm giá Dismiss cả chồng' : 'TH 2: Chuỗi Stack ×3 (nhồi bài)', [
+            sc(isRat ? 'TH 2: Giảm phí Loại bỏ cả chồng' : 'TH 2: Chuỗi Stack ×3 (nhồi bài)', [
               mk('snail', {
                 role: 'focus',
                 stack: isRat ? ['caterpillar', 'rat', 'rat'] : ['snail', d.id, 'turkey'],
-                tag: isRat ? 'Dismiss -2🪙!' : 'Stack ×3!'
+                tag: isRat ? 'Loại bỏ -2🪙!' : 'Stack ×3!'
               }),
               mk('bee', { tag: '+1🪙' }), mk('camel', { tag: '+4🪙' }),
               mk('bear', { role: 'synergy', tag: 'Đếm mọi lá ngửa!' }), mk('sheep', { tag: '+5🪙' }), mk('snail', { tag: '+2🪙' })
             ], isRat
-              ? 'Có 2 Rat trong cùng chồng → Mọi lá trong chồng giảm 2🪙 phí Dismiss!'
+              ? 'Có 2 Rat trong cùng chồng → Mọi lá trong chồng giảm 2🪙 phí Loại bỏ!'
               : 'Stack liên tiếp xếp chồng 3 lá trên 1 ô → Cực mạnh khi kết hợp Bear / Sloth!')
           ];
         }
@@ -5937,11 +7720,11 @@
             sc('TH 1: Nằm Hàng dưới (+6🪙 & tự xóa)', [
               mk('bee'), mk('goat', { tag: '+4🪙' }), mk('snail'),
               mk('caterpillar'), mk('donkey', { role: 'focus', tag: '+6🪙!' }), mk('bee')
-            ], 'Hàng dưới (Ô 4–6) → 1 gốc + 5 thưởng = 6🪙 (tự Dismiss sau Market)'),
+            ], 'Hàng dưới (Ô 4–6) → 1 gốc + 5 thưởng = 6🪙 (đi chợ xong tự rời bộ bài)'),
             sc('TH 2: Nằm Hàng trên (+1🪙 & ở lại)', [
               mk('bee'), mk('donkey', { role: 'focus', tag: '+1🪙' }), mk('snail'),
               mk('caterpillar'), mk('sheep'), mk('bee')
-            ], 'Hàng trên (Ô 1–3) → Chỉ nhận 1🪙 gốc nhưng KHÔNG bị Dismiss')
+            ], 'Hàng trên (Ô 1–3) → Chỉ nhận 1🪙 gốc nhưng KHÔNG rời bộ bài')
           ];
         }
         if (d.id === 'dog') {
@@ -6031,11 +7814,11 @@
             sc('TH 1: Đã Dismiss 4 thẻ Khởi đầu (+5🪙)', [
               mk('cat', { role: 'focus', tag: '+5🪙!' }), mk('camel'), mk('snail'),
               mk('sheep'), mk('peacock'), mk('bee')
-            ], '1 gốc + 4 thẻ Khởi đầu đã Dismiss = 5🪙', '🗑️ Chồng Dismissed của bạn: 🐛 🐛 🦨 🐝 (4 thẻ Khởi đầu)'),
+            ], '1 gốc + 4 thẻ Khởi đầu đã Loại bỏ = 5🪙', '🗑️ Chồng Loại bỏ của bạn: 🐛 🐛 🦨 🐝 (4 thẻ Khởi đầu)'),
             sc('TH 2: Chưa Dismiss thẻ Khởi đầu (+1🪙)', [
               mk('cat', { role: 'focus', tag: '+1🪙' }), mk('caterpillar'), mk('snail'),
               mk('bee'), mk('skunk'), mk('bee')
-            ], 'Chưa loại bỏ thẻ Khởi đầu nào → Chỉ nhận 1🪙 gốc', '🗑️ Chồng Dismissed: Trống (0 thẻ Khởi đầu)')
+            ], 'Chưa loại bỏ thẻ Khởi đầu nào → Chỉ nhận 1🪙 gốc', '🗑️ Chồng Loại bỏ: Trống (0 thẻ Khởi đầu)')
           ];
         }
         if (d.id === 'alligator') {
@@ -6119,11 +7902,11 @@
             sc('TH 1: Đã Dismiss 5 thẻ (+8🪙)', [
               mk('tiger', { role: 'focus', tag: '+8🪙!' }), mk('camel'), mk('peacock'),
               mk('sheep'), mk('snail'), mk('bee')
-            ], '3 gốc + 5 thẻ bất kỳ đã Dismiss = 8🪙!', '🗑️ Chồng Dismissed của bạn: 🐛 🐛 🦨 🫏 🐝 (5 thẻ)'),
+            ], '3 gốc + 5 thẻ bất kỳ đã Loại bỏ = 8🪙!', '🗑️ Chồng Loại bỏ của bạn: 🐛 🐛 🦨 🫏 🐝 (5 thẻ)'),
             sc('TH 2: Mới Dismiss 1 thẻ (+4🪙)', [
               mk('tiger', { role: 'focus', tag: '+4🪙' }), mk('camel'), mk('snail'),
               mk('sheep'), mk('bee'), mk('bee')
-            ], '3 gốc + 1 thẻ đã Dismiss = 4🪙', '🗑️ Chồng Dismissed: 🐛 (1 thẻ)')
+            ], '3 gốc + 1 thẻ đã Loại bỏ = 4🪙', '🗑️ Chồng Loại bỏ: 🐛 (1 thẻ)')
           ];
         }
         if (d.id === 'deer') {
@@ -6233,14 +8016,14 @@
         }
         if (d.id === 'opossum') {
           return [
-            sc('TH 1: Có 2 cặp giống nhau đã Dismiss (+6🪙)', [
+            sc('TH 1: Có 2 cặp giống nhau đã Loại bỏ (+6🪙)', [
               mk('opossum', { role: 'focus', tag: '+6🪙!' }), mk('crow'), mk('spider'),
               mk('grasshopper'), mk('fox'), mk('hen')
-            ], '2 gốc + (2 cặp giống nhau × 2) = 6🪙!', '🗑️ Chồng Dismissed: 🦟 🦟 (Cặp #1) + 🕷️ 🕷️ (Cặp #2)'),
+            ], '2 gốc + (2 cặp giống nhau × 2) = 6🪙!', '🗑️ Chồng Loại bỏ: 🦟 🦟 (Cặp #1) + 🕷️ 🕷️ (Cặp #2)'),
             sc('TH 2: Các thẻ Dismiss đều lẻ (+2🪙)', [
               mk('opossum', { role: 'focus', tag: '+2🪙' }), mk('crow'), mk('spider'),
               mk('grasshopper'), mk('fox'), mk('hen')
-            ], 'Không có cặp nào giống tên → Chỉ nhận 2🪙 gốc', '🗑️ Chồng Dismissed: 🦟 🕷️ 🦗 (0 cặp trùng tên)')
+            ], 'Không có cặp nào giống tên → Chỉ nhận 2🪙 gốc', '🗑️ Chồng Loại bỏ: 🦟 🕷️ 🦗 (0 cặp trùng tên)')
           ];
         }
         if (d.id === 'capybara') {
@@ -6281,10 +8064,10 @@
         }
         if (d.id === 'salamander') {
           return [
-            sc('TH 1: Lá kế Rank ≤ 1 → Return về đáy!', [
-              mk('salamander', { role: 'focus', tag: '+3🪙' }), mk('mosquito', { role: 'bad', tag: 'R0 → Return!' }), mk('fox', { role: 'synergy', tag: 'Lật lá mới!' }),
-              mk('hen'), mk('crow'), mk('grasshopper')
-            ], 'Muỗi (R0 ≤ 1) bị trả về đáy bộ bài → Ô 2 được lật tiếp lá khác xịn hơn!'),
+            sc('TH 1: Lá kế Rank ≤ 1 → Đẩy về đáy & Đôn lá mới lên Ô 2!', [
+              mk('salamander', { role: 'focus', tag: '+3🪙' }), mk('fox', { role: 'synergy', tag: 'Đôn lên Ô 2!' }), mk('hen'),
+              mk('crow'), mk('grasshopper'), mk('spider')
+            ], 'Muỗi (R0 ≤ 1) bị trả về đáy bộ bài → Lá tiếp theo (Cáo) được đẩy lên Ô 2, rồi chia tiếp đủ 6 ô!'),
             sc('TH 2: Lá kế Rank ≥ 2 → Giữ nguyên', [
               mk('salamander', { role: 'focus', tag: '+3🪙' }), mk('fox', { role: 'synergy', tag: 'R16 Giữ ✓' }), mk('spider'),
               mk('hen'), mk('crow'), mk('grasshopper')
@@ -6455,11 +8238,11 @@
             sc('TH 1: Cột trái/phải (+5🪙 An toàn)', [
               mk('crab', { role: 'focus', tag: '+5🪙 An toàn' }), mk('spider'), mk('grasshopper'),
               mk('hen'), mk('fox'), mk('crow')
-            ], 'Đặt ở Cột trái (Ô 1, 4) hoặc Cột phải (Ô 3, 6) → Ăn trọn 5🪙!'),
-            sc('TH 2: Rơi vào Cột giữa → Tự Return!', [
-              mk('spider'), mk('crab', { role: 'bad', tag: 'Cột giữa → Return!' }), mk('grasshopper'),
-              mk('hen'), mk('fox'), mk('crow')
-            ], 'Rơi vào Ô 2 hoặc Ô 5 → Crab tự Return về đáy bộ bài và lật lá khác thế chỗ!')
+            ], 'Rơi vào cột trái (Ô 1, 4) hoặc cột phải (Ô 3, 6) → Ăn trọn 5🪙!'),
+            sc('TH 2: Rơi vào Cột giữa → Tự trả về & Lật lá khác!', [
+              mk('spider'), mk('fox', { role: 'synergy', tag: 'Lật thế Ô 2!' }), mk('grasshopper'),
+              mk('hen'), mk('crow'), mk('mosquito')
+            ], 'Rơi vào cột giữa (Ô 2 hoặc Ô 5) → Cua tự trả về đáy bộ bài và lật tiếp lá khác thế vào Ô 2!')
           ];
         }
         if (d.id === 'coyote' || d.id === 'zebra') {
@@ -6493,6 +8276,26 @@
               mk('vulture', { role: 'focus', tag: '+6🪙' }), mk('mosquito', { role: 'bad', tag: 'Rank thấp → Xóa!' }), mk('grasshopper'),
               mk('hen'), mk('fox'), mk('crow')
             ], 'Ăn 6🪙 và sau Market tự động Loại bỏ lá Rank thấp nhất (Muỗi R0) trên lưới!')
+          ];
+        }
+        if (d.id === 'butterfly') {
+          return [
+            sc('Vừa mua là xóa ngay 1 Sâu bướm (+2🪙)', [
+              mk('butterfly', { role: 'focus', tag: '+2🪙' }), mk('caterpillar', { role: 'bad', tag: 'Xóa ngay FREE!' }), mk('snail'),
+              mk('bee'), mk('camel'), mk('bee')
+            ], 'Vừa mua từ Thị trường là xóa ngay 1 Sâu bướm trên bàn; khi lật nhận +2🪙!')
+          ];
+        }
+        if (d.id === 'snake') {
+          const marketPool = ['elephant', 'alligator', 'bull', 'fox', 'camel', 'shark', 'lion', 'peacock', 'gorilla'];
+          const randCard = marketPool[Math.floor(Math.random() * marketPool.length)];
+          const rDef = CARD_DEFS[randCard] || CARD_DEFS.fox;
+          return [
+            sc(`Rút ngẫu nhiên lá Chợ xếp chồng (${rDef.name})`, [
+              mk('snake', { role: 'focus', stack: ['snake', randCard], tag: `Chồng +${rDef.name}!` }),
+              mk('bee', { tag: '+1🪙' }), mk('snail', { tag: '+2🪙' }),
+              mk('camel', { tag: '+4🪙' }), mk('sheep', { tag: '+5🪙' }), mk('bee', { tag: '+1🪙' })
+            ], `Rắn ảo thuật (+1🪙) xóa đỉnh bài bạn rồi kéo ngẫu nhiên ${rDef.name} (+${rDef.baseFame}🪙) từ Bài Chợ xếp chồng lên!`)
           ];
         }
         return [
@@ -6551,30 +8354,63 @@
           : (s.role === 'bad' ? 'bg-[#e05a5a] text-white' : 'bg-[#2b9bd8] text-white');
 
         let cardBody = '';
+        let pendingFlip = false;
+        let stackBaseFaceDown = false;
+        let stackTopDefId = '';
+        let badgeDelayCls = '';
+
         if (s.stack && s.stack.length > 1) {
           const layers = s.stack.map(item => typeof item === 'string' ? { defId: item, faceDown: false } : item);
+          const base = layers[0];
           const buried = layers.slice(0, -1);
           const top = layers[layers.length - 1];
+          stackBaseFaceDown = Boolean(base.faceDown);
+          stackTopDefId = top.defId || '';
           const peeks = buried.map(b => {
             const bDef = CARD_DEFS[b.defId] || CARD_DEFS.bee;
             return b.faceDown
               ? `<div class="demo-stack-peek is-facedown"><span>🎬 ÚP MẶT</span><span>0🪙</span></div>`
               : `<div class="demo-stack-peek" style="background:${bDef.bg}"><span class="truncate">${bDef.emoji} ${bDef.name}</span><span>${bDef.baseFame}🪙</span></div>`;
           }).join('');
+          const initialBaseCard = base.faceDown
+            ? `
+              <div class="demo-flip-stage">
+                <div class="demo-flip-inner">
+                  <div class="demo-flip-face demo-flip-front">${renderMiniRealCard(base.defId, false)}</div>
+                  <div class="demo-flip-face demo-flip-back">${renderMiniRealCard(base.defId, true)}</div>
+                </div>
+              </div>
+            `
+            : renderMiniRealCard(base.defId, false);
           cardBody = `
             <div class="demo-stack-wrap">
-              ${peeks}
-              <div class="demo-stack-top">${renderMiniRealCard(top.defId, top.faceDown)}</div>
+              <div class="demo-stack-initial">${initialBaseCard}</div>
+              <div class="demo-stack-collapsed">
+                ${peeks}
+                <div class="demo-stack-top">${renderMiniRealCard(top.defId, top.faceDown)}</div>
+              </div>
+            </div>
+          `;
+          badgeDelayCls = 'demo-badge-stack';
+        } else if (s.faceDown) {
+          pendingFlip = true;
+          badgeDelayCls = 'demo-badge-delayed revealed';
+          cardBody = `
+            <div class="demo-flip-stage">
+              <div class="demo-flip-inner is-flipped">
+                <div class="demo-flip-face demo-flip-front">${renderMiniRealCard(s.defId, false)}</div>
+                <div class="demo-flip-face demo-flip-back">${renderMiniRealCard(s.defId, true)}</div>
+              </div>
             </div>
           `;
         } else {
-          cardBody = renderMiniRealCard(s.defId, s.faceDown);
+          cardBody = renderMiniRealCard(s.defId, false);
         }
 
         return `
-          <div class="demo-slot ${isExtra ? 'demo-extra' : ''} ${roleCls}">
+          <div class="demo-slot ${isExtra ? 'demo-extra' : ''} ${roleCls}" data-demo-role="${s.role || ''}" data-demo-def="${s.defId || ''}" data-demo-stack="${s.stack ? s.stack.length : 1}" data-demo-facedown="${s.faceDown ? '1' : '0'}" data-demo-pending-flip="${pendingFlip ? '1' : '0'}" data-demo-stack-base-facedown="${stackBaseFaceDown ? '1' : '0'}" data-demo-stack-top="${stackTopDefId}">
             <span class="absolute top-1 left-1.5 text-[9px] font-bold text-slate-400">${isExtra ? `Phụ ${idx + 1}` : `Ô ${idx + 1}`}</span>
-            ${s.tag ? `<span class="absolute -top-2 right-1 z-10 px-1.5 py-0.5 rounded-full text-[9px] font-bold shadow-sm border border-white ${badgeCls}">${s.tag}</span>` : ''}
+            ${s.tag ? `<span class="demo-slot-badge ${badgeDelayCls} absolute -top-2 right-1 z-10 px-1.5 py-0.5 rounded-full text-[9px] font-bold shadow-sm border border-white ${badgeCls}">${s.tag}</span>` : ''}
             ${cardBody}
           </div>
         `;
@@ -6622,7 +8458,7 @@
             </div>
             ${compactPopover ? "" : tabsHTML}
             ${extraRowHTML}
-            <div ${compactPopover ? 'data-hover-demo-grid="1"' : 'id="guide-demo-grid"'} class="grid grid-cols-3 ${compactPopover ? 'gap-1.5' : 'gap-2'}">
+            <div ${compactPopover ? 'data-hover-demo-grid="1"' : 'id="guide-demo-grid"'} class="relative grid grid-cols-3 ${compactPopover ? 'gap-1.5' : 'gap-2'}">
               ${active.slots.map((s, i) => renderMiniSlot(s, i, false)).join('')}
             </div>
             ${active.extraContext ? `<div class="mt-2 text-[11px] font-semibold text-slate-700 bg-white border border-[#e4ddd0] rounded-xl px-2.5 py-1.5">${active.extraContext}</div>` : ''}
@@ -6633,80 +8469,907 @@
 
     function playDemoBoardAnim(boardEl, defId) {
       if (!boardEl || !defId) return;
-      const slots = Array.from(boardEl.querySelectorAll('#guide-demo-grid > div, [data-hover-demo-grid] > div, .grid > div'));
-      if (!slots.length) return;
-      const hopCards = ['rabbit', 'rat', 'mole', 'panther', 'sloth', 'ostrich', 'snake', 'frog', 'vampire', 'kangaroo'];
-      const flipCards = ['spider', 'swordfish', 'starfish', 'bull', 'bat', 'chameleon'];
-      const leapCards = ['monkey', 'gorilla'];
-      const animClass = hopCards.includes(defId)
-        ? 'demo-anim-hop'
-        : flipCards.includes(defId)
-          ? 'demo-anim-flip3d'
-          : leapCards.includes(defId)
-            ? 'demo-anim-leap-extra'
-            : 'demo-anim-synergy';
+      const gen = (boardEl._demoGen || 0) + 1;
+      boardEl._demoGen = gen;
 
-      const d = CARD_DEFS[defId];
-      const focusSlots = slots.filter(el =>
-        el.className.includes('border-[#e87d2e]') ||
-        el.className.includes('ring-') ||
-        (d && el.textContent.includes(d.name))
-      );
-      const targets = focusSlots.length ? focusSlots : [slots[0]];
-      targets.forEach((el, idx) => {
-        el.classList.remove('demo-anim-hop', 'demo-anim-flip3d', 'demo-anim-leap-extra', 'demo-anim-synergy');
-        void el.offsetWidth;
+      const isAlive = () => {
+        if (!boardEl.isConnected || boardEl._demoGen !== gen) return false;
+        const hoverPop = $('card-hover-popover');
+        if (hoverPop && hoverPop.contains(boardEl) && !hoverPop.classList.contains('visible')) return false;
+        return true;
+      };
+      const wait = (ms) => new Promise(res => setTimeout(res, ms));
+
+      const mainGrid = boardEl.querySelector('#guide-demo-grid, [data-hover-demo-grid]');
+      const slots = mainGrid ? Array.from(mainGrid.querySelectorAll(':scope > .demo-slot')) : Array.from(boardEl.querySelectorAll('.demo-slot'));
+      if (!slots.length) return;
+      const allSlots = Array.from(boardEl.querySelectorAll('.demo-slot'));
+
+      // Reset all prior animation states
+      if (mainGrid) mainGrid.querySelectorAll('.demo-zone-bg-layer').forEach(n => n.remove());
+      allSlots.forEach(el => {
+        el.classList.remove('demo-anim-hop', 'demo-anim-flip3d', 'demo-anim-leap-extra', 'demo-anim-synergy', 'per-target-glow', 'per-target-flash', 'demo-deal-in', 'demo-immune-shake', 'demo-run-away', 'demo-return-deck', 'zone-highlight-slot', 'in-zone-bg', 'demo-slot-hidden');
+        el.querySelectorAll('.score-float, .per-unit-pop, .demo-action-tag, .trash-counter-tray, .deck-counter-tray, .if-bonus-badge, .temp-faceup-overlay').forEach(n => n.remove());
+        el.querySelectorAll('.demo-stack-top').forEach(t => { t.classList.remove('demo-stack-drop'); t.style.opacity = ''; });
+        el.querySelectorAll('.demo-stack-peek').forEach(p => p.classList.remove('demo-peek-collapse'));
+        el.querySelectorAll('.demo-stack-wrap').forEach(w => w.classList.remove('is-pre-stack'));
+        el.querySelectorAll('.demo-flip-inner').forEach(fi => fi.classList.remove('is-flipped'));
+        el.querySelectorAll('.demo-slot-badge').forEach(b => {
+          b.classList.remove('demo-badge-delayed', 'revealed');
+        });
+        if (el.dataset.demoPendingFlip === '1') {
+          el.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('demo-badge-delayed'));
+        }
         el.style.position = 'relative';
-        setTimeout(() => {
-          if (!boardEl.isConnected) return;
-          const hoverPop = $('card-hover-popover');
-          if (hoverPop && hoverPop.contains(boardEl) && !hoverPop.classList.contains('visible')) return;
-          el.classList.add(animClass);
-          if (idx === 0) {
-            const formulaEl = boardEl.querySelector('.rounded-full');
-            const fText = formulaEl ? formulaEl.textContent : '';
-            let scoreVal = d?.baseFame || 0;
-            let customPopText = null;
-            if (defId === 'caterpillar') {
-              scoreVal = 0;
-              customPopText = '0🪙 · Bỏ 3🪙';
-            } else if (defId === 'ladybug') {
-              scoreVal = 0;
-              customPopText = '0🪙 · Kề bỏ 3🪙';
-            } else if (defId === 'skunk' && fText.includes('MIỄN PHÍ')) {
-              scoreVal = 0;
-              customPopText = '0🪙 · Xóa FREE!';
-            } else {
-              const eqMatch = fText.match(/=\s*([+-]?\d+)\s*🪙/u);
-              if (eqMatch) {
-                scoreVal = parseInt(eqMatch[1], 10);
-              } else {
-                const verbMatch = fText.match(/(?:phạt|chép nhận|chép được|ăn trọn|ghi trọn|nhận thêm|nhận|cho|ăn|ghi|tổng)\s*([+-]?\d+)\s*🪙/iu);
-                if (verbMatch) {
-                  scoreVal = parseInt(verbMatch[1], 10);
-                } else {
-                  scoreVal = d?.baseFame || 0;
-                }
-              }
-            }
-            const pop = document.createElement('div');
-            pop.className = `score-float ${scoreVal < 0 ? 'neg' : ''}`;
-            pop.style.fontSize = customPopText ? '0.95rem' : '1.15rem';
-            pop.style.top = '-8px';
-            pop.textContent = customPopText || `${scoreVal > 0 ? '+' : ''}${scoreVal}🪙`;
-            el.appendChild(pop);
-            setTimeout(() => pop.remove(), 1850);
-            if (scoreVal > 0) {
-              sfx.score(Math.min(8, Math.max(0, scoreVal - 1)));
-              if (scoreVal >= 3) sfx.tone(1318, 0.11, 'sine', 0.07, 0.07);
-            } else if (scoreVal < 0) {
-              sfx.bad();
-            } else {
+      });
+
+      // Helper: true 3D flip face-up -> face-down, then reveal badge ONLY after flip finishes
+      const flipSlotFaceDown = async (slotEl, tagText = '🔄 Lật úp (0🪙)!') => {
+        if (!slotEl || !isAlive()) return;
+        const inner = slotEl.querySelector('.demo-flip-inner');
+        popActionTag(slotEl, tagText, 1300);
+        if (inner) {
+          inner.classList.remove('is-flipped');
+          void inner.offsetWidth;
+          inner.classList.add('is-flipped');
+        } else {
+          slotEl.classList.add('demo-anim-flip3d');
+        }
+        sfx.bad();
+        await wait(620);
+        if (!isAlive()) return;
+        slotEl.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('revealed'));
+        await wait(140);
+      };
+
+      // Helper: render a soft background emphasis layer BEHIND highlighted zone slots (instead of glowing cell borders)
+      const showZoneBg = (zoneIndices, separatePads = false) => {
+        if (!mainGrid) return;
+        mainGrid.querySelectorAll('.demo-zone-bg-layer').forEach(n => n.remove());
+        const targetEls = zoneIndices.map(i => slots[i]).filter(Boolean);
+        if (!targetEls.length) return;
+        targetEls.forEach(el => el.classList.add('in-zone-bg'));
+        const pad = 5;
+        const makeLayer = (left, top, width, height) => {
+          const layer = document.createElement('div');
+          layer.className = 'demo-zone-bg-layer';
+          layer.style.left = `${left - pad}px`;
+          layer.style.top = `${top - pad}px`;
+          layer.style.width = `${width + pad * 2}px`;
+          layer.style.height = `${height + pad * 2}px`;
+          mainGrid.insertBefore(layer, mainGrid.firstChild);
+        };
+        if (separatePads) {
+          targetEls.forEach(el => makeLayer(el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight));
+        } else {
+          const minL = Math.min(...targetEls.map(el => el.offsetLeft));
+          const minT = Math.min(...targetEls.map(el => el.offsetTop));
+          const maxR = Math.max(...targetEls.map(el => el.offsetLeft + el.offsetWidth));
+          const maxB = Math.max(...targetEls.map(el => el.offsetTop + el.offsetHeight));
+          makeLayer(minL, minT, maxR - minL, maxB - minT);
+        }
+      };
+
+      // Helper: collapse a pre-stack full base card into its stacked label + drop incoming top card
+      const collapseStackAndDrop = (slotEl) => {
+        if (!slotEl) return;
+        const wrap = slotEl.querySelector('.demo-stack-wrap');
+        if (wrap) wrap.classList.remove('is-pre-stack');
+        slotEl.querySelectorAll('.demo-stack-peek').forEach(p => {
+          p.classList.remove('demo-peek-collapse');
+          void p.offsetWidth;
+          p.classList.add('demo-peek-collapse');
+        });
+        const topEl = slotEl.querySelector('.demo-stack-top');
+        if (topEl) {
+          topEl.style.opacity = '1';
+          topEl.classList.remove('demo-stack-drop');
+          void topEl.offsetWidth;
+          topEl.classList.add('demo-stack-drop');
+        }
+        slotEl.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('revealed'));
+      };
+
+      const d = CARD_DEFS[defId] || {};
+      const focusSlots = allSlots.filter(el => el.dataset.demoRole === 'focus' || el.classList.contains('demo-focus'));
+      const synergySlots = allSlots.filter(el => el.dataset.demoRole === 'synergy' || el.classList.contains('demo-synergy'));
+      const badSlots = allSlots.filter(el => el.dataset.demoRole === 'bad' || el.classList.contains('demo-bad'));
+      const focusEl = focusSlots[0] || slots[0];
+
+      const formulaEl = boardEl.querySelector('.rounded-full');
+      const fText = formulaEl ? formulaEl.textContent : '';
+      const baseFame = d.baseFame || 0;
+
+      const parseDemoTotal = () => {
+        if (defId === 'firefly') return fText.includes('+2🪙') ? 2 : 0;
+        if (defId === 'caterpillar' || defId === 'ladybug' || defId === 'skunk') return 0;
+        const eqMatch = fText.match(/=\s*([+-]?\d+)\s*🪙/u);
+        if (eqMatch) return parseInt(eqMatch[1], 10);
+        const verbMatch = fText.match(/(?:phạt|chép nhận|chép được|ăn trọn|ghi trọn|nhận thêm|nhận|cho|ăn|ghi|tổng)\s*:?\s*([+-]?\d+)\s*🪙/iu);
+        if (verbMatch) return parseInt(verbMatch[1], 10);
+        return baseFame;
+      };
+      const totalVal = parseDemoTotal();
+
+      const popScore = (el, val, customText = null, fontSize = '1.16rem') => {
+        if (!el) return;
+        const pop = document.createElement('div');
+        pop.className = `score-float ${val < 0 ? 'neg' : ''}`;
+        pop.style.fontSize = fontSize;
+        pop.style.top = '-10px';
+        pop.textContent = customText || `${val > 0 ? '+' : ''}${val}🪙`;
+        el.appendChild(pop);
+        setTimeout(() => pop.remove(), 2200);
+      };
+
+      const popActionTag = (el, text, dur = 1600) => {
+        if (!el) return;
+        const tag = document.createElement('div');
+        tag.className = 'demo-action-tag';
+        tag.textContent = text;
+        el.appendChild(tag);
+        setTimeout(() => tag.remove(), dur);
+      };
+
+      // Helper: deal slots[start..end] sequentially (fast for filler, slow for key)
+      const hideAllSlots = (list = slots) => list.forEach(s => s.classList.add('demo-slot-hidden'));
+      const dealSlot = async (el, delayMs = 150) => {
+        if (!el || !isAlive()) return;
+        el.classList.remove('demo-slot-hidden');
+        el.classList.add('demo-deal-in');
+        sfx.flip();
+        await wait(delayMs);
+      };
+      const dealRange = async (fromIdx, toIdx, delayMs = 140) => {
+        for (let i = fromIdx; i <= toIdx && i < slots.length; i++) {
+          if (!isAlive()) return;
+          await dealSlot(slots[i], delayMs);
+        }
+      };
+
+      const stackCards = ['ostrich', 'turkey', 'rat', 'panther', 'rabbit', 'sloth', 'starfish'];
+      const flipCards = ['eagle', 'elephant', 'swordfish'];
+      const runAwayOnBuyOrAuto = ['butterfly', 'skunk', 'vulture', 'alligator'];
+      const leapCards = ['monkey', 'gorilla'];
+
+      (async () => {
+        if (!isAlive()) return;
+
+        // -------------------------------------------------------------------
+        // A. STACKING CARDS (Đà điểu, Thỏ, Sao biển, Chuột trộm, Gà tây, Báo đen, Chuột chũi, Con lười)
+        // Base card starts in FULL card shape -> optional 3D flip face-down -> incoming card slides over -> collapses base card into stack label!
+        // -------------------------------------------------------------------
+        if (stackCards.includes(defId)) {
+          hideAllSlots(slots);
+          const fIdx = Math.max(0, slots.indexOf(focusEl));
+          const focusStackWrap = focusEl.querySelector('.demo-stack-wrap');
+          const hasFocusStack = Boolean(focusStackWrap);
+          if (hasFocusStack) {
+            focusStackWrap.classList.add('is-pre-stack');
+            focusEl.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('demo-badge-delayed'));
+          }
+
+          // Deal slots before focus quickly
+          await dealRange(0, fIdx - 1, 140);
+          if (!isAlive()) return;
+
+          // Deal focus slot slowly so player sees the FULL base card first
+          await dealSlot(focusEl, 700);
+          if (!isAlive()) return;
+
+          // If the bottom card in the stack is supposed to be flipped face-down (e.g. Starfish / Rabbit), 3D-flip it FIRST!
+          if (hasFocusStack && focusEl.dataset.demoStackBaseFacedown === '1') {
+            await flipSlotFaceDown(focusEl, defId === 'starfish' ? '🔄 Úp lá trước (0🪙)!' : '🔄 Đã bị úp (0🪙)!');
+            if (!isAlive()) return;
+          }
+
+          const nextSlot = slots[Math.min(slots.length - 1, fIdx + 1)];
+          const topDefId = focusEl.dataset.demoStackTop || defId;
+          if (hasFocusStack && nextSlot && nextSlot !== focusEl) {
+            // Deal incoming card visually in nextSlot, pause, then slide/stack it onto focusEl!
+            const tempIncoming = document.createElement('div');
+            tempIncoming.className = 'temp-faceup-overlay absolute inset-0 z-20 p-1 pt-4 bg-[#faf8f3] rounded-xl flex items-center justify-center';
+            tempIncoming.innerHTML = renderMiniRealCard(topDefId, false);
+            nextSlot.appendChild(tempIncoming);
+            await dealSlot(nextSlot, 620);
+            if (!isAlive()) return;
+            popActionTag(focusEl, '📚 Xếp chồng lên!', 1200);
+            animateCardSlideGhost(nextSlot, focusEl, renderMiniRealCard(topDefId, false));
+            tempIncoming.remove();
+            nextSlot.classList.add('demo-slot-hidden');
+            sfx.flip();
+            await wait(620);
+            if (!isAlive()) return;
+            collapseStackAndDrop(focusEl);
+            sfx.countStep(2);
+            await wait(680);
+            if (!isAlive()) return;
+            // Now slowly deal the real replacement card into the vacated nextSlot!
+            popActionTag(nextSlot, '🃏 Chia lá mới vào ô!', 1000);
+            await dealSlot(nextSlot, 620);
+            if (!isAlive()) return;
+            // Fast deal remaining slots to finish all 6 slots
+            await dealRange(fIdx + 2, slots.length - 1, 140);
+          } else {
+            if (hasFocusStack) {
+              popActionTag(focusEl, '📚 Xếp chồng!', 1200);
+              collapseStackAndDrop(focusEl);
               sfx.flip();
+              await wait(680);
+            }
+            await dealRange(fIdx + 1, slots.length - 1, 140);
+          }
+          if (!isAlive()) return;
+
+          if (defId === 'panther' && badSlots.length > 0) {
+            popActionTag(badSlots[0], '💨 Xóa FREE!', 1100);
+            badSlots[0].classList.add('demo-run-away');
+            sfx.runAway();
+            await wait(700);
+          }
+          await wait(240);
+          if (!isAlive()) return;
+          if (totalVal > 0) {
+            sfx.scoreEscalating(Math.min(5, totalVal), totalVal > baseFame);
+            popScore(focusEl, totalVal);
+          }
+          return;
+        }
+
+        // -------------------------------------------------------------------
+        // B. SNAKE (Rắn ảo thuật): deal full Rắn card -> pull random Market card -> collapse Rắn into stack label -> deal rest -> score
+        // -------------------------------------------------------------------
+        if (defId === 'snake') {
+          hideAllSlots(slots);
+          const snakeStackWrap = focusEl.querySelector('.demo-stack-wrap');
+          if (snakeStackWrap) {
+            snakeStackWrap.classList.add('is-pre-stack');
+            focusEl.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('demo-badge-delayed'));
+          }
+          await dealSlot(focusEl, 720);
+          if (!isAlive()) return;
+          popActionTag(focusEl, '🐍 Rút ngẫu nhiên lá Chợ!', 1300);
+          await wait(540);
+          if (!isAlive()) return;
+          if (snakeStackWrap) {
+            collapseStackAndDrop(focusEl);
+            sfx.hire();
+            await wait(760);
+          }
+          await dealRange(1, slots.length - 1, 140);
+          if (!isAlive()) return;
+          sfx.scoreEscalating(2, false);
+          popScore(focusEl, baseFame);
+          return;
+        }
+
+        // -------------------------------------------------------------------
+        // C. FLIP-DOWN & IMMUNE CARDS (Đại bàng, Voi, Cá kiếm)
+        // Deal face-up first (no "Bị úp" badge) -> pause -> 3D flip face-down -> reveal badge -> deal rest -> score!
+        // -------------------------------------------------------------------
+        if (flipCards.includes(defId)) {
+          hideAllSlots(slots);
+          const fIdx = Math.max(0, slots.indexOf(focusEl));
+          const faceDownVictims = allSlots.filter(el => el.dataset.demoPendingFlip === '1');
+          const immuneTargets = synergySlots.filter(el => el.textContent.includes('Miễn úp'));
+
+          const keyEnd = Math.min(slots.length - 1, Math.max(fIdx + 1, ...faceDownVictims.map(v => slots.indexOf(v)), ...immuneTargets.map(v => slots.indexOf(v))));
+          for (let i = 0; i <= keyEnd; i++) {
+            if (!isAlive()) return;
+            await dealSlot(slots[i], i === fIdx || faceDownVictims.includes(slots[i]) || immuneTargets.includes(slots[i]) ? 620 : 180);
+          }
+          if (!isAlive()) return;
+
+          if (faceDownVictims.length > 0) {
+            for (const v of faceDownVictims) {
+              if (!isAlive()) return;
+              await flipSlotFaceDown(v, '🔄 Lật úp (0🪙)!');
+            }
+          } else if (immuneTargets.length > 0) {
+            for (const im of immuneTargets) {
+              if (!isAlive()) return;
+              im.classList.add('demo-immune-shake');
+              popActionTag(im, '🛡️ Không thể lật úp!', 1500);
+              sfx.immuneBlock();
+              await wait(720);
             }
           }
-        }, idx * 140);
-      });
+          if (!isAlive()) return;
+          await dealRange(keyEnd + 1, slots.length - 1, 140);
+          if (!isAlive()) return;
+          focusEl.classList.add('demo-anim-synergy');
+          sfx.scoreEscalating(Math.min(6, Math.max(1, totalVal)), false);
+          popScore(focusEl, totalVal);
+          return;
+        }
+
+        // -------------------------------------------------------------------
+        // D1. MOLE (Chuột chũi): Deal Ô 1 (full Hen), Ô 2, Ô 3 -> deal Ô 4 (Mole) -> tunnel UP to Ô 1 stack -> deal replacement into Ô 4 -> deal Ô 5, Ô 6!
+        // -------------------------------------------------------------------
+        if (defId === 'mole') {
+          hideAllSlots(slots);
+          const moleStackWrap = slots[0]?.querySelector('.demo-stack-wrap');
+          if (moleStackWrap) {
+            moleStackWrap.classList.add('is-pre-stack');
+            slots[0].querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('demo-badge-delayed'));
+            // Deal top row Ô 1, Ô 2, Ô 3 normally first!
+            await dealSlot(slots[0], 540);
+            if (!isAlive()) return;
+            await dealSlot(slots[1], 240);
+            if (!isAlive()) return;
+            await dealSlot(slots[2], 240);
+            if (!isAlive()) return;
+            // Now deal Chuột chũi into Ô 4 (bottom row)!
+            const slot4 = slots[3];
+            const tempMole = document.createElement('div');
+            tempMole.className = 'temp-faceup-overlay absolute inset-0 z-20 p-1 pt-4 bg-[#faf8f3] rounded-xl flex items-center justify-center';
+            tempMole.innerHTML = renderMiniRealCard('mole', false);
+            slot4.appendChild(tempMole);
+            await dealSlot(slot4, 680);
+            if (!isAlive()) return;
+            showZoneBg([3, 4, 5], false);
+            popActionTag(slot4, '🕳️ Rơi hàng dưới → Đào hầm lên Ô 1!', 1350);
+            await wait(560);
+            if (!isAlive()) return;
+            animateCardSlideGhost(slot4, slots[0], renderMiniRealCard('mole', false));
+            tempMole.remove();
+            slot4.classList.add('demo-slot-hidden');
+            sfx.flip();
+            await wait(640);
+            if (!isAlive()) return;
+            if (mainGrid) mainGrid.querySelectorAll('.demo-zone-bg-layer').forEach(n => n.remove());
+            slots.forEach(s => s.classList.remove('in-zone-bg'));
+            collapseStackAndDrop(slots[0]);
+            sfx.countStep(3);
+            await wait(660);
+            if (!isAlive()) return;
+            // Deal replacement card into vacated Ô 4, then Ô 5 & Ô 6!
+            popActionTag(slot4, '🃏 Chia lá mới thế Ô 4!', 1100);
+            await dealSlot(slot4, 620);
+            if (!isAlive()) return;
+            await dealRange(4, slots.length - 1, 160);
+            if (!isAlive()) return;
+            sfx.scoreEscalating(3, false);
+            popScore(slots[0], totalVal);
+          } else {
+            await dealRange(0, slots.length - 1, 160);
+            if (!isAlive()) return;
+            showZoneBg([0, 1, 2], false);
+            popActionTag(focusEl, '✅ Hàng trên → Đặt bình thường!', 1300);
+            sfx.scoreEscalating(2, false);
+            popScore(focusEl, totalVal);
+          }
+          return;
+        }
+
+        // -------------------------------------------------------------------
+        // D2. SALAMANDER (Kỳ nhông): Deal Ô 1 -> temp Muỗi (R0) at Ô 2 -> return Muỗi to deck -> push next card UP into Ô 2 -> deal Ô 3..6!
+        // -------------------------------------------------------------------
+        if (defId === 'salamander') {
+          hideAllSlots(slots);
+          await dealSlot(slots[0], 660);
+          if (!isAlive()) return;
+          const isReturnCase = fText.includes('trả về đáy') || fText.includes('Muỗi');
+          if (isReturnCase && slots[1]) {
+            const slot2 = slots[1];
+            const tempMosquito = document.createElement('div');
+            tempMosquito.className = 'temp-faceup-overlay absolute inset-0 z-20 p-1 pt-4 bg-[#faf8f3] rounded-xl flex items-center justify-center';
+            tempMosquito.innerHTML = renderMiniRealCard('mosquito', false);
+            slot2.appendChild(tempMosquito);
+            slot2.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('demo-badge-delayed'));
+            await dealSlot(slot2, 660);
+            if (!isAlive()) return;
+            popActionTag(slot2, '🦎 Muỗi (R0) → Về đáy bộ bài!', 1200);
+            await wait(480);
+            if (!isAlive()) return;
+            tempMosquito.classList.add('demo-return-deck');
+            sfx.runAway();
+            await wait(780);
+            tempMosquito.remove();
+            if (!isAlive()) return;
+            // Now push the next card UP into Ô 2, then deal Ô 3..6 to fill all 6 slots!
+            slot2.classList.add('demo-slot-hidden');
+            await wait(120);
+            popActionTag(slot2, '🃏 Đẩy lá mới lên Ô 2!', 1200);
+            await dealSlot(slot2, 640);
+            slot2.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('revealed'));
+            if (!isAlive()) return;
+            await dealRange(2, slots.length - 1, 150);
+          } else {
+            await dealRange(1, slots.length - 1, 160);
+          }
+          if (!isAlive()) return;
+          focusEl.classList.add('demo-anim-synergy');
+          sfx.scoreEscalating(2, false);
+          popScore(focusEl, totalVal);
+          return;
+        }
+
+        // -------------------------------------------------------------------
+        // D3. COYOTE (Sói thám tử) & ZEBRA (Ngựa vằn): Deal Ô 1 weak card -> deal Coyote at Ô 2 -> push Ô 1 to deck -> Coyote takes Ô 1 -> deal replacement into Ô 2 -> deal Ô 3..6!
+        // -------------------------------------------------------------------
+        if (defId === 'coyote' || defId === 'zebra') {
+          hideAllSlots(slots);
+          const slot1 = slots[0];
+          const slot2 = slots[1];
+          const tempWeak = document.createElement('div');
+          tempWeak.className = 'temp-faceup-overlay absolute inset-0 z-20 p-1 pt-4 bg-[#faf8f3] rounded-xl flex items-center justify-center';
+          tempWeak.innerHTML = renderMiniRealCard('mosquito', false);
+          slot1.appendChild(tempWeak);
+          slot1.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('demo-badge-delayed'));
+
+          const tempActor = document.createElement('div');
+          tempActor.className = 'temp-faceup-overlay absolute inset-0 z-20 p-1 pt-4 bg-[#faf8f3] rounded-xl flex items-center justify-center';
+          tempActor.innerHTML = renderMiniRealCard(defId, false);
+          slot2.appendChild(tempActor);
+
+          await dealSlot(slot1, 560);
+          if (!isAlive()) return;
+          await dealSlot(slot2, 680);
+          if (!isAlive()) return;
+          popActionTag(slot1, defId === 'coyote' ? '🐺 Đẩy lá trước về đáy bài!' : '🦓 Trả lá yếu nhất về đáy!', 1250);
+          await wait(440);
+          if (!isAlive()) return;
+          tempWeak.classList.add('demo-return-deck');
+          sfx.runAway();
+          await wait(740);
+          tempWeak.remove();
+          slot1.classList.add('demo-slot-hidden');
+          if (!isAlive()) return;
+
+          // Slide Coyote/Zebra from Ô 2 into vacated Ô 1!
+          popActionTag(slot1, defId === 'coyote' ? '🐺 Chiếm luôn Ô 1!' : '🦓 Nhảy chiếm Ô 1!', 1250);
+          animateCardSlideGhost(slot2, slot1, renderMiniRealCard(defId, false));
+          tempActor.remove();
+          slot2.classList.add('demo-slot-hidden');
+          sfx.flip();
+          await wait(640);
+          if (!isAlive()) return;
+          await dealSlot(slot1, 560);
+          slot1.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('revealed'));
+          if (!isAlive()) return;
+
+          // Deal replacement card into vacated Ô 2, then deal Ô 3..6!
+          popActionTag(slot2, '🃏 Chia lá mới thế Ô 2!', 1100);
+          await dealSlot(slot2, 580);
+          if (!isAlive()) return;
+          await dealRange(2, slots.length - 1, 150);
+          if (!isAlive()) return;
+          slot1.classList.add('demo-anim-synergy');
+          sfx.scoreEscalating(4, true);
+          popScore(slot1, totalVal);
+          return;
+        }
+
+        // -------------------------------------------------------------------
+        // D4. CRAB (Cua cảnh sát): Left/Right column -> highlight side column bg (+5🪙); Middle column -> highlight middle column bg -> return Crab to deck -> deal replacement in Ô 2!
+        // -------------------------------------------------------------------
+        if (defId === 'crab') {
+          hideAllSlots(slots);
+          const isMiddleReturn = fText.includes('cột giữa') && (fText.includes('trả về') || fText.includes('Return'));
+          if (isMiddleReturn && slots[1]) {
+            await dealSlot(slots[0], 260);
+            if (!isAlive()) return;
+            const slot2 = slots[1];
+            const tempCrab = document.createElement('div');
+            tempCrab.className = 'temp-faceup-overlay absolute inset-0 z-20 p-1 pt-4 bg-[#faf8f3] rounded-xl flex items-center justify-center';
+            tempCrab.innerHTML = renderMiniRealCard('crab', false);
+            slot2.appendChild(tempCrab);
+            slot2.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('demo-badge-delayed'));
+            await dealSlot(slot2, 660);
+            if (!isAlive()) return;
+            showZoneBg([1, 4], false);
+            popActionTag(slot2, '⚠️ Rơi cột giữa → Về đáy bài!', 1300);
+            await wait(540);
+            if (!isAlive()) return;
+            tempCrab.classList.add('demo-return-deck');
+            sfx.runAway();
+            await wait(780);
+            tempCrab.remove();
+            if (!isAlive()) return;
+            slot2.classList.add('demo-slot-hidden');
+            await wait(120);
+            popActionTag(slot2, '🃏 Lật tiếp lá khác thế Ô 2!', 1200);
+            await dealSlot(slot2, 620);
+            slot2.querySelectorAll('.demo-slot-badge').forEach(b => b.classList.add('revealed'));
+            if (!isAlive()) return;
+            await dealRange(2, slots.length - 1, 150);
+          } else {
+            await dealRange(0, slots.length - 1, 150);
+            if (!isAlive()) return;
+            const fIdx = Math.max(0, slots.indexOf(focusEl));
+            const colZone = (fIdx === 2 || fIdx === 5) ? [2, 5] : [0, 3];
+            showZoneBg(colZone, false);
+            popActionTag(focusEl, '🦀 Cột trái/phải → Ăn trọn 5🪙!', 1400);
+            sfx.scoreEscalating(4, true);
+            await wait(520);
+            if (!isAlive()) return;
+            popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.28rem');
+          }
+          return;
+        }
+
+        // -------------------------------------------------------------------
+        // E. MONKEY / GORILLA (Khỉ đu xà / Khỉ đột): Deal to Ô 1 -> leap up to Extra Row -> deal replacement into Ô 1 -> deal rest -> score!
+        // -------------------------------------------------------------------
+        if (leapCards.includes(defId)) {
+          const extraSlots = allSlots.filter(el => el.classList.contains('demo-extra') && !el.classList.contains('demo-extra-empty'));
+          hideAllSlots(slots);
+          extraSlots.forEach(e => e.classList.add('demo-slot-hidden'));
+          if (extraSlots.length > 0) {
+            // Show monkey landing in Ô 1 briefly, then leaping straight up to Phụ 1!
+            const targetExtra = extraSlots[0];
+            await dealSlot(slots[0], 420);
+            if (!isAlive()) return;
+            popActionTag(targetExtra, '🐒 Nhảy lên hàng phụ!', 1300);
+            animateCardSlideGhost(slots[0], targetExtra);
+            slots[0].classList.add('demo-slot-hidden');
+            sfx.flip();
+            await wait(660);
+            if (!isAlive()) return;
+            targetExtra.classList.remove('demo-slot-hidden');
+            targetExtra.classList.add('demo-anim-leap-extra');
+            sfx.countStep(3);
+            await wait(640);
+            if (!isAlive()) return;
+            // Now deal new card into vacated Ô 1!
+            popActionTag(slots[0], '🃏 Lật lá mới vào Ô 1!', 1100);
+            await dealSlot(slots[0], 620);
+            await dealRange(1, slots.length - 1, 140);
+            if (!isAlive()) return;
+            sfx.scoreEscalating(3, false);
+            popScore(targetExtra, totalVal);
+          } else {
+            await dealRange(0, slots.length - 1, 160);
+            focusEl.classList.add('demo-anim-leap-extra');
+            sfx.scoreEscalating(2, false);
+            popScore(focusEl, totalVal);
+          }
+          return;
+        }
+
+        // -------------------------------------------------------------------
+        // F. ALL OTHER CARDS: Ordered 6-slot deal first (fast filler, slight pause on focus)
+        // -------------------------------------------------------------------
+        hideAllSlots(slots);
+        for (let i = 0; i < slots.length; i++) {
+          if (!isAlive()) return;
+          await dealSlot(slots[i], slots[i] === focusEl ? 420 : 140);
+          if (slots[i].dataset.demoPendingFlip === '1') {
+            await wait(260);
+            if (!isAlive()) return;
+            await flipSlotFaceDown(slots[i], '🔄 Lật úp (0🪙)!');
+          }
+        }
+        await wait(240);
+        if (!isAlive()) return;
+
+        // 1. LADYBUG
+        if (defId === 'ladybug') {
+          focusEl.classList.add('demo-anim-synergy');
+          for (let i = 0; i < synergySlots.length; i++) {
+            if (!isAlive()) return;
+            synergySlots[i].classList.add('per-target-glow');
+            spawnFloatingUnit(synergySlots[i], 'Loại bỏ còn 3🪙', 'sky');
+            sfx.countStep(i);
+            await wait(560);
+          }
+          return;
+        }
+
+        // 2. CATERPILLAR
+        if (defId === 'caterpillar') {
+          focusEl.classList.add('demo-anim-synergy');
+          popScore(focusEl, 0, '0🪙 · Loại bỏ còn 3🪙', '0.9rem');
+          sfx.flip();
+          return;
+        }
+
+        // 3. COW (Bò sao chép): Scan adjacent cards -> highlight highest -> flying orb transfers points to Cow!
+        if (defId === 'cow') {
+          const adjIndices = [0, 2, 4].filter(i => slots[i] && slots[i] !== focusEl);
+          const scanList = synergySlots.length ? [...adjIndices.filter(i => !synergySlots.includes(slots[i])).map(i => slots[i]), ...synergySlots] : adjIndices.map(i => slots[i]);
+          let bestSlot = synergySlots[0] || scanList[0];
+          for (let i = 0; i < scanList.length; i++) {
+            if (!isAlive()) return;
+            const sl = scanList[i];
+            const slDef = CARD_DEFS[sl.dataset.demoDef];
+            const val = slDef ? slDef.baseFame : 0;
+            sl.classList.add('per-target-glow');
+            spawnFloatingUnit(sl, sl === bestSlot ? `★ Cao nhất: ${val}🪙` : `🔍 ${val}🪙`, sl === bestSlot ? 'amber' : 'sky');
+            sfx.countStep(i);
+            await wait(560);
+          }
+          if (!isAlive()) return;
+          if (bestSlot && totalVal > 0) {
+            bestSlot.classList.add('per-target-flash');
+            await wait(440);
+            if (!isAlive()) return;
+            animatePointTransferOrb(bestSlot, focusEl, `⚡ +${totalVal}🪙`);
+            sfx.scoreEscalating(4, true);
+            await wait(680);
+            if (!isAlive()) return;
+            popActionTag(focusEl, `🐄 Chép +${totalVal}🪙!`, 1400);
+            popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.28rem');
+          } else {
+            popScore(focusEl, totalVal);
+          }
+          return;
+        }
+
+        // 4. SHEEP / GOAT / CHAMELEON (Positional Zone Highlight: base first -> glow column/row/corners -> bonus!)
+        if (defId === 'sheep' || defId === 'goat' || defId === 'chameleon') {
+          if (baseFame > 0) {
+            focusEl.classList.add('demo-anim-synergy');
+            popScore(focusEl, baseFame);
+            sfx.scoreEscalating(1, false);
+            await wait(720);
+            if (!isAlive()) return;
+          }
+          if (totalVal > baseFame) {
+            const zoneIdx = defId === 'sheep' ? [1, 4] : (defId === 'goat' ? [0, 1, 2] : [0, 2, 3, 5]);
+            const zoneLabel = defId === 'sheep' ? '✨ Nằm ở Cột giữa!' : (defId === 'goat' ? '✨ Nằm ở Hàng trên!' : '✨ Nằm ở 4 Ô góc!');
+            showZoneBg(zoneIdx, defId === 'chameleon');
+            popActionTag(focusEl, zoneLabel, 1500);
+            sfx.countStep(3);
+            await wait(780);
+            if (!isAlive()) return;
+            sfx.scoreEscalating(4, true);
+            popScore(focusEl, totalVal - baseFame, `Thưởng +${totalVal - baseFame}🪙`, '1.22rem');
+            await wait(620);
+            if (!isAlive()) return;
+            popScore(focusEl, totalVal, `Tổng +${totalVal}🪙`, '1.3rem');
+          }
+          return;
+        }
+
+        // 5. CAPYBARA (Chuột lang) & HIPPOPOTAMUS (Hà mã): Distinct Royal-Blue DECK tray (Chồng bài) -> count unflipped cards -> Bonus!
+        if (defId === 'hippopotamus') {
+          const isTriggered = totalVal > 0;
+          const deckN = isTriggered ? Math.max(1, Math.round(totalVal / 2)) : 0;
+          const tray = document.createElement('div');
+          tray.className = 'deck-counter-tray';
+          tray.style.top = '-44px';
+          tray.innerHTML = deckN > 0
+            ? `<span class="text-[9px] font-extrabold text-sky-100">🃏 Chồng rút:</span>` +
+              Array.from({ length: deckN }, (_, i) => `<span class="deck-mini-back">${i + 1}</span>`).join('')
+            : `<span class="text-[9px] font-extrabold text-sky-100">🃏 Chồng rút: 0 lá</span>`;
+          focusEl.appendChild(tray);
+          const backs = Array.from(tray.querySelectorAll('.deck-mini-back'));
+          for (let i = 0; i < backs.length; i++) {
+            if (!isAlive()) return;
+            backs[i].classList.add('counted');
+            spawnFloatingUnit(backs[i], '+2🪙');
+            sfx.countStep(i + 1);
+            await wait(460);
+          }
+          await wait(560);
+          tray.remove();
+          if (!isAlive()) return;
+          if (isTriggered) {
+            popActionTag(focusEl, `✨ Còn ${deckN} lá × 2🪙 = +${totalVal}🪙!`, 1500);
+            sfx.scoreEscalating(5, true);
+            focusEl.classList.add('per-target-flash');
+            popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.3rem');
+          } else {
+            popActionTag(focusEl, 'Chồng rút trống (0🪙)', 1200);
+            popScore(focusEl, 0);
+          }
+          return;
+        }
+
+        if (defId === 'capybara') {
+          popScore(focusEl, baseFame);
+          sfx.scoreEscalating(1, false);
+          await wait(720);
+          if (!isAlive()) return;
+          const isTriggered = totalVal > baseFame;
+          const deckN = isTriggered ? 4 : 2;
+          const tray = document.createElement('div');
+          tray.className = 'deck-counter-tray';
+          tray.style.top = '-44px';
+          tray.innerHTML = `<span class="text-[9px] font-extrabold text-sky-100">🃏 Chồng bài:</span>` +
+            Array.from({ length: deckN }, (_, i) => `<span class="deck-mini-back">${i + 1}</span>`).join('');
+          focusEl.appendChild(tray);
+          const backs = Array.from(tray.querySelectorAll('.deck-mini-back'));
+          for (let i = 0; i < backs.length; i++) {
+            if (!isAlive()) return;
+            backs[i].classList.add('counted');
+            sfx.countStep(i + 1);
+            await wait(440);
+          }
+          await wait(520);
+          tray.remove();
+          if (!isAlive()) return;
+          if (isTriggered) {
+            popActionTag(focusEl, '✨ Còn ≥ 3 lá! +4🪙', 1400);
+            sfx.scoreEscalating(4, true);
+            popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.28rem');
+          } else {
+            popActionTag(focusEl, 'Chưa đủ 3 lá', 1200);
+          }
+          return;
+        }
+
+        // 6. CAMEL: Base +2 -> count each Camel -> flash together -> Bonus +2 (total +4)
+        if (defId === 'camel') {
+          popScore(focusEl, baseFame);
+          sfx.scoreEscalating(1, false);
+          await wait(720);
+          if (!isAlive()) return;
+          const camelSlots = allSlots.filter(el => el.dataset.demoDef === 'camel');
+          for (let i = 0; i < camelSlots.length; i++) {
+            if (!isAlive()) return;
+            camelSlots[i].classList.add('per-target-glow');
+            spawnFloatingUnit(camelSlots[i], `🐪 #${i + 1}`, 'amber');
+            sfx.countStep(i + 1);
+            await wait(520);
+          }
+          if (totalVal > baseFame) {
+            camelSlots.forEach(c => c.classList.add('per-target-flash'));
+            await wait(680);
+            if (!isAlive()) return;
+            sfx.scoreEscalating(4, true);
+            popActionTag(focusEl, '✨ Nhiều Lạc đà nhất! +2🪙', 1400);
+            popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.28rem');
+          }
+          return;
+        }
+
+        // 7. TRASH-PILE PER CARDS (Mèo tinh ranh, Hổ đầu bếp, Chồn túi): Base -> REAL MINI-CARD TRASH TRAY -> count +1/+2 -> Total!
+        if (defId === 'cat' || defId === 'tiger' || defId === 'opossum') {
+          if (baseFame > 0) {
+            focusEl.classList.add('demo-anim-synergy');
+            popScore(focusEl, baseFame);
+            sfx.scoreEscalating(1, false);
+            await wait(720);
+            if (!isAlive()) return;
+          }
+          const bonus = totalVal - baseFame;
+          if (bonus > 0) {
+            const perUnit = defId === 'opossum' ? 2 : 1;
+            const countN = Math.max(1, Math.round(bonus / perUnit));
+            const sampleIds = defId === 'opossum'
+              ? ['mosquito', 'spider', 'grasshopper', 'caterpillar'].slice(0, countN)
+              : (defId === 'tiger'
+                ? ['caterpillar', 'caterpillar', 'skunk', 'donkey', 'bee'].slice(0, countN)
+                : ['caterpillar', 'caterpillar', 'skunk', 'bee', 'spider'].slice(0, countN));
+            const tray = document.createElement('div');
+            tray.className = 'trash-counter-tray';
+            tray.style.top = '-46px';
+            tray.innerHTML = `<span class="text-[9px] font-extrabold text-rose-700">🗑️ Thùng rác:</span>` +
+              sampleIds.map(did => renderTrayMiniCardHTML(did, perUnit === 2 ? '×2' : '')).join('');
+            focusEl.appendChild(tray);
+            const chips = Array.from(tray.querySelectorAll('.mini-tray-card'));
+            for (let i = 0; i < chips.length; i++) {
+              if (!isAlive()) return;
+              chips[i].classList.add('counted');
+              spawnFloatingUnit(chips[i], `+${perUnit}🪙`);
+              sfx.countStep(i + 1);
+              await wait(520);
+            }
+            await wait(600);
+            tray.remove();
+            if (!isAlive()) return;
+            sfx.countFinish(countN + 1);
+            focusEl.classList.add('per-target-flash');
+            popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.28rem');
+          }
+          return;
+        }
+
+        // 8. GRID PER CARDS (Chuồn chuồn, Gấu, Gà trống, Cá vàng, Cá mập, Hà mã, Bạch tuộc, Ma cà rồng, Nam châm, Tê giác, Lính cứu hỏa)
+        if (PER_CARD_UNITS[defId] && synergySlots.length > 0 && totalVal > baseFame) {
+          const perUnit = PER_CARD_UNITS[defId];
+          if (baseFame > 0) {
+            focusEl.classList.add('demo-anim-synergy');
+            popScore(focusEl, baseFame);
+            sfx.scoreEscalating(1, false);
+            await wait(720);
+            if (!isAlive()) return;
+          }
+          for (let i = 0; i < synergySlots.length; i++) {
+            if (!isAlive()) return;
+            synergySlots[i].classList.add('per-target-glow');
+            spawnFloatingUnit(synergySlots[i], `+${perUnit}🪙`);
+            sfx.countStep(i + 1);
+            await wait(560);
+          }
+          if (!isAlive()) return;
+          synergySlots.forEach(s => s.classList.add('per-target-flash'));
+          await wait(700);
+          if (!isAlive()) return;
+          sfx.countFinish(synergySlots.length + 1);
+          focusEl.classList.add('demo-anim-synergy');
+          popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.28rem');
+          return;
+        }
+
+        // 9. DONKEY & GROUNDHOG (Chú lừa & Sóc đất): highlight zone -> score -> "Đi chợ xong!" -> run away off board!
+        if (defId === 'donkey' || defId === 'groundhog') {
+          const fIdx = slots.indexOf(focusEl);
+          const isGroundhogEdge = defId === 'groundhog' && (fIdx === 0 || fIdx === slots.length - 1);
+          if (defId === 'donkey' && totalVal > baseFame) {
+            popScore(focusEl, baseFame);
+            sfx.scoreEscalating(1, false);
+            await wait(720);
+            if (!isAlive()) return;
+            showZoneBg([3, 4, 5], false);
+            popActionTag(focusEl, '✨ Hàng dưới +5🪙!', 1300);
+            sfx.scoreEscalating(4, true);
+            await wait(640);
+            if (!isAlive()) return;
+            popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.28rem');
+          } else {
+            if (isGroundhogEdge) {
+              showZoneBg([fIdx], false);
+              popActionTag(focusEl, '⚠️ Ô đầu/cuối!', 1100);
+              await wait(580);
+            } else if (defId === 'groundhog') {
+              focusEl.classList.add('per-target-glow');
+              popActionTag(focusEl, '✅ Ô giữa an toàn!', 1200);
+              await wait(520);
+            }
+            if (!isAlive()) return;
+            sfx.scoreEscalating(2, false);
+            popScore(focusEl, totalVal);
+          }
+          const leavesDeck = (defId === 'donkey' && totalVal > baseFame) || isGroundhogEdge;
+          if (leavesDeck) {
+            await wait(720);
+            if (!isAlive()) return;
+            popActionTag(focusEl, defId === 'donkey' ? '🛒 Đi chợ xong!' : '🛒 Đi chợ xong → Rời bài!', 1200);
+            await wait(560);
+            if (!isAlive()) return;
+            focusEl.classList.add('demo-run-away');
+            sfx.runAway();
+          }
+          return;
+        }
+
+        // 10. INSTANT-DISMISS-ON-BUY & AUTO-DISMISS (Bướm xinh, Chồn hôi, Kền kền, Cá sấu)
+        if (runAwayOnBuyOrAuto.includes(defId) && badSlots.length > 0) {
+          focusEl.classList.add('demo-anim-synergy');
+          if (totalVal > 0) {
+            sfx.scoreEscalating(2, false);
+            popScore(focusEl, totalVal);
+            await wait(660);
+          }
+          if (!isAlive()) return;
+          popActionTag(badSlots[0], defId === 'butterfly' ? '🛒 Vừa mua → Xóa ngay!' : '💨 Xóa khỏi bàn!', 1200);
+          await wait(520);
+          if (!isAlive()) return;
+          badSlots[0].classList.add('demo-run-away');
+          sfx.runAway();
+          return;
+        }
+
+        // 11. DEFAULT / IF CARDS / BASE CARDS
+        if (baseFame > 0 && totalVal > baseFame) {
+          focusEl.classList.add('demo-anim-synergy');
+          popScore(focusEl, baseFame);
+          sfx.scoreEscalating(1, false);
+          await wait(720);
+          if (!isAlive()) return;
+          synergySlots.forEach(s => s.classList.add('per-target-glow'));
+          popActionTag(focusEl, `✨ Thưởng +${totalVal - baseFame}🪙!`, 1400);
+          sfx.scoreEscalating(4, true);
+          popScore(focusEl, totalVal, `+${totalVal}🪙`, '1.28rem');
+        } else if (totalVal > 0) {
+          focusEl.classList.add('demo-anim-synergy');
+          const isIf = IF_CARDS.has(defId) || defId === 'firefly';
+          sfx.scoreEscalating(isIf ? 3 : 1, isIf);
+          popScore(focusEl, totalVal);
+        } else if (totalVal < 0) {
+          focusEl.classList.add('demo-immune-shake');
+          sfx.bad();
+          popScore(focusEl, totalVal);
+        } else {
+          focusEl.classList.add('demo-anim-synergy');
+          popScore(focusEl, 0);
+          sfx.flip();
+        }
+      })();
     }
 
     function openCardGuideModal(initialFocusId = null) {
@@ -6877,7 +9540,8 @@
       started: false,
       myIdx: 0,          // 0 = Host, 1..3 = Guests
       clientId: 'ft_' + Math.random().toString(36).slice(2, 9),
-      localName: 'Bạn',
+      localName: '',
+      localColor: PASTEL_COLORS[0].hex,
       hostName: '',
       roomCode: 'FLIP2026',
       targetPlayers: 2,  // 2 | 3 | 4
@@ -6953,6 +9617,7 @@
       const roster = [{
         slotIdx: 0,
         name: onlineState.localName || 'Chủ phòng',
+        color: onlineState.localColor || PASTEL_COLORS[0].hex,
         isHost: true,
         isBot: false,
         connected: true
@@ -6962,6 +9627,7 @@
         roster.push({
           slotIdx: s,
           name: peer && peer.connected ? (peer.name || `Khách ${s}`) : `Chờ người chơi ${s + 1}...`,
+          color: (peer && peer.color) || PASTEL_COLORS[s % PASTEL_COLORS.length].hex,
           isHost: false,
           isBot: false,
           connected: Boolean(peer && peer.connected)
@@ -7098,6 +9764,7 @@
       }
       // Build ordered player list: connected humans first (P0..), then Bots
       const humanNames = connectedHumans.map(h => h.name);
+      const humanColors = connectedHumans.map(h => h.color || PASTEL_COLORS[0].hex);
       // Re-index peer slot mappings if any middle seat was empty
       const rc = onlineState.roomConfig || {};
       const cfg = {
@@ -7110,6 +9777,8 @@
         humanCount: humanNames.length,
         botCount: botsCount,
         humanNames,
+        humanColors,
+        turnTimerSec: Number(rc.turnTimerSec) || 0,
         pack: rc.pack || 'all',
         includeHomebrew: onlineState.roomConfig?.includeHomebrew !== undefined ? onlineState.roomConfig.includeHomebrew : ($('chk-include-homebrew') ? $('chk-include-homebrew').checked : true),
         excludedCardIds: Array.from(excludedHomebrewIds),
@@ -7177,12 +9846,24 @@
           sendOnlineMsg({ type: 'ROOM_FULL', targetClientId: msg._senderId });
           return;
         }
+        const reqName = String(msg.name || '').trim();
+        const usedNames = [
+          (onlineState.localName || '').trim().toLowerCase(),
+          ...Object.values(onlineState.peers)
+            .filter(p => p && p.connected && p.slotIdx !== slot)
+            .map(p => (p.name || '').trim().toLowerCase())
+        ].filter(Boolean);
+        if (!reqName || usedNames.includes(reqName.toLowerCase())) {
+          sendOnlineMsg({ type: 'NAME_TAKEN', targetClientId: msg._senderId, attemptedName: reqName });
+          return;
+        }
         const prev = onlineState.peers[slot] || {};
         onlineState.peers[slot] = {
           ...prev,
           slotIdx: slot,
           clientId: msg._senderId,
-          name: msg.name || `Khách ${slot}`,
+          name: reqName,
+          color: msg.color || PASTEL_COLORS[slot % PASTEL_COLORS.length].hex,
           connected: true
         };
         onlineState.connected = true;
@@ -7206,6 +9887,31 @@
         if (msg.targetClientId && msg.targetClientId !== onlineState.clientId) return;
         showToast('⚠️ Phòng đã đủ người! Hãy bảo Chủ phòng tăng lên 3 hoặc 4 người.');
         disconnectOnline(true);
+        return;
+      }
+
+      if (msg.type === 'NAME_TAKEN' && onlineState.role === 'guest') {
+        if (msg.targetClientId && msg.targetClientId !== onlineState.clientId) return;
+        showToast(`⚠️ Tên "${msg.attemptedName || ''}" bị trùng hoặc để trống! Hãy đổi tên khác rồi vào lại.`);
+        disconnectOnline(true);
+        return;
+      }
+
+      if (msg.type === 'EMOTE') {
+        spawnEmoteBubble(msg.sender || 'Bạn chơi', msg.emoji || '😂', msg.text || '', msg.sfxKind || null);
+        if (onlineState.role === 'host' && (onlineState.transport === 'webrtc' || onlineState.transport === 'peerjs')) {
+          const relayStr = JSON.stringify({ type: 'EMOTE', sender: msg.sender, emoji: msg.emoji, text: msg.text, sfxKind: msg.sfxKind, _senderId: msg._senderId });
+          Object.values(onlineState.peers).forEach(p => {
+            if (!p || p.slotIdx === fromSlotIdx) return;
+            if (p.conn && p.conn.open) { try { p.conn.send(relayStr); } catch (e) {} }
+            else if (p.dc && p.dc.readyState === 'open') { try { p.dc.send(relayStr); } catch (e) {} }
+          });
+        }
+        return;
+      }
+
+      if (msg.type === 'BET_PREDICT') {
+        addLog(`🔮 <b>${msg.sender || 'Bạn chơi'}</b> cược ${msg.choice === 'high' ? '🔥 Ăn đậm (≥12🪙)' : '💀 Xịt rồi (<12🪙)'}!`, 'sky');
         return;
       }
 
@@ -7279,11 +9985,15 @@
       }
 
       if (msg.type === 'VOICE_CLIP' && msg.dataUrl) {
-        addLog(`🎙️ <b>${msg.sender || 'Bạn chơi'}</b> đã gửi tin nhắn thoại.`, 'sky');
-        showToast(`🎙️ ${msg.sender || 'Bạn chơi'} đang nói...`);
-        try {
-          if (!sfx.muted) new Audio(msg.dataUrl).play().catch(() => {});
-        } catch (_) {}
+        const sender = msg.sender || 'Bạn chơi';
+        addLog(`🎙️ <b>${sender}</b> đã gửi tin nhắn thoại.`, 'sky');
+        flashSpeakerRing(sender);
+        if (!mutedPeerNames.has(sender)) {
+          showToast(`🎙️ ${sender} đang nói...`);
+          try {
+            if (!sfx.muted) new Audio(msg.dataUrl).play().catch(() => {});
+          } catch (_) {}
+        }
         if (onlineState.role === 'host' && (onlineState.transport === 'webrtc' || onlineState.transport === 'peerjs')) {
           const relayStr = JSON.stringify({ type: 'VOICE_CLIP', sender: msg.sender, dataUrl: msg.dataUrl, _senderId: msg._senderId });
           Object.values(onlineState.peers).forEach(p => {
@@ -7418,7 +10128,7 @@
       dc.onopen = () => {
         onlineState.connected = true;
         updateOnlineHUD();
-        sendOnlineMsg({ type: 'HELLO', name: onlineState.localName });
+        sendOnlineMsg({ type: 'HELLO', name: onlineState.localName, color: onlineState.localColor });
       };
       dc.onmessage = ev => {
         try { handleIncomingOnlineMsg(JSON.parse(ev.data)); } catch (e) {}
@@ -7503,7 +10213,8 @@
             return;
           }
           try {
-            onlineState.localName = $('online-my-name')?.value.trim() || 'Chủ phòng';
+            const _nm = ($('online-my-name')?.value || '').trim(); if (!_nm) { showToast('⚠️ Vui lòng nhập Tên của bạn trước!'); $('online-my-name')?.focus(); return; }
+            onlineState.localName = _nm;
             onlineState.role = 'host';
             onlineState.transport = 'webrtc';
             if (onlineState.peers[s]?.pc) { try { onlineState.peers[s].pc.close(); } catch (e) {} }
@@ -7575,9 +10286,17 @@
 
         <!-- ROW 1: Name + Player Count (2 / 3 / 4) + Bot Fill -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-3 text-xs">
-          <div class="bg-white border border-[#e4ddd0] rounded-2xl p-3">
-            <label for="online-my-name" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Tên hiển thị của bạn</label>
-            <input id="online-my-name" type="text" value="${onlineState.localName || 'Bạn'}" class="w-full bg-[#faf8f3] border border-[#dfd8c8] rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800" />
+          <div class="bg-white border border-[#e4ddd0] rounded-2xl p-3 space-y-2">
+            <div>
+              <label for="online-my-name" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Tên của bạn (Bắt buộc, không trùng) *</label>
+              <input id="online-my-name" type="text" value="${onlineState.localName || ''}" placeholder="VD: Minh, Linh, Hùng..." class="w-full bg-[#faf8f3] border border-[#dfd8c8] rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800" />
+            </div>
+            <div>
+              <div class="text-[10px] font-bold uppercase text-slate-500 mb-1">Màu bàn chơi của bạn</div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${PASTEL_COLORS.map(c => `<button type="button" class="pastel-swatch ${onlineState.localColor === c.hex ? 'selected' : ''}" data-pastel="${c.hex}" style="background:${c.hex}" title="${c.label}"></button>`).join('')}
+              </div>
+            </div>
           </div>
           <div class="bg-white border border-[#e4ddd0] rounded-2xl p-3">
             <div class="text-[10px] font-bold uppercase text-slate-500 mb-1">Số người chơi phòng</div>
@@ -7800,8 +10519,25 @@
       );
 
       // Sync Online Config helper
+      const requireOnlineName = () => {
+        const nm = ($('online-my-name')?.value || '').trim();
+        if (!nm) {
+          showToast('⚠️ Vui lòng nhập Tên của bạn (không trùng) trước khi chơi Online!');
+          $('online-my-name')?.focus();
+          return null;
+        }
+        onlineState.localName = nm;
+        return nm;
+      };
+      document.querySelectorAll('.pastel-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          onlineState.localColor = sw.dataset.pastel;
+          document.querySelectorAll('.pastel-swatch').forEach(b => b.classList.toggle('selected', b === sw));
+          if (onlineState.role === 'host') broadcastLobbyUpdate();
+        });
+      });
       const readOnlineConfigFromUI = () => {
-        onlineState.localName = $('online-my-name')?.value.trim() || 'Bạn';
+        onlineState.localName = $('online-my-name')?.value.trim() || '';
         onlineState.roomConfig = {
           gridMode: $('online-grid')?.value || '3x2',
           challenge: onlineState.roomConfig.challenge || 'standard',
@@ -8015,7 +10751,7 @@
                 let tries = 0;
                 const sendHello = () => {
                   tries++;
-                  sendOnlineMsg({ type: 'HELLO', name: onlineState.localName });
+                  sendOnlineMsg({ type: 'HELLO', name: onlineState.localName, color: onlineState.localColor });
                   if (tries >= 5 && onlineState.helloTimer) {
                     clearInterval(onlineState.helloTimer);
                     onlineState.helloTimer = null;
@@ -8063,7 +10799,7 @@
         const savedTarget = onlineState.targetPlayers;
         const savedBots = onlineState.botFillCount;
         const savedCfg = { ...onlineState.roomConfig };
-        const savedName = $('online-my-name').value.trim() || 'Chủ phòng';
+        const savedName = requireOnlineName(); if (!savedName) return;
         const rawCode = ($('inet-host-code').value.trim() || ('FT' + Math.floor(1000 + Math.random() * 9000))).replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
         $('inet-host-code').value = rawCode;
 
@@ -8091,7 +10827,7 @@
       $('btn-inet-join').addEventListener('click', () => {
         const rawCode = ($('inet-join-code').value.trim()).replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
         if (!rawCode) { showToast('⚠️ Hãy nhập Mã Phòng do Chủ phòng gửi!'); return; }
-        const savedName = $('online-my-name').value.trim() || 'Khách';
+        const savedName = requireOnlineName(); if (!savedName) return;
         disconnectOnline(true);
         onlineState.localName = savedName;
         onlineState.inetRoomCode = rawCode;
@@ -8119,7 +10855,8 @@
         }
         try {
           disconnectOnline(true);
-          onlineState.localName = $('online-my-name').value.trim() || 'Khách';
+          const _nmG = requireOnlineName(); if (!_nmG) return;
+          onlineState.localName = _nmG;
           onlineState.role = 'guest';
           onlineState.transport = 'webrtc';
           const data = decodeObjB64(raw.replace(/^FT-OFFER:/, ''));
@@ -8155,7 +10892,7 @@
         const savedTarget = onlineState.targetPlayers;
         const savedBots = onlineState.botFillCount;
         const savedCfg = { ...onlineState.roomConfig };
-        const savedName = $('online-my-name').value.trim() || (role === 'host' ? 'Chủ phòng' : 'Khách');
+        const savedName = requireOnlineName(); if (!savedName) return;
         disconnectOnline(true);
         onlineState.targetPlayers = savedTarget;
         onlineState.botFillCount = savedBots;
@@ -8171,7 +10908,7 @@
           handleIncomingOnlineMsg(ev.data);
         };
         if (role === 'guest') {
-          sendOnlineMsg({ type: 'HELLO', name: onlineState.localName });
+          sendOnlineMsg({ type: 'HELLO', name: onlineState.localName, color: onlineState.localColor });
           showToast(`📡 Đang vào phòng ${room}...`);
         } else {
           onlineState.connected = true;

@@ -717,37 +717,165 @@
     .compact-card .toon-banner { font-size: 0.42rem; line-height: 1.2; }
 
     /* =====================================================================
-       MOBILE PLAY MODE (Auto on <=640px OR toggled via body.mobile-mode)
+       MOBILE PLAY MODE (Auto on <=768px OR toggled via body.mobile-mode)
        ===================================================================== */
+    body.mobile-mode {
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
     body.mobile-mode #app {
-      max-width: 480px;
-      padding-left: 8px;
-      padding-right: 8px;
-      padding-bottom: 84px;
+      max-width: 520px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      padding: 6px 8px 86px;
       gap: 8px;
     }
-    body.mobile-mode #market-row {
-      display: flex !important;
-      flex-wrap: nowrap !important;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: 8px;
+    /* Compact 1-Row Mobile Header (Zero Overflow) */
+    body.mobile-mode header {
+      gap: 6px;
       padding-bottom: 6px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
     }
-    body.mobile-mode #market-row > div {
-      flex: 0 0 116px;
-      width: 116px;
-      scroll-snap-align: start;
+    body.mobile-mode header h1 {
+      font-size: 1.05rem;
+    }
+    body.mobile-mode #phase-badge,
+    body.mobile-mode #toon-deck-count,
+    body.mobile-mode #btn-guided-tutorial,
+    body.mobile-mode #btn-card-guide,
+    body.mobile-mode #btn-test-deck,
+    body.mobile-mode #btn-toggle-log,
+    body.mobile-mode #btn-mobile-menu {
+      display: none !important;
+    }
+    body.mobile-mode .mobile-only-tools {
+      display: grid !important;
+    }
+    body.mobile-mode .tools-popover {
+      max-height: 76vh;
+      overflow-y: auto;
+      width: min(300px, calc(100vw - 16px));
+    }
+
+    /* Compact 2-Row Mobile HUD (Replaces tall desktop left rail) */
+    body.mobile-mode main {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px;
+      overflow: visible;
+    }
+    body.mobile-mode #stage-left-rail {
+      width: 100% !important;
+      flex: 0 0 auto !important;
+      height: auto !important;
+      padding: 8px 10px !important;
+      gap: 6px !important;
+    }
+    body.mobile-mode #stage-left-rail > div:first-child {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    body.mobile-mode #stage-left-rail > div:first-child > div:first-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    body.mobile-mode #stage-left-rail > div:first-child > div:nth-child(2) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    body.mobile-mode #btn-fame-tracker {
+      width: auto;
+      padding: 4px 10px;
+      gap: 6px;
+    }
+    body.mobile-mode #actions-left-box {
+      width: auto;
+      padding: 4px 8px;
+      gap: 6px;
+    }
+    body.mobile-mode #market-timer-pill {
+      width: auto;
+    }
+    body.mobile-mode #player-live-ruler {
+      display: none !important;
+    }
+    body.mobile-mode #stage-left-rail > div:first-child > div:nth-child(3) {
+      border-top: none;
+      padding-top: 0;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+    }
+    /* Primary Flip/End buttons live in sticky bottom bar on mobile; keep Dismiss & Big Red inline */
+    body.mobile-mode #stage-left-rail #btn-start-flip,
+    body.mobile-mode #stage-left-rail #btn-end-market {
+      display: none !important;
+    }
+    body.mobile-mode #stage-left-rail #btn-dismiss-mode {
+      width: auto;
+      padding: 5px 10px;
+    }
+    body.mobile-mode #stage-left-rail #btn-big-button {
+      width: 38px;
+      height: 38px;
+      font-size: 8.5px;
+    }
+    body.mobile-mode #stage-left-rail > div:last-child {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding-top: 6px;
+    }
+    body.mobile-mode #btn-view-deck {
+      width: auto;
+      flex: 1 1 auto;
+      padding: 5px 8px;
+    }
+    body.mobile-mode #stage-left-rail > div:last-child > div.grid {
+      flex: 1 1 auto;
+      gap: 5px;
+    }
+    body.mobile-mode #hint-bar {
+      width: 100%;
+      font-size: 10.5px;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    /* Mobile Stage & 3x2 Card Grid */
+    body.mobile-mode #stage-section {
+      padding: 8px !important;
+      overflow: visible;
+    }
+    body.mobile-mode #stage-grid-viewport {
+      padding: 2px 0;
+      overflow: visible;
+    }
+    body.mobile-mode #stage-scale-inner {
+      width: 100% !important;
+      transform: none !important;
     }
     body.mobile-mode #player-grid,
     body.mobile-mode #extra-row-grid {
+      width: 100% !important;
       gap: 6px !important;
+    }
+    body.mobile-mode .empty-slot-placeholder,
+    body.mobile-mode .empty-slot {
+      aspect-ratio: 5 / 7;
+      min-height: 120px;
     }
     body.mobile-mode .toon-card {
       padding: 3px;
-      border-radius: 9px;
+      border-radius: 10px;
     }
     body.mobile-mode .toon-card:hover {
       transform: none;
@@ -761,18 +889,98 @@
       max-width: 68%;
       margin-bottom: 0;
     }
-    body.mobile-mode .toon-rank { font-size: 0.7rem; left: 4px; bottom: 2px; }
-    body.mobile-mode .toon-name { font-size: 0.52rem; bottom: 1px; max-width: calc(100% - 34px); }
+    body.mobile-mode .toon-rank { font-size: 0.72rem; left: 4px; bottom: 2px; }
+    body.mobile-mode .toon-name { font-size: 0.54rem; bottom: 1px; max-width: calc(100% - 34px); }
     body.mobile-mode .toon-count { font-size: 0.5rem; right: 3px; bottom: 2px; }
-    body.mobile-mode .toon-banner { font-size: 0.4rem; padding: 2px 3px; gap: 2px; line-height: 1.2; }
+    body.mobile-mode .toon-banner { font-size: 0.42rem; padding: 2px 3px; gap: 2px; line-height: 1.2; }
     body.mobile-mode .toon-bottom { padding: 3px; gap: 3px; }
     body.mobile-mode .fame-badge { width: 20px; height: 20px; font-size: 0.72rem; border-width: 1.5px; }
-    body.mobile-mode .toon-ability { font-size: 0.54rem; line-height: 1.15; }
+    body.mobile-mode .toon-ability { font-size: 0.56rem; line-height: 1.18; }
+    body.mobile-mode .stack-peek-bar {
+      height: 22px;
+      font-size: 9px;
+      padding: 0 6px;
+    }
     body.mobile-mode .toon-panel { padding: 10px !important; border-radius: 16px; }
-    body.mobile-mode .empty-slot { min-height: 120px; }
-    body.mobile-mode main { display: flex !important; flex-direction: column; gap: 10px; }
+
+    /* Mobile Market: Smooth Horizontal Carousel in Board tab, Full 2-Col Grid in Market tab */
+    body.mobile-mode aside {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    body.mobile-mode #market-thumbs-col {
+      display: none !important;
+    }
+    body.mobile-mode #market-body-split {
+      display: block;
+      overflow: visible;
+    }
+    body.mobile-mode #market-viewport {
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 2px 6px;
+    }
+    body.mobile-mode #market-row {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+      width: max-content !important;
+      padding: 2px;
+    }
+    body.mobile-mode #market-row > .market-slot-wrap,
+    body.mobile-mode #market-row > div {
+      flex: 0 0 146px !important;
+      width: 146px !important;
+      scroll-snap-align: start;
+    }
+    /* Full 2-Column Market View when user taps the "Chợ" tab */
+    body.mobile-mode.mobile-tab-market #market-viewport {
+      overflow-x: hidden !important;
+      overflow-y: visible !important;
+      scroll-snap-type: none;
+    }
+    body.mobile-mode.mobile-tab-market #market-row {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+      width: 100% !important;
+    }
+    body.mobile-mode.mobile-tab-market #market-row > .market-slot-wrap,
+    body.mobile-mode.mobile-tab-market #market-row > div {
+      width: 100% !important;
+      flex: none !important;
+    }
+    body.mobile-mode.mobile-tab-market #btn-mkt-prev,
+    body.mobile-mode.mobile-tab-market #btn-mkt-next {
+      display: none !important;
+    }
+
+    /* Mobile Opponents & Log Tabs */
+    body.mobile-mode #opponents-list {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 420px) {
+      body.mobile-mode #opponents-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    body.mobile-mode #log-section {
+      position: static !important;
+      width: 100% !important;
+      max-height: calc(100dvh - 150px);
+      min-height: 300px;
+      box-shadow: none !important;
+    }
     body.mobile-mode .mobile-hide-tab { display: none !important; }
-    body.mobile-mode #header-extra-tools.mobile-collapsed { display: none !important; }
     body.mobile-mode input, body.mobile-mode select, body.mobile-mode textarea {
       font-size: 16px !important;
     }
@@ -1513,6 +1721,72 @@
       will-change: transform;
       flex: 0 0 auto;
     }
+
+    /* 3D Hover-Flip Peek for Face-Down Cards */
+    .toon-card.face-down-card {
+      perspective: 900px;
+      overflow: visible !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .fd-peek-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toon-card.face-down-card:hover .fd-peek-inner,
+    .toon-card.face-down-card.fd-peeking .fd-peek-inner {
+      transform: rotateY(180deg);
+    }
+    .fd-peek-front,
+    .fd-peek-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .fd-peek-front {
+      background: #ffffff;
+      border: 1px solid rgba(44, 53, 64, 0.14);
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(44, 53, 64, 0.14);
+    }
+    .fd-peek-back {
+      transform: rotateY(180deg);
+    }
+    .fd-peek-back .toon-card {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .fd-peek-back .toon-card:hover {
+      transform: none;
+    }
+
+    /* Bot Market Purchase Flying Card Ghost */
+    .bot-buy-fly-ghost {
+      position: fixed;
+      z-index: 95;
+      pointer-events: none;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid #e87d2e;
+      box-shadow: 0 14px 32px rgba(24, 34, 48, 0.28);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease;
+    }
+    .bot-just-bought {
+      box-shadow: 0 0 0 2.5px #e87d2e, 0 8px 20px rgba(232, 125, 46, 0.25) !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-300 selection:text-slate-900">
@@ -1579,6 +1853,11 @@
                 <button id="btn-mobile-mode" class="toon-btn px-2 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold" title="Chuyển giao diện Điện thoại / Máy tính">Bản Điện thoại</button>
                 <button id="btn-art-studio" class="toon-btn px-2 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold">Ảnh nhân vật</button>
                 <button id="btn-records" type="button" class="toon-btn px-2 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">Kỷ lục</button>
+              </div>
+              <div class="mobile-only-tools hidden grid-cols-3 gap-1.5 pt-1 border-t border-[#eee9de]">
+                <button type="button" onclick="$('btn-guided-tutorial')?.click(); $('more-tools-popover')?.classList.add('hidden');" class="toon-btn px-2 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Tập chơi</button>
+                <button type="button" onclick="$('btn-card-guide')?.click(); $('more-tools-popover')?.classList.add('hidden');" class="toon-btn px-2 py-1.5 rounded-lg bg-[#e9f5fc] text-[#186492] border border-[#cde6f7] text-xs font-bold">Từ điển</button>
+                <button type="button" onclick="$('btn-test-deck')?.click(); $('more-tools-popover')?.classList.add('hidden');" class="toon-btn px-2 py-1.5 rounded-lg bg-purple-50 text-purple-800 border border-purple-200 text-xs font-bold">Test bài</button>
               </div>
               <button id="btn-rules" class="toon-btn w-full px-2.5 py-1.5 rounded-lg bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-700 text-xs font-bold">Luật chơi & Danh sách Thẻ</button>
             </div>
@@ -1824,17 +2103,20 @@
   </div>
 
   <!-- Sticky Mobile Bottom Navigation & Thumb Action Bar -->
-  <nav id="mobile-bottom-bar" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#dfd8c8] px-2 pt-2 shadow-[0_-4px_16px_rgba(44,53,64,0.1)] items-center justify-between gap-1.5">
-    <button type="button" data-mtab="board" class="mobile-nav-btn active flex-1 py-1.5 px-1 rounded-xl border border-transparent text-[11px] font-bold flex flex-col items-center leading-tight text-slate-600">
-      <span class="text-base">🎭</span><span>Bàn chơi</span>
+  <nav id="mobile-bottom-bar" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#dfd8c8] px-1.5 pt-1.5 shadow-[0_-4px_16px_rgba(44,53,64,0.1)] items-center justify-between gap-1">
+    <button type="button" data-mtab="board" class="mobile-nav-btn active flex-1 py-1.5 px-1 rounded-xl border border-transparent text-[10.5px] font-bold flex flex-col items-center leading-tight text-slate-600">
+      <span class="text-sm">🎭</span><span>Sân khấu</span>
     </button>
-    <button type="button" data-mtab="opponents" class="mobile-nav-btn flex-1 py-1.5 px-1 rounded-xl border border-transparent text-[11px] font-bold flex flex-col items-center leading-tight text-slate-600">
-      <span class="text-base">👥</span><span>Đối thủ</span>
+    <button type="button" data-mtab="market" class="mobile-nav-btn flex-1 py-1.5 px-1 rounded-xl border border-transparent text-[10.5px] font-bold flex flex-col items-center leading-tight text-slate-600">
+      <span class="text-sm">🛒</span><span>Chợ</span>
     </button>
-    <button type="button" data-mtab="log" class="mobile-nav-btn flex-1 py-1.5 px-1 rounded-xl border border-transparent text-[11px] font-bold flex flex-col items-center leading-tight text-slate-600">
-      <span class="text-base">💬</span><span>Chat/Log</span>
+    <button type="button" data-mtab="opponents" class="mobile-nav-btn flex-1 py-1.5 px-1 rounded-xl border border-transparent text-[10.5px] font-bold flex flex-col items-center leading-tight text-slate-600">
+      <span class="text-sm">👥</span><span>Đối thủ</span>
     </button>
-    <button id="btn-mobile-quick-act" type="button" class="flex-[1.35] py-2 px-2.5 rounded-xl bg-[#2b9bd8] hover:bg-[#228ac4] text-white font-cartoon text-sm shadow-sm truncate">
+    <button type="button" data-mtab="log" class="mobile-nav-btn flex-1 py-1.5 px-1 rounded-xl border border-transparent text-[10.5px] font-bold flex flex-col items-center leading-tight text-slate-600">
+      <span class="text-sm">💬</span><span>Nhật ký</span>
+    </button>
+    <button id="btn-mobile-quick-act" type="button" class="flex-[1.45] py-2 px-2 rounded-xl bg-[#2b9bd8] hover:bg-[#228ac4] text-white font-cartoon text-sm shadow-sm truncate">
       🎲 Lật bài!
     </button>
   </nav>
@@ -3849,8 +4131,9 @@
           deck.push(makeInstance('bomber', p));
         }
         const humanColors = config.humanColors || [];
+        const BOT_TINTS = ['#e9f4fc', '#f2ebfc', '#e8f8ef', '#fef2e6', '#fcecf3', '#eef7e8'];
         const assignedColor = isBot
-          ? PASTEL_COLORS[(p + 1) % PASTEL_COLORS.length].hex
+          ? BOT_TINTS[(p - humanCount) % BOT_TINTS.length]
           : (humanColors[p] || PASTEL_COLORS[p % PASTEL_COLORS.length].hex);
         players.push({
           id: p,
@@ -4231,7 +4514,7 @@
               if (!CARD_DEFS[topCard.defId].flags.includes('CANNOT_BE_DISMISSED')) {
                 player.deck.shift();
                 player.dismissed.push(topCard);
-                events.push({ type: 'TRIGGER_NOTE', playerId: player.id, uid: card.uid, text: `Snake loại bỏ ${CARD_DEFS[topCard.defId].name} từ bộ bài!` });
+                events.push({ type: 'TRIGGER_NOTE', playerId: player.id, uid: card.uid, deletedName: CARD_DEFS[topCard.defId].vi || CARD_DEFS[topCard.defId].name, text: `Rắn ảo thuật đã xóa lá ${CARD_DEFS[topCard.defId].vi || CARD_DEFS[topCard.defId].name} khỏi bộ bài!` });
               }
             }
             if (state.toonDeck.length > 0) {
@@ -4725,12 +5008,25 @@
     function renderCardHTML(card, opts = {}) {
       const { compact = false, selectable = false, dismissTarget = false, showScoreTag = null, animIn = false } = opts;
       if (card.isFaceDown) {
+        const revealedHTML = renderCardHTML({ ...card, isFaceDown: false }, { ...opts, animIn: false, showScoreTag: null });
         return `
-          <div class="toon-card face-down-card ${compact ? 'compact-card' : ''} ${animIn ? 'flip-enter' : ''}" data-uid="${card.uid}">
-            <div class="relative w-full h-full rounded-[9px] overflow-hidden">
-              <img src="${CARD_BACK_IMG}" alt="Mặt sau lá bài FlipToons" class="w-full h-full object-cover select-none" />
-              <div class="absolute bottom-1.5 inset-x-1.5 flex justify-center">
-                <span class="px-2 py-0.5 rounded-full bg-slate-900/75 text-white font-cartoon text-[9px] sm:text-[10px] tracking-wider shadow">ÚP MẶT · 0🪙</span>
+          <div class="toon-card face-down-card ${compact ? 'compact-card' : ''} ${animIn ? 'flip-enter' : ''}" data-uid="${card.uid}" title="Rà chuột để lật xem lá đang úp">
+            <div class="fd-peek-inner">
+              <div class="fd-peek-front">
+                <div class="relative w-full h-full rounded-[9px] overflow-hidden">
+                  <img src="${CARD_BACK_IMG}" alt="Mặt sau lá bài FlipToons" class="w-full h-full object-cover select-none" />
+                  <div class="absolute bottom-1.5 inset-x-1.5 flex justify-center">
+                    <span class="px-2 py-0.5 rounded-full bg-slate-900/80 text-white font-cartoon text-[9px] sm:text-[10px] tracking-wider shadow">ÚP MẶT · 0🪙</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fd-peek-back">
+                <div class="relative w-full h-full">
+                  ${revealedHTML}
+                  <div class="absolute top-1.5 inset-x-1.5 flex justify-center pointer-events-none z-10">
+                    <span class="px-2 py-0.5 rounded-full bg-slate-900/80 text-amber-300 font-cartoon text-[9px] tracking-wider shadow">ĐANG ÚP · 0🪙</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -5226,8 +5522,8 @@
           peek.style.background = card.isFaceDown ? 'rgba(28, 111, 160, 0.92)' : (def ? def.bg : '#475569');
           const ptsTxt = showTag !== null ? `${showTag >= 0 ? '+' : ''}${showTag}🪙` : (card.isFaceDown ? '0🪙' : `${def.baseFame}🪙`);
           peek.innerHTML = card.isFaceDown
-            ? `<span>🎬 ÚP MẶT</span><span>0🪙</span>`
-            : `<span class="truncate">${def.emoji} R${def.rank} ${def.name}</span><span class="shrink-0 bg-black/25 px-1.5 rounded">${ptsTxt}</span>`;
+            ? `<span class="truncate">ÚP MẶT</span>`
+            : `<span class="truncate">R${def.rank} · ${def.vi || def.name}</span>`;
           layer.querySelector('.toon-card')?.appendChild(peek);
         }
 
@@ -5294,7 +5590,10 @@
         const item = document.createElement('div');
         item.role = 'button';
         item.tabIndex = 0;
-        item.style.backgroundColor = isActive ? '#fdf0e6' : (p.boardColor || '#faf8f4');
+        item.dataset.opponentId = String(p.id);
+        const botPalette = ['#edf6fc', '#f3eefc', '#edf9f2', '#fef3ea', '#fdf0f5'];
+        const botBg = p.boardColor || botPalette[p.id % botPalette.length];
+        item.style.backgroundColor = isActive ? '#fff3e6' : botBg;
         item.className = `w-full text-left p-2 rounded-xl border transition cursor-pointer ${isActive ? 'border-[#e87d2e]' : 'border-[#ebe5d9] hover:border-[#2b9bd8]'} ${isSpeaking ? 'speaking-ring' : ''}`;
         item.innerHTML = `
           <div class="flex items-center justify-between mb-1.5">
@@ -6218,8 +6517,18 @@
             if (ev.note) addLog(`✨ ${ev.note}`, 'sky');
             await sleep(480);
           } else if (ev.type === 'TRIGGER_NOTE') {
-            addLog(`⚡ ${ev.text}`, 'amber');
-            await sleep(240);
+            addLog(ev.text, ev.deletedName ? 'rose' : 'amber');
+            if (ev.deletedName) {
+              const srcEl = ev.uid ? document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`) : null;
+              if (srcEl) {
+                spawnFloatingUnit(srcEl, `Đã xóa: ${ev.deletedName}`, 'rose');
+              }
+              sfx.dismiss();
+              showToast(`Rắn ảo thuật đã xóa: ${ev.deletedName}`);
+              await sleep(920);
+            } else {
+              await sleep(240);
+            }
           } else if (ev.type === 'FLIP_CARD_STATE') {
             const beforeEl = document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`);
             if (beforeEl) {
@@ -6599,6 +6908,66 @@
       }
     }
 
+    async function animateBotBuyCard(marketIdx, bot, card, price, targetPlayer = null) {
+      if (speedMultiplier === 0 || !card) return;
+      const def = CARD_DEFS[card.defId];
+      const botEl = document.querySelector(`#opponents-list [data-opponent-id="${bot.id}"]`);
+      if (!botEl) return;
+      const mktCardEl = document.querySelector(`#market-row [data-market-idx="${marketIdx}"]`);
+      const mktThumbEl = document.querySelector(`#market-thumbs-col [data-thumb-idx="${marketIdx}"]`);
+      let srcEl = mktThumbEl || mktCardEl;
+      if (mktCardEl) {
+        const vp = $('market-viewport');
+        if (vp) {
+          const vpR = vp.getBoundingClientRect();
+          const cR = mktCardEl.getBoundingClientRect();
+          if (cR.bottom > vpR.top + 20 && cR.top < vpR.bottom - 20) srcEl = mktCardEl;
+        }
+      }
+      if (!srcEl) return;
+      const sR = srcEl.getBoundingClientRect();
+      const tR = botEl.getBoundingClientRect();
+      const ghost = document.createElement('div');
+      ghost.className = 'bot-buy-fly-ghost';
+      const art = customArtMap[card.defId]
+        ? `<img src="${customArtMap[card.defId]}" class="w-8 h-8 rounded-full object-cover border border-white shadow-sm shrink-0" />`
+        : `<span class="w-8 h-8 rounded-full flex items-center justify-center text-base shrink-0" style="background:${def.bg}">${def.emoji}</span>`;
+      const actionTxt = (targetPlayer && targetPlayer.id !== bot.id)
+        ? `Gài → ${targetPlayer.name}`
+        : `${bot.name} mua (${price}🪙)`;
+      ghost.innerHTML = `
+        ${art}
+        <div class="leading-tight">
+          <div class="text-[11px] font-extrabold text-slate-800">${def.vi || def.name}</div>
+          <div class="text-[10px] font-bold text-[#e87d2e]">${actionTxt}</div>
+        </div>
+      `;
+      const startX = sR.left + sR.width / 2 - 75;
+      const startY = sR.top + sR.height / 2 - 22;
+      ghost.style.left = `${startX}px`;
+      ghost.style.top = `${startY}px`;
+      ghost.style.transform = 'scale(1.04)';
+      ghost.style.opacity = '1';
+      document.body.appendChild(ghost);
+      sfx.hire();
+
+      requestAnimationFrame(() => {
+        const dx = (tR.left + tR.width / 2 - 75) - startX;
+        const dy = (tR.top + tR.height / 2 - 22) - startY;
+        ghost.style.transform = `translate(${dx}px, ${dy}px) scale(0.86)`;
+        ghost.style.opacity = '0.92';
+      });
+      await sleep(560);
+      ghost.style.opacity = '0';
+      botEl.classList.add('bot-just-bought');
+      spawnFloatingUnit(botEl, `${bot.name} mua ${def.vi || def.name} (${price}🪙)`, 'amber');
+      setTimeout(() => {
+        ghost.remove();
+        botEl.classList.remove('bot-just-bought');
+      }, 420);
+      await sleep(340);
+    }
+
     async function runBotMarketTurns() {
       isAnimating = true;
       while (state.phase === 'MARKET_TURN' && state.players[state.activeMarketIdx].isBot) {
@@ -6617,6 +6986,12 @@
               break;
             }
             const price = state.marketPrices[act.marketIdx];
+            const previewCard = state.market[act.marketIdx];
+            const previewDef = CARD_DEFS[previewCard.defId];
+            const previewTarget = (previewDef.id === 'pig' || previewDef.id === 'bomber')
+              ? (state.players.filter(p => p.id !== bot.id).sort((a, b) => b.fame - a.fame)[0] || bot)
+              : null;
+            await animateBotBuyCard(act.marketIdx, bot, previewCard, price, previewTarget);
             const [hired] = state.market.splice(act.marketIdx, 1);
             bot.fameSpent += price;
             bot.actionsLeft -= 1;
@@ -11771,17 +12146,24 @@
       const oSec = $('opponents-section');
       const tSec = $('sidebar-tracker-details');
       const lSec = $('log-section');
+      const rail = $('stage-left-rail');
+      const prevBtn = $('btn-mkt-prev');
+      const nextBtn = $('btn-mkt-next');
+      document.body.classList.toggle('mobile-tab-market', mobileMode && activeMobileTab === 'market');
       if (!mobileMode) {
-        [mSec, sSec, oSec, tSec, lSec].forEach(el => el && el.classList.remove('mobile-hide-tab'));
+        [mSec, sSec, rail, oSec, tSec, lSec].forEach(el => el && el.classList.remove('mobile-hide-tab'));
+        if (prevBtn) { prevBtn.textContent = '▲'; prevBtn.title = 'Cuộn lên'; }
+        if (nextBtn) { nextBtn.textContent = '▼'; nextBtn.title = 'Cuộn xuống'; }
         return;
       }
-      if (mSec) mSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'board');
+      if (mSec) mSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'board' && activeMobileTab !== 'market');
       if (sSec) sSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'board');
-      const rail = $('stage-left-rail');
-      if (rail) rail.classList.toggle('mobile-hide-tab', activeMobileTab !== 'board');
+      if (rail) rail.classList.toggle('mobile-hide-tab', activeMobileTab !== 'board' && activeMobileTab !== 'market');
       if (oSec) oSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'opponents');
       if (tSec) tSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'opponents');
       if (lSec) lSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'log');
+      if (prevBtn) { prevBtn.textContent = '◀'; prevBtn.title = 'Cuộn trái'; }
+      if (nextBtn) { nextBtn.textContent = '▶'; nextBtn.title = 'Cuộn phải'; }
       document.querySelectorAll('.mobile-nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.mtab === activeMobileTab);
       });
@@ -11819,16 +12201,10 @@
       mobileMode = Boolean(on);
       document.body.classList.toggle('mobile-mode', mobileMode);
       const toggleBtn = $('btn-mobile-mode');
-      const menuBtn = $('btn-mobile-menu');
-      const extraTools = $('header-extra-tools');
       if (toggleBtn) toggleBtn.textContent = mobileMode ? 'Bản Máy tính' : 'Bản Điện thoại';
-      if (menuBtn) menuBtn.classList.toggle('hidden', !mobileMode);
-      if (extraTools) {
-        if (mobileMode) extraTools.classList.add('mobile-collapsed');
-        else extraTools.classList.remove('mobile-collapsed');
-      }
       applyMobileTabVisibility();
       syncMobileQuickActionBtn();
+      if (typeof fitBoardToViewport === 'function') requestAnimationFrame(fitBoardToViewport);
       if (savePref) {
         try { localStorage.setItem('fliptoons_mobile_mode', mobileMode ? '1' : '0'); } catch (e) {}
       }
@@ -11864,15 +12240,27 @@
       }
     });
 
-    // Auto-enable Mobile Mode on phones (<= 640px) unless user explicitly saved preference
+    // Auto-enable Mobile Mode on phones/narrow screens (<= 768px) unless user explicitly saved preference
     try {
       const savedMob = localStorage.getItem('fliptoons_mobile_mode');
       if (savedMob === '1') setMobileMode(true, false);
       else if (savedMob === '0') setMobileMode(false, false);
-      else if (window.innerWidth <= 640) setMobileMode(true, false);
+      else if (window.innerWidth <= 768) setMobileMode(true, false);
     } catch (e) {
-      if (window.innerWidth <= 640) setMobileMode(true, false);
+      if (window.innerWidth <= 768) setMobileMode(true, false);
     }
+
+    // Touch / Click Tap-to-Peek on Face-Down Cards (for phones without hover)
+    document.addEventListener('click', (e) => {
+      const fdCard = e.target.closest('.toon-card.face-down-card');
+      if (fdCard && (mobileMode || window.matchMedia('(hover: none)').matches)) {
+        const wasPeeking = fdCard.classList.contains('fd-peeking');
+        document.querySelectorAll('.toon-card.face-down-card.fd-peeking').forEach(el => el.classList.remove('fd-peeking'));
+        if (!wasPeeking) fdCard.classList.add('fd-peeking');
+      } else if (!fdCard) {
+        document.querySelectorAll('.toon-card.face-down-card.fd-peeking').forEach(el => el.classList.remove('fd-peeking'));
+      }
+    });
 
     function fitBoardToViewport() {
       const stageVp = $('stage-grid-viewport');
@@ -11883,6 +12271,7 @@
       if (!isDesktop) {
         if (stageInner) stageInner.style.transform = '';
         if (mktRow) mktRow.style.removeProperty('--mkt-card-w');
+        fitModalCardGrid();
         return;
       }
       if (stageVp && stageInner) {
@@ -11917,10 +12306,16 @@
     }
 
     $('btn-mkt-prev')?.addEventListener('click', () => {
-      $('market-viewport')?.scrollBy({ top: -280, behavior: 'smooth' });
+      const vp = $('market-viewport');
+      if (!vp) return;
+      if (mobileMode) vp.scrollBy({ left: -165, behavior: 'smooth' });
+      else vp.scrollBy({ top: -280, behavior: 'smooth' });
     });
     $('btn-mkt-next')?.addEventListener('click', () => {
-      $('market-viewport')?.scrollBy({ top: 280, behavior: 'smooth' });
+      const vp = $('market-viewport');
+      if (!vp) return;
+      if (mobileMode) vp.scrollBy({ left: 165, behavior: 'smooth' });
+      else vp.scrollBy({ top: 280, behavior: 'smooth' });
     });
     $('market-viewport')?.addEventListener('scroll', () => {
       const vp = $('market-viewport');

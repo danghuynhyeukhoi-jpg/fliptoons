@@ -2574,6 +2574,7 @@
                 <button id="btn-records" type="button" class="toon-btn px-2 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">Kỷ lục</button>
                 <button id="btn-bot-album" type="button" class="col-span-2 toon-btn px-2 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold">📖 Bộ sưu tập 117 Bot</button>
                 <button id="btn-achievements-menu" type="button" class="col-span-2 toon-btn px-2 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold">🏅 Tài khoản & Thành tựu</button>
+                <button id="btn-toggle-seq-flip" type="button" class="col-span-2 toon-btn px-2 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold" title="Bật chế độ từng người lần lượt lật bài giống bản Online để xem bot lật và bình luận bộ bài của nhau">🎲 Lật từng người: Tắt</button>
               </div>
               <div class="mobile-only-tools hidden grid-cols-3 gap-1.5 pt-1 border-t border-[#eee9de]">
                 <button type="button" onclick="$('btn-guided-tutorial')?.click(); $('more-tools-popover')?.classList.add('hidden');" class="toon-btn px-2 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Tập chơi</button>
@@ -4221,9 +4222,10 @@
     function updatePredictionBarUI() {
       const bar = $('flip-predict-bar');
       if (!bar || !state) return;
-      const isOnlineWatch = onlineState.connected && onlineState.started && state.onlineSequentialFlip
+      const localMyIdx = (onlineState.connected && onlineState.started) ? onlineState.myIdx : 0;
+      const isOnlineWatch = state.onlineSequentialFlip
         && ['READY_TO_FLIP', 'FINAL_FLIP', 'TIE_BREAKER', 'FLIP_RESOLVING'].includes(state.phase)
-        && state.activeFlipIdx !== onlineState.myIdx;
+        && state.activeFlipIdx !== localMyIdx;
       if (!isOnlineWatch) {
         bar.classList.add('hidden');
         return;
@@ -5284,6 +5286,7 @@
     function refillMarket(state) {
       const mSize = state.config.marketSize || 5;
       const basePrices = PRICES_BY_SIZE[mSize] || PRICES_5;
+      state.market = (state.market || []).filter(Boolean);
       while (state.market.length < mSize && state.toonDeck.length > 0) {
         state.market.push(state.toonDeck.pop());
       }
@@ -5647,7 +5650,7 @@
     // 6. MULTI-PASS SCORING SOLVER (Pass 1 Local -> Pass 2 Cross -> Pass 3 Copy)
     // =========================================================================
     function scoreAllPlayers(state) {
-      const marketSnapshot = state.market.map(c => c.defId);
+      const marketSnapshot = (state.market || []).filter(Boolean).map(c => c.defId);
       const breakdowns = {}; // playerId -> { uid: { total, reasons[] } }
 
       // Precompute Camel & Dog counts across all players + market
@@ -6056,6 +6059,7 @@
         const affordable = [];
         const botDeckFull = state.config.maxDeckSize > 0 && totalCards >= state.config.maxDeckSize;
         for (let i = 0; i < state.market.length; i++) {
+          if (!state.market[i]) continue;
           const def = CARD_DEFS[state.market[i].defId];
           if (state.marketPrices[i] <= budget && (!botDeckFull || def.id === 'pig' || def.id === 'bomber')) affordable.push(i);
         }
@@ -6078,7 +6082,7 @@
           const dCost = getDismissCost(bot.grid, trash.card);
           if (budget >= dCost) {
             const remBudget = budget - dCost;
-            const canStillBuyGood = state.market.some((c, idx) => state.marketPrices[idx] <= remBudget && evaluateBotMarketCard(state, bot, CARD_DEFS[c.defId], state.marketPrices[idx], diff) >= 4.2);
+            const canStillBuyGood = state.market.some((c, idx) => c && state.marketPrices[idx] <= remBudget && evaluateBotMarketCard(state, bot, CARD_DEFS[c.defId], state.marketPrices[idx], diff) >= 4.2);
             if (canStillBuyGood || trash.card.defId === 'pig' || trash.card.defId === 'bomber') {
               return { type: 'DISMISS', cardUid: trash.card.uid, cost: dCost };
             }
@@ -6088,7 +6092,7 @@
 
       if (totalCards >= MIN_DECK_SIZE) {
         const crow = gridCards.find(e => e.card.defId === 'crow');
-        if (crow && state.market.length > 0) {
+        if (crow && state.market.some(Boolean)) {
           const cCost = getDismissCost(bot.grid, crow.card);
           if (budget >= cCost) return { type: 'DISMISS', cardUid: crow.card.uid, cost: cCost };
         }
@@ -6118,6 +6122,7 @@
       let bestScore = -999;
       const botDeckFull = state.config.maxDeckSize > 0 && totalCards >= state.config.maxDeckSize;
       for (let i = 0; i < state.market.length; i++) {
+        if (!state.market[i]) continue;
         const price = state.marketPrices[i];
         if (price > budget) continue;
         const def = CARD_DEFS[state.market[i].defId];
@@ -6362,7 +6367,7 @@
       if (!state) return;
       const activeMarketPlayer = state.players[state.activeMarketIdx];
       const isOnlineFlipPhase = Boolean(
-        onlineState.connected && onlineState.started && state.onlineSequentialFlip &&
+        state.onlineSequentialFlip &&
         ['READY_TO_FLIP', 'FINAL_FLIP', 'TIE_BREAKER', 'FLIP_RESOLVING', 'CHECK_FAME'].includes(state.phase)
       );
       // Online sequential flip: everyone watches whoever is currently flipping & scoring!
@@ -6421,7 +6426,7 @@
           if (!pl) return '';
           const isDone = idx < curPos;
           const isNow = idx === curPos;
-          const isMe = pid === onlineState.myIdx;
+          const isMe = pid === ((onlineState.connected && onlineState.started) ? onlineState.myIdx : 0);
           const badge = isDone ? `✅ ${pl.name} (${pl.fame}🪙)` : (isNow ? `▶ ${pl.name}${isMe ? ' (Bạn)' : ''} · Đang lật` : `⏳ ${pl.name}`);
           const cls = isNow
             ? 'bg-[#2b9bd8] text-white shadow ring-2 ring-[#e87d2e]'
@@ -6475,7 +6480,11 @@
 
       // Controls visibility
       const isFlipWaitPhase = state.phase === 'READY_TO_FLIP' || state.phase === 'FINAL_FLIP' || state.phase === 'TIE_BREAKER';
-      const isMyOnlineFlipTurn = !isOnlineFlipPhase || (state.activeFlipIdx === onlineState.myIdx && !state.players[state.activeFlipIdx]?.isBot);
+      const isMyOnlineFlipTurn = !isOnlineFlipPhase || (
+        (onlineState.connected && onlineState.started)
+          ? (state.activeFlipIdx === onlineState.myIdx && !state.players[state.activeFlipIdx]?.isBot)
+          : !state.players[state.activeFlipIdx]?.isBot
+      );
       $('btn-start-flip').classList.toggle('hidden', !isFlipWaitPhase || !isMyOnlineFlipTurn);
       $('btn-start-flip').disabled = isAnimating;
       if (state.phase === 'FINAL_FLIP') $('btn-start-flip').textContent = isOnlineFlipPhase ? 'Lật Lượt Cuối của bạn!' : 'Lật Lượt Cuối!';
@@ -6740,7 +6749,7 @@
       };
       row.className = colClasses[mSize] || colClasses[5];
       row.innerHTML = '';
-      if (state.market.length === 0) {
+      if (!state.market || !state.market.some(Boolean)) {
         row.className = 'w-full';
         row.innerHTML = `
           <div class="w-full py-4 px-4 rounded-2xl border-2 border-dashed border-[#dfd8c8] bg-[#faf8f3] text-center">
@@ -6754,6 +6763,21 @@
       const makeMarketSlot = (i) => {
         const card = state.market[i];
         const price = state.marketPrices[i];
+        if (!card) {
+          const wrap = document.createElement('div');
+          wrap.className = 'market-slot-wrap flex flex-col items-center gap-1 opacity-60';
+          wrap.innerHTML = `
+            <div class="price-pill text-white font-cartoon text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1 opacity-55">
+              <span>${price}🪙</span>
+            </div>
+            <div class="w-full aspect-[5/7] rounded-xl border-2 border-dashed border-[#d8d0c0] bg-[#f8f5ee] flex flex-col items-center justify-center text-center p-3 select-none">
+              <div class="text-2xl mb-1">✅</div>
+              <div class="font-cartoon text-xs text-slate-500">Ô #${i + 1} Đã thuê</div>
+              <div class="text-[10px] text-slate-400 mt-0.5 leading-snug">Các lá còn lại giữ nguyên giá đến lượt người sau</div>
+            </div>
+          `;
+          return wrap;
+        }
         const canPlaceOpponent = card.defId === 'pig' || card.defId === 'bomber';
         const canBuy = isMyMarket && !dismissMode && p0.actionsLeft > 0 && budget >= price && (!deckFull || canPlaceOpponent);
         const wrap = document.createElement('div');
@@ -6787,8 +6811,24 @@
 
         if (thumbsCol) {
           const card = state.market[i];
-          const def = CARD_DEFS[card.defId];
           const price = state.marketPrices[i];
+          if (!card) {
+            const tBtn = document.createElement('button');
+            tBtn.type = 'button';
+            tBtn.dataset.thumbIdx = String(i);
+            tBtn.className = 'mkt-thumb-btn w-full text-left p-1 rounded-xl border border-dashed border-[#d8d0c0] bg-[#f8f5ee]/70 flex flex-col items-center gap-0.5 opacity-55';
+            tBtn.innerHTML = `
+              <div class="w-full flex items-center justify-between px-0.5">
+                <span class="text-[9px] font-bold text-slate-400">#${i + 1}</span>
+                <span class="text-[10px] font-cartoon px-1.5 py-0 rounded-full bg-slate-400 text-white leading-tight">${price}🪙</span>
+              </div>
+              <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs bg-slate-200 text-slate-500 shrink-0">✓</span>
+              <span class="text-[10px] font-bold text-slate-400 truncate max-w-full">Đã thuê</span>
+            `;
+            thumbsCol.appendChild(tBtn);
+            continue;
+          }
+          const def = CARD_DEFS[card.defId];
           const canPlaceOpponent = card.defId === 'pig' || card.defId === 'bomber';
           const canBuy = isMyMarket && !dismissMode && p0.actionsLeft > 0 && budget >= price && (!deckFull || canPlaceOpponent);
           const thumbArt = customArtMap[card.defId]
@@ -7181,7 +7221,8 @@
     }
 
     function triggerNextOnlineFlipperIfNeeded() {
-      if (!onlineState.connected || onlineState.role !== 'host' || !state || !state.onlineSequentialFlip) return;
+      const isOfflineSeq = !onlineState.connected || !onlineState.started;
+      if ((!isOfflineSeq && onlineState.role !== 'host') || !state || !state.onlineSequentialFlip) return;
       const activeP = state.players[state.activeFlipIdx];
       if (!activeP) return;
       if (activeP.isBot) {
@@ -7854,7 +7895,10 @@
       addLog(`${p0.isBot ? '🤖' : '👤'} <b>${p0.name}</b> chốt điểm vòng này: <b>${p0.fame}🪙</b>!`, 'emerald');
       renderAll();
       broadcastOnlineState();
-      await sleep(750);
+      if (typeof aiChatEngine !== 'undefined' && typeof aiChatEngine.onPlayerBoardEvaluated === 'function' && (!onlineState.connected || !onlineState.started || onlineState.role === 'host')) {
+        aiChatEngine.onPlayerBoardEvaluated(p0, state.players);
+      }
+      await sleep(speedMultiplier === 0 ? 120 : 1080);
 
       // Advance to next player in flipOrder
       state.flipCursor = (state.flipCursor || 0) + 1;
@@ -7961,7 +8005,7 @@
       isAnimating = false;
       renderAll();
       broadcastOnlineState();
-      if (typeof aiChatEngine !== 'undefined' && onlineState.role === 'host') {
+      if (typeof aiChatEngine !== 'undefined' && (!onlineState.connected || !onlineState.started || onlineState.role === 'host')) {
         aiChatEngine.markHumanActivity();
         aiChatEngine.onFlipPhaseDone(state.players);
       }
@@ -7972,7 +8016,7 @@
     }
 
     async function runFlipPhase() {
-      if (onlineState.connected && onlineState.started && state && state.onlineSequentialFlip) {
+      if (state && state.onlineSequentialFlip) {
         return runOnlineSinglePlayerFlip();
       }
       if (isAnimating) return;
@@ -8289,7 +8333,8 @@
           await animateBotBuyCard(marketIdx, p0, previewCard, price, null);
         }
       }
-      const [hired] = state.market.splice(marketIdx, 1);
+      const hired = state.market[marketIdx];
+      state.market[marketIdx] = null;
       p0.fameSpent += price;
       p0.actionsLeft -= 1;
       const def = CARD_DEFS[hired.defId];
@@ -8339,7 +8384,7 @@
       } else if (def.id === 'raccoon') {
         await promptRaccoonHireDismissed(p0);
       } else if (def.id === 'horse') {
-        while (state.market.length > 0) state.discardedToonDeck.push(state.market.pop());
+        while (state.market.length > 0) { const mc = state.market.pop(); if (mc) state.discardedToonDeck.push(mc); }
         refillMarket(state);
         addLog(`🐴 <b>Horse</b> làm mới toàn bộ Thị trường!`, 'sky');
       }
@@ -8383,7 +8428,7 @@
         await promptPigTarget(card, 'Bạn vừa loại bỏ Heo! Nhét Heo sang bộ bài ai?');
       } else {
         executeDismiss(p0, cardUid, cost);
-        if (card.defId === 'crow' && state.market.length > 0) {
+        if (card.defId === 'crow' && state.market.some(Boolean)) {
           await promptCrowFreeHire(p0);
         }
       }
@@ -8415,19 +8460,23 @@
       player.dismissed.push(removed);
       if (player.stats) player.stats.totalDismissed += 1;
       if (tutorialStep === 4) { tutorialStep = 5; updateTutorialUI(); }
-      if (def.id === 'crow' && player.isBot && state.market.length > 0) {
+      if (def.id === 'crow' && player.isBot && state.market.some(Boolean)) {
         // Bot takes highest-rank non-pig card from Market for free
-        let bestI = 0;
+        let bestI = -1;
         let bestRank = -1;
         state.market.forEach((mc, idx) => {
+          if (!mc) return;
           const r = CARD_DEFS[mc.defId].rank;
-          if (mc.defId !== 'pig' && r > bestRank) { bestRank = r; bestI = idx; }
+          if (bestI === -1 || (mc.defId !== 'pig' && r > bestRank)) { bestRank = r; bestI = idx; }
         });
-        const [freeCard] = state.market.splice(bestI, 1);
-        freeCard.ownerId = player.id;
-        player.deck.push(freeCard);
-        refillMarket(state);
-        addLog(`🐦‍⬛ <b>Crow</b> của ${player.name} bị loại — lấy MIỄN PHÍ <b>${CARD_DEFS[freeCard.defId].name}</b> và nạp lại Thị trường!`, 'amber');
+        if (bestI !== -1 && state.market[bestI]) {
+          const freeCard = state.market[bestI];
+          state.market[bestI] = null;
+          freeCard.ownerId = player.id;
+          player.deck.push(freeCard);
+          refillMarket(state);
+          addLog(`🐦‍⬛ <b>Crow</b> của ${player.name} bị loại — lấy MIỄN PHÍ <b>${CARD_DEFS[freeCard.defId].name}</b> và nạp lại Thị trường!`, 'amber');
+        }
       } else if (!player.isBot) {
         addLog(`🗑️ <b>${player.name}</b> loại bỏ <b>${def.name}</b>${costPaid > 0 ? ` (${costPaid}🪙)` : ' (miễn phí)'}.`, 'rose');
       }
@@ -8612,7 +8661,8 @@
               });
             }
             await animateBotBuyCard(act.marketIdx, bot, previewCard, price, previewTarget);
-            const [hired] = state.market.splice(act.marketIdx, 1);
+            const hired = state.market[act.marketIdx];
+            state.market[act.marketIdx] = null;
             bot.fameSpent += price;
             bot.actionsLeft -= 1;
             const def = CARD_DEFS[hired.defId];
@@ -8793,6 +8843,7 @@
 
       // Solo, 2-player, or Combined (7-card market with <=4 players) trim: discard leftmost & rightmost cards, refill
       if (state.config.isSolo || state.players.length === 2 || (state.config.isCombined && state.players.length <= 4)) {
+        state.market = (state.market || []).filter(Boolean);
         if (state.market.length >= 2) {
           state.discardedToonDeck.push(state.market.shift());
           state.discardedToonDeck.push(state.market.pop());
@@ -8859,8 +8910,8 @@
       }
       isAnimating = false;
       renderAll();
-      if (state.onlineSequentialFlip && onlineState.role === 'host') {
-        broadcastOnlineState();
+      if (state.onlineSequentialFlip && (!onlineState.connected || !onlineState.started || onlineState.role === 'host')) {
+        if (onlineState.connected && onlineState.started) broadcastOnlineState();
         triggerNextOnlineFlipperIfNeeded();
       }
     }
@@ -8926,7 +8977,7 @@
             sfx.dismiss();
             $('btn-close-choice').classList.remove('hidden');
             closeModal();
-            if (isCrow && state.market.length > 0) {
+            if (isCrow && state.market.some(Boolean)) {
               await promptCrowFreeHire(player);
             }
             renderAll();
@@ -8982,13 +9033,14 @@
 
     function promptCrowFreeHire(player) {
       return new Promise(resolve => {
-        if (state.market.length === 0) return resolve();
-        const cols = state.market.length >= 4 ? (state.market.length === 5 ? 5 : 4) : 3;
+        const availMarket = (state.market || []).map((c, idx) => ({ c, idx })).filter(x => x.c);
+        if (availMarket.length === 0) return resolve();
+        const cols = availMarket.length >= 4 ? (availMarket.length === 5 ? 5 : 4) : Math.max(1, availMarket.length);
         const natW = cols * 182;
         const html = `
           <div class="modal-full-grid-viewport">
             <div class="modal-full-grid-inner grid gap-2.5" style="grid-template-columns:repeat(${cols},minmax(0,1fr));width:${natW}px">
-              ${state.market.map((c, idx) => `<div class="cursor-pointer" data-crow-idx="${idx}">${renderCardHTML(c, { compact: false, selectable: true })}</div>`).join('')}
+              ${availMarket.map(({ c, idx }) => `<div class="cursor-pointer" data-crow-idx="${idx}">${renderCardHTML(c, { compact: false, selectable: true })}</div>`).join('')}
             </div>
           </div>`;
         openModal('Kỹ năng Quạ (Crow)', `${player.name} vừa loại bỏ Quạ — chọn 1 thẻ trên Thị trường để lấy MIỄN PHÍ:`, html, '', true);
@@ -8996,7 +9048,9 @@
         $('choice-body').querySelectorAll('[data-crow-idx]').forEach(el => {
           el.addEventListener('click', () => {
             const idx = Number(el.dataset.crowIdx);
-            const [picked] = state.market.splice(idx, 1);
+            const picked = state.market[idx];
+            if (!picked) return;
+            state.market[idx] = null;
             picked.ownerId = player.id;
             player.deck.push(picked);
             refillMarket(state);
@@ -9386,13 +9440,18 @@
         seed
       };
       state = createInitialState(config);
+      if (typeof offlineSeqFlipEnabled !== 'undefined' && offlineSeqFlipEnabled && !config.isSolo && state.players.length > 1) {
+        state.onlineSequentialFlip = true;
+        initOnlineFlipOrder('READY_TO_FLIP');
+      }
       viewedPlayerIdx = 0;
       dismissMode = false;
       isAnimating = false;
       $('setup-modal').classList.add('hidden');
       $('btn-close-setup').classList.remove('hidden');
-      addLog(`🎬 Bắt đầu ván mới! Lưới ${config.gridMode} · ${humanCount} người thật, ${botCount} Bot · Seed #${state.seed}.`, 'amber');
+      addLog(`🎬 Bắt đầu ván mới! Lưới ${config.gridMode} · ${humanCount} người thật, ${botCount} Bot${state.onlineSequentialFlip ? ' · Lật từng người' : ''} · Seed #${state.seed}.`, 'amber');
       renderAll();
+      if (state.onlineSequentialFlip) triggerNextOnlineFlipperIfNeeded();
       if (typeof aiChatEngine !== 'undefined') {
         aiChatEngine.onMatchStart();
       }
@@ -16268,7 +16327,8 @@
           const p = this.getPersona(bot);
           if (secs >= 28) this.adjustBotMood(bot, 18, { grudgePlayerId: waitingHuman.id });
           this.maybeTriggerSignatureFX(bot, 'idle');
-          const marketCard = state.market?.[0] ? (CARD_DEFS[state.market[0].defId]?.vi || CARD_DEFS[state.market[0].defId]?.name) : 'thẻ xịn';
+          const _firstMkt = state.market?.find(Boolean);
+        const marketCard = _firstMkt ? (CARD_DEFS[_firstMkt.defId]?.vi || CARD_DEFS[_firstMkt.defId]?.name) : 'thẻ xịn';
           const line = this.pickLine(p, 'idle_nag', { target: waitingHuman.name, secs, card: marketCard, myScore: bot.fame ?? 0 });
           if (line) this.speak(bot, line, null, 0, { forceReply: Math.random() < 0.68 });
           return;
@@ -16441,7 +16501,8 @@
         const catchW = (p.catchphrases && p.catchphrases.length)
           ? p.catchphrases[Math.floor(Math.random() * p.catchphrases.length)]
           : '';
-        const topMarketCard = state?.market?.[0] ? (CARD_DEFS[state.market[0].defId]?.vi || CARD_DEFS[state.market[0].defId]?.name) : null;
+        const _topMkt = state?.market?.find(Boolean);
+      const topMarketCard = _topMkt ? (CARD_DEFS[_topMkt.defId]?.vi || CARD_DEFS[_topMkt.defId]?.name) : null;
         const topMarketPrice = state?.marketPrices?.[0] ?? 0;
 
         // 1. Trigger Signature FX if user asks for powers / snap / rap!
@@ -18818,6 +18879,193 @@
       ftAccountSystem.syncPlayerNameIfNeeded();
       ftAccountSystem.checkProgressAchievements();
     })();
+
+
+    // =========================================================================
+    // V9: OFFLINE SEQUENTIAL FLIP TOGGLE & BOT BOARD/DECK EVALUATION BANTER
+    // =========================================================================
+    let offlineSeqFlipEnabled = false;
+    try {
+      offlineSeqFlipEnabled = localStorage.getItem('fliptoons_offline_seq_flip_v1') === '1';
+    } catch (_) {}
+
+    function syncSeqFlipToggleUI() {
+      const btn = $('btn-toggle-seq-flip');
+      if (!btn) return;
+      const isOn = Boolean((state && state.onlineSequentialFlip) || offlineSeqFlipEnabled);
+      btn.textContent = isOn ? '🎲 Lật từng người: Bật' : '🎲 Lật từng người: Tắt';
+      btn.className = isOn
+        ? 'col-span-2 toon-btn px-2 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white border border-sky-600 text-xs font-bold shadow-sm'
+        : 'col-span-2 toon-btn px-2 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold';
+    }
+
+    function toggleOfflineSequentialFlip() {
+      if (onlineState.connected && onlineState.started) {
+        showToast('🌐 Bản Online luôn bật sẵn chế độ từng người lật bài!');
+        return;
+      }
+      offlineSeqFlipEnabled = !offlineSeqFlipEnabled;
+      try { localStorage.setItem('fliptoons_offline_seq_flip_v1', offlineSeqFlipEnabled ? '1' : '0'); } catch (_) {}
+      if (state && !state.config?.isSolo && state.players.length > 1) {
+        state.onlineSequentialFlip = offlineSeqFlipEnabled;
+        if (offlineSeqFlipEnabled) {
+          if (['READY_TO_FLIP', 'FINAL_FLIP', 'TIE_BREAKER'].includes(state.phase) && !isAnimating) {
+            initOnlineFlipOrder(state.phase);
+            renderAll();
+            triggerNextOnlineFlipperIfNeeded();
+          } else {
+            renderAll();
+          }
+          showToast('🎲 Đã BẬT chế độ từng người lật bài! Xem từng Bot lật và chấm điểm bộ bài của nhau.');
+        } else {
+          if (!isAnimating) viewedPlayerIdx = 0;
+          renderAll();
+          showToast('⚡ Đã TẮT lật từng người (về chế độ lật đồng loạt nhanh).');
+        }
+      } else {
+        showToast(offlineSeqFlipEnabled ? '🎲 Đã BẬT chế độ từng người lật bài cho ván mới!' : '⚡ Đã TẮT chế độ từng người lật bài.');
+      }
+      syncSeqFlipToggleUI();
+    }
+
+    $('btn-toggle-seq-flip')?.addEventListener('click', () => {
+      $('more-tools-popover')?.classList.add('hidden');
+      toggleOfflineSequentialFlip();
+    });
+
+    // Apply saved preference to initial auto-started game if enabled
+    if (offlineSeqFlipEnabled && state && !state.config?.isSolo && state.players.length > 1 && !onlineState.connected) {
+      state.onlineSequentialFlip = true;
+      initOnlineFlipOrder('READY_TO_FLIP');
+      renderAll();
+      triggerNextOnlineFlipperIfNeeded();
+    }
+    syncSeqFlipToggleUI();
+
+    // Rich Bot Board & Deck Evaluation System (evaluates each other's flipped boards & decks!)
+    if (typeof aiChatEngine !== 'undefined') {
+      aiChatEngine.onPlayerBoardEvaluated = function(actor, allPlayers) {
+        if (!actor || !Array.isArray(allPlayers) || !this.isEnabled() || !this.isAuthority()) return;
+        const otherBots = allPlayers.filter(p => p.isBot && p.id !== actor.id);
+        if (otherBots.length === 0) return;
+
+        const entries = allGridEntries(actor.grid);
+        if (entries.length === 0) return;
+
+        const faceUp = entries.filter(e => !e.card.isFaceDown);
+        const faceDownGood = entries.filter(e => e.card.isFaceDown && ((CARD_DEFS[e.card.defId]?.baseFame || 0) >= 2 || (CARD_DEFS[e.card.defId]?.rank || 0) >= 6));
+        const pigOrBomb = faceUp.find(e => e.card.defId === 'pig' || e.card.defId === 'bomber');
+        const starters = faceUp.filter(e => CARD_DEFS[e.card.defId]?.starter);
+        const upgraded = faceUp.filter(e => (CARD_DEFS[e.card.defId]?.rank || 0) >= 8);
+
+        // Find strongest card on actor's board
+        const bd = actor.lastFameBreakdown || {};
+        let topEntry = faceUp[0] || entries[0];
+        let topScore = -99;
+        for (const e of faceUp) {
+          const sc = (bd[e.card.uid]?.total ?? CARD_DEFS[e.card.defId]?.baseFame ?? 0);
+          if (sc > topScore) { topScore = sc; topEntry = e; }
+        }
+        const topDef = topEntry ? CARD_DEFS[topEntry.card.defId] : null;
+        const topName = topDef ? (topDef.vi || topDef.name) : 'lá chủ lực';
+        const fame = actor.fame || 0;
+        const totalDeckCount = countPlayerTotalCards(actor);
+
+        // Pick an evaluator bot (prefer a rival or random other bot)
+        const critic = otherBots[Math.floor(Math.random() * otherBots.length)];
+        const cp = this.getPersona(critic);
+        const isToxic = (cp.profanity || 0) >= 2;
+        const targetLabel = actor.name;
+
+        let line = '';
+        let tone = 'mid';
+
+        if (pigOrBomb) {
+          const badName = CARD_DEFS[pigOrBomb.card.defId]?.vi || 'Heo';
+          tone = 'roast';
+          line = isToxic
+            ? `HAHAHA nhìn bàn bài của ${targetLabel} kìa, con ${badName} nằm chình ình trừ điểm thốn tận rốn!! Bộ bài tấu hài vãi chưởng 🤣🐷`
+            : `Ôi giời ơi ${targetLabel} lật trúng ngay con ${badName} trên sân khấu kìa, bộ bài này nhìn hơi toang rồi nha!! 😂💣`;
+        } else if (faceDownGood.length > 0) {
+          const fdName = CARD_DEFS[faceDownGood[0].card.defId]?.vi || 'lá ngon';
+          tone = 'roast';
+          line = isToxic
+            ? `Cười ỉa ${targetLabel} ơi, có con ${fdName} ngon nhất bộ bài mà bị lật úp mất xác còn ${fame}🪙!! 🤣`
+            : `Tiếc cho bộ bài của ${targetLabel} quá, con ${fdName} bị lật úp mất tiêu thành ra chốt có ${fame}🪙 à! 😅`;
+        } else if (fame >= 15) {
+          tone = 'awe';
+          line = isToxic
+            ? `Đù má bộ bài của ${targetLabel} khét lẹt vậy, con ${topName} gánh team lên tận ${fame}🪙 luôn!! Có hack nhân phẩm không đấy?! 😱🔥`
+            : `Trời đất ơi nhìn bộ bài của ${targetLabel} kìa! Con ${topName} (${topScore >= 0 ? '+' + topScore : topScore}🪙) gánh lên tận ${fame}🪙, combo này quá cháy!! 🤯✨`;
+        } else if (fame <= 5) {
+          const stName = starters[0] ? (CARD_DEFS[starters[0].card.defId]?.vi || 'lá rác') : 'lá khởi đầu';
+          tone = 'roast';
+          line = isToxic
+            ? `Nhìn bộ bài ${fame}🪙 của ${targetLabel} mà buồn cười, toàn ${stName} không chịu dọn đi giữ làm đồ cổ à?! 😂`
+            : `Bộ bài của ${targetLabel} vòng này hơi hẻo (${fame}🪙), vẫn còn nhiều ${stName} quá — tranh thủ ra Chợ thanh lý bớt đi nha! 👀`;
+        } else if (upgraded.length >= 3) {
+          tone = 'respect';
+          line = `Bộ bài của ${targetLabel} build chất lượng phết (${upgraded.length} lá bậc cao, ${topName} gánh ${fame}🪙)! Cả bàn cẩn thận không nó bứt tốc đấy! 👀🔥`;
+        } else if (totalDeckCount >= 12) {
+          tone = 'critique';
+          line = `Ê ${targetLabel} ôm tận ${totalDeckCount} lá trong bộ bài hơi bị loãng rồi đó, vòng này chốt ${fame}🪙 với ${topName} cũng tạm ổn thôi! 🧐`;
+        } else {
+          tone = 'mid';
+          line = isToxic
+            ? `Bộ bài của ${targetLabel} chốt ${fame}🪙 nhờ con ${topName} à? Tưởng ghê gớm lắm, lát xem bộ bài tao lật mới biết mặt nhau!! 😏`
+            : `Chấm điểm bộ bài của ${targetLabel}: con ${topName} lên bài khá đẹp (${fame}🪙), vòng này chơi ổn áp đấy! 👏`;
+        }
+
+        this.speak(critic, line, { delayMs: 260 });
+
+        // If the evaluated player is ALSO a Bot, let them defend/flex their deck back! (68% chance)
+        if (actor.isBot && Math.random() < 0.68) {
+          const ap = this.getPersona(actor);
+          const aToxic = (ap.profanity || 0) >= 2;
+          let reply = '';
+          if (tone === 'roast') {
+            reply = aToxic
+              ? `Câm mồm đi ${critic.name}!! Xui lật trúng bài xấu một vòng thôi, lát tao mua Heo nhét ngược lại bộ bài mày giờ!! 🤬💢`
+              : `Đừng cười sớm thế ${critic.name}, bộ bài tui đang giấu bài tẩy ở dưới đáy, vòng sau cho biết tay! 😤`;
+          } else if (tone === 'awe' || tone === 'respect') {
+            reply = aToxic
+              ? `Haha thấy trình build bộ bài của bố chưa ${critic.name}?! Con ${topName} mới khởi động nhẹ ${fame}🪙 thôi đấy!! 😎🔥`
+              : `Cảm ơn ${critic.name} quá khen, con ${topName} này tui săn mãi trên Chợ mới build được combo đấy! ✨`;
+          } else {
+            reply = `Cứ chờ xem bộ bài của ${critic.name} lật ra được mấy xu đã rồi hãy chê bộ bài ${fame}🪙 của tui nha! 😏`;
+          }
+          this.speak(actor, reply, { delayMs: 1650 });
+        } else if (otherBots.length > 1 && Math.random() < 0.5) {
+          // A second bot chimes in comparing decks!
+          const bot2 = otherBots.find(b => b.id !== critic.id);
+          if (bot2) {
+            const chime = tone === 'awe'
+              ? `Chuẩn luôn ${critic.name}, bộ bài của ${targetLabel} mạnh quá, lát ra Chợ anh em mình phải hùa nhau cản lại mới được! 🚨`
+              : (tone === 'roast'
+                ? `Haha ${critic.name} nói đúng quá, nhìn bàn bài ${fame}🪙 của ${targetLabel} mà không nhịn được cười 😂`
+                : `Đồng ý với ${critic.name}, nhưng bộ bài của tôi mới là ứng cử viên vô địch bàn này nhé! 😎`);
+            this.speak(bot2, chime, { delayMs: 1850 });
+          }
+        }
+      };
+
+      // Also trigger a bot-evaluating-bot board comment in Simultaneous mode once per round!
+      const origOnFlipDoneV9 = aiChatEngine.onFlipPhaseDone;
+      if (typeof origOnFlipDoneV9 === 'function') {
+        aiChatEngine.onFlipPhaseDone = function(players) {
+          origOnFlipDoneV9.call(this, players);
+          if (state && !state.onlineSequentialFlip && Array.isArray(players) && players.length > 1 && Math.random() < 0.72) {
+            // Pick a random bot (or highest/lowest player) for other bots to evaluate their deck
+            const target = players[Math.floor(Math.random() * players.length)];
+            setTimeout(() => {
+              if (state && typeof aiChatEngine.onPlayerBoardEvaluated === 'function') {
+                aiChatEngine.onPlayerBoardEvaluated(target, players);
+              }
+            }, 1400);
+          }
+        };
+      }
+    }
 
     // Keep stage clean on load (Tập chơi button is prominently available in the top bar)
   })();

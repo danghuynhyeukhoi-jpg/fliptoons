@@ -544,10 +544,13 @@
       box-shadow: 0 2px 6px rgba(44, 53, 64, 0.16);
     }
     .stacked-layer + .stacked-layer {
-      margin-top: -114%;
+      margin-top: -118%;
+    }
+    .stack-container.deep-stack .stacked-layer + .stacked-layer {
+      margin-top: -125%;
     }
     .stack-container.has-stack:hover .stacked-layer + .stacked-layer {
-      margin-top: -82%;
+      margin-top: -102%;
     }
     .stack-container.has-stack .stacked-layer:hover {
       z-index: 25 !important;
@@ -731,7 +734,7 @@
       gap: 8px;
       padding-bottom: 6px;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
+      scrollbar-width: none;
     }
     body.mobile-mode #market-row > div {
       flex: 0 0 116px;
@@ -922,9 +925,9 @@
     .per-unit-pop {
       position: absolute;
       left: 50%;
-      top: -10px;
+      top: 12px;
       transform: translateX(-50%);
-      z-index: 65;
+      z-index: 75;
       pointer-events: none;
       white-space: nowrap;
       padding: 2px 8px;
@@ -1240,273 +1243,575 @@
       pointer-events: none;
       animation: tutPointerBounce 0.9s ease-in-out infinite;
     }
+
+    /* === ZERO-SCROLL 3-ZONE DESKTOP LAYOUT (LEFT RAIL + FULL-HEIGHT STAGE + BIG H-SCROLL MARKET) === */
+    .no-scrollbar::-webkit-scrollbar,
+    #stage-left-rail::-webkit-scrollbar,
+    #market-thumbs-col::-webkit-scrollbar,
+    #market-viewport::-webkit-scrollbar,
+    #action-log::-webkit-scrollbar,
+    #choice-body::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    .no-scrollbar,
+    #stage-left-rail,
+    #market-thumbs-col,
+    #market-viewport,
+    #action-log,
+    #choice-body {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    #live-combo-pill {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 1024px) {
+      body:not(.mobile-mode) {
+        overflow: hidden;
+      }
+      body:not(.mobile-mode) #app {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      body:not(.mobile-mode) main {
+        display: flex !important;
+        flex-direction: row;
+        flex: 1 1 0%;
+        min-height: 0;
+        gap: 8px;
+        padding-top: 0;
+        overflow: hidden;
+      }
+
+      /* 1. Left Vertical Control Rail */
+      body:not(.mobile-mode) #stage-left-rail {
+        width: 184px;
+        flex: 0 0 184px;
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: none;
+        padding: 8px;
+        gap: 6px;
+      }
+
+      /* 2. Center Full-Height 6-Card Stage (No top/bottom bars blocking cards!) */
+      body:not(.mobile-mode) #stage-section {
+        flex: 1.35 1 0%;
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        padding: 6px 8px;
+        gap: 4px;
+        overflow: hidden;
+      }
+      body:not(.mobile-mode) #stage-grid-viewport {
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow: visible;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 4px;
+      }
+      body:not(.mobile-mode) #stage-scale-inner {
+        width: 576px;
+        flex: 0 0 auto;
+        transform-origin: center center;
+        will-change: transform;
+      }
+      body:not(.mobile-mode) #player-grid {
+        width: 576px;
+        gap: 10px;
+      }
+      body:not(.mobile-mode) #extra-row-grid {
+        width: 576px;
+        gap: 10px;
+      }
+      body:not(.mobile-mode) .empty-slot-placeholder {
+        aspect-ratio: 5 / 7;
+        min-height: 0 !important;
+      }
+
+      /* 3. Right Column: Big Horizontal-Scroll Market + Compact Opponents */
+      body:not(.mobile-mode) aside {
+        flex: 1 1 0%;
+        min-width: 340px;
+        max-width: 480px;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        gap: 8px;
+      }
+      body:not(.mobile-mode) #market-section {
+        flex: 1 1 0%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 8px 10px;
+      }
+      body:not(.mobile-mode) #market-body-split {
+        flex: 1 1 0%;
+        min-height: 0;
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        overflow: hidden;
+      }
+      body:not(.mobile-mode) #market-thumbs-col {
+        width: 104px;
+        flex: 0 0 104px;
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding-right: 3px;
+        border-right: 1px solid #eee9de;
+      }
+      body:not(.mobile-mode) #market-viewport {
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scroll-snap-type: y proximity;
+        scroll-behavior: smooth;
+        padding: 4px 4px 8px;
+        scrollbar-width: none;
+      }
+      body:not(.mobile-mode) #market-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center;
+        gap: 12px;
+        width: 100% !important;
+        max-width: none !important;
+        transform: none !important;
+        padding: 2px 0;
+      }
+      body:not(.mobile-mode) #market-row > .market-slot-wrap {
+        width: min(100%, 228px);
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+      }
+      .mkt-thumb-btn {
+        transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      }
+      .mkt-thumb-btn.active-slide {
+        border-color: #2b9bd8 !important;
+        background-color: #eef7fd !important;
+        box-shadow: 0 0 0 1.5px rgba(43, 155, 216, 0.35);
+      }
+      .mkt-thumb-btn.can-buy-slide {
+        border-color: #f59e0b;
+      }
+
+      body:not(.mobile-mode) #opponents-section {
+        flex: 0 0 auto;
+        padding: 6px 10px;
+      }
+      body:not(.mobile-mode) #opponents-section .h-6 {
+        height: 18px;
+      }
+      body:not(.mobile-mode) #opponents-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 6px;
+        overflow: visible;
+      }
+
+      body:not(.mobile-mode) #log-section {
+        position: fixed;
+        top: 50px;
+        right: 14px;
+        bottom: 14px;
+        width: 350px;
+        max-width: calc(100vw - 28px);
+        max-height: none;
+        z-index: 45;
+        box-shadow: 0 20px 50px rgba(24, 34, 48, 0.22);
+      }
+      body:not(.mobile-mode) #log-section.log-drawer-closed {
+        display: none !important;
+      }
+      body:not(.mobile-mode) #stage-left-rail {
+        overflow-x: hidden;
+      }
+    }
+    @media (max-width: 1023px) {
+      body:not(.mobile-mode) #log-section.log-drawer-closed {
+        display: none !important;
+      }
+    }
+    body.mobile-mode #log-section.log-drawer-closed {
+      display: flex;
+    }
+    body.mobile-mode #btn-close-log-drawer {
+      display: none !important;
+    }
+    .tools-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      border: 1.5px solid #dfd8c8;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(24, 34, 48, 0.16);
+      padding: 10px;
+      z-index: 50;
+    }
+    .emote-popover {
+      position: fixed;
+      bottom: 18px;
+      left: 202px;
+      background: #ffffff;
+      border: 1.5px solid #dfd8c8;
+      border-radius: 16px;
+      box-shadow: 0 18px 44px rgba(24, 34, 48, 0.22);
+      padding: 10px;
+      z-index: 60;
+      width: 276px;
+      max-width: calc(100vw - 24px);
+    }
+    @media (max-width: 1023px) {
+      .emote-popover {
+        left: 50%;
+        bottom: 72px;
+        transform: translateX(-50%);
+      }
+    }
+    .modal-full-grid-viewport {
+      width: 100%;
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .modal-full-grid-inner {
+      transform-origin: center center;
+      will-change: transform;
+      flex: 0 0 auto;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-300 selection:text-slate-900">
-  <div id="app" class="max-w-7xl mx-auto px-2.5 sm:px-4 py-3 flex flex-col gap-3 min-h-screen">
-    <!-- Top Header (Clean FlipToons Blue & Orange Bar) -->
-    <header class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#dfd8c8]">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-[#2b9bd8] text-white flex items-center justify-center text-lg shadow-sm">
-          🎬
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-cartoon text-2xl tracking-wide text-[#e87d2e] leading-none">FLIPTOONS</h1>
-            <span id="phase-badge" class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#e9f5fc] text-[#1c6fa0]">LOBBY</span>
-          </div>
-          <p id="status-subtitle" class="text-xs text-slate-500 mt-0.5">Chọn cấu hình bàn đấu và bấm Bắt đầu!</p>
-        </div>
+  <div id="app" class="max-w-[1480px] mx-auto px-2 sm:px-3 py-1.5 flex flex-col gap-1.5 min-h-screen">
+    <!-- Strictly 1-Row Slim Top Header -->
+    <header class="shrink-0 flex items-center justify-between gap-2 pb-1.5 border-b border-[#dfd8c8] relative flex-nowrap">
+      <div class="flex items-center gap-1.5 flex-nowrap min-w-0 overflow-hidden">
+        <h1 class="font-cartoon text-lg sm:text-xl tracking-wide text-[#e87d2e] leading-none select-none shrink-0">FLIPTOONS</h1>
+        <span id="phase-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#e9f5fc] text-[#1c6fa0] whitespace-nowrap shrink-0">LOBBY</span>
+        <span id="round-indicator" class="text-[11px] px-2 py-0.5 rounded-full bg-white text-[#1c6fa0] border border-[#dce8f0] font-bold whitespace-nowrap shrink-0">Vòng 1</span>
+        <span id="toon-deck-count" class="text-[11px] px-2 py-0.5 rounded-full bg-white text-slate-600 border border-[#e2dcd0] font-semibold whitespace-nowrap shrink-0">Chợ: 53</span>
+        <span id="goal-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-[#fdf0e6] text-[#c25b12] font-bold whitespace-nowrap shrink-0">Mốc: 30🪙</span>
+        <span id="challenge-pill" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold whitespace-nowrap shrink-0"></span>
+        <p id="status-subtitle" class="hidden"></p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button id="btn-online" class="toon-btn px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1">
-          <span id="online-dot" class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
-          <span id="online-btn-label">🌐 Chơi Online</span>
+      <div class="flex items-center gap-1 flex-nowrap shrink-0">
+        <button id="btn-new-game" class="toon-btn px-2.5 py-1 rounded-lg bg-[#e87d2e] hover:bg-[#d86d1f] text-white font-bold text-xs whitespace-nowrap">Ván mới</button>
+        <button id="btn-guided-tutorial" type="button" class="toon-btn px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs whitespace-nowrap" title="Hướng dẫn thao tác từng bước và chơi thử cho người mới">Tập chơi</button>
+        <button id="btn-card-guide" class="toon-btn px-2 py-1 rounded-lg bg-[#e9f5fc] hover:bg-[#d7edf9] text-[#186492] text-xs font-bold whitespace-nowrap">Từ điển</button>
+        <button id="btn-test-deck" type="button" class="toon-btn px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-300 font-bold text-xs whitespace-nowrap">Test bài</button>
+        <button id="btn-toggle-log" type="button" class="toon-btn px-2 py-1 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-bold flex items-center gap-1 relative whitespace-nowrap" title="Mở / Ẩn Nhật ký trận đấu">
+          <span>Nhật ký</span>
+          <span id="log-unread-dot" class="hidden w-2 h-2 rounded-full bg-[#e87d2e]"></span>
         </button>
-        <button id="btn-new-game" class="toon-btn px-3 py-1.5 rounded-lg bg-[#e87d2e] hover:bg-[#d86d1f] text-white font-bold text-xs">⚙️ Ván mới</button>
-        <button id="btn-mobile-mode" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-bold" title="Chuyển giao diện Điện thoại / Máy tính">📱 Điện thoại</button>
-        <button id="btn-mobile-menu" class="hidden toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-bold" title="Mở thêm công cụ">☰ Thêm</button>
-        <div id="header-extra-tools" class="flex flex-wrap items-center gap-1.5">
-          <div class="flex items-center bg-white/80 rounded-lg p-0.5 border border-[#e2dcd0] text-xs">
-            <button id="speed-1x" class="speed-btn px-2 py-1 rounded-md font-bold bg-[#2b9bd8] text-white">1× Chậm</button>
-            <button id="speed-2x" class="speed-btn px-2 py-1 rounded-md font-semibold text-slate-500 hover:text-slate-900">2× Nhanh</button>
-            <button id="speed-instant" class="speed-btn px-2 py-1 rounded-md font-semibold text-slate-500 hover:text-slate-900">Tức thì</button>
+        <button id="btn-mobile-menu" class="hidden toon-btn px-2 py-1 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-bold whitespace-nowrap" title="Mở thêm công cụ">Thêm</button>
+        <div class="relative">
+          <button id="btn-more-tools" type="button" class="toon-btn px-2 py-1 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-bold flex items-center gap-1 whitespace-nowrap" title="Âm thanh, tốc độ, online, kỷ lục, luật chơi">
+            <span>Tiện ích</span><span class="text-[10px] text-slate-400">▾</span>
+          </button>
+          <div id="more-tools-popover" class="tools-popover hidden">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-1">Tốc độ & Âm thanh</div>
+            <div id="header-extra-tools" class="flex flex-col gap-2">
+              <div class="grid grid-cols-3 bg-[#f8f6f0] rounded-lg p-0.5 border border-[#e2dcd0] text-[11px]">
+                <button id="speed-1x" class="speed-btn px-2 py-1 rounded-md font-bold bg-[#2b9bd8] text-white">1× Chậm</button>
+                <button id="speed-2x" class="speed-btn px-2 py-1 rounded-md font-semibold text-slate-500 hover:text-slate-900">2× Nhanh</button>
+                <button id="speed-instant" class="speed-btn px-2 py-1 rounded-md font-semibold text-slate-500 hover:text-slate-900">Tức thì</button>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btn-sound" class="toon-btn px-2 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold flex items-center justify-center gap-1" title="Bật/Tắt hiệu ứng âm thanh">
+                  <span id="sound-icon" class="text-[10px] font-bold text-[#2b9bd8]">BẬT</span><span>Âm thanh</span>
+                </button>
+                <button id="btn-mic" type="button" class="toon-btn px-2 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5" title="Bật/Tắt Mic">
+                  <span id="mic-dot" class="w-2 h-2 rounded-full bg-slate-300 transition-transform"></span>
+                  <span id="mic-label">Mic: Tắt</span>
+                </button>
+              </div>
+              <button id="btn-ptt" type="button" class="hidden toon-btn px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center justify-center gap-1">
+                <span id="ptt-label">Gửi thoại</span>
+              </button>
+              <select id="bgm-select" aria-label="Chọn nhạc nền" class="toon-btn w-full px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold cursor-pointer">
+                <option value="off">Nhạc nền: Tắt</option>
+                <option value="ragtime">Nhạc: Hoạt hình 1930s</option>
+                <option value="jazz">Nhạc: Jazz Cà Phê</option>
+                <option value="chiptune">Nhạc: Chiptune 8-bit</option>
+                <option value="lofi">Nhạc: Thư giãn Lo-Fi</option>
+              </select>
+              <div class="border-t border-[#eee9de] pt-2 mt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">Chế độ & Tham khảo</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btn-online" class="toon-btn px-2 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5">
+                  <span id="online-dot" class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span>
+                  <span id="online-btn-label">Chơi Online</span>
+                </button>
+                <button id="btn-mobile-mode" class="toon-btn px-2 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold" title="Chuyển giao diện Điện thoại / Máy tính">Bản Điện thoại</button>
+                <button id="btn-art-studio" class="toon-btn px-2 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold">Ảnh nhân vật</button>
+                <button id="btn-records" type="button" class="toon-btn px-2 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">Kỷ lục</button>
+              </div>
+              <button id="btn-rules" class="toon-btn w-full px-2.5 py-1.5 rounded-lg bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-700 text-xs font-bold">Luật chơi & Danh sách Thẻ</button>
+            </div>
           </div>
-          <button id="btn-sound" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold flex items-center gap-1" title="Bật/Tắt hiệu ứng âm thanh">
-            <span id="sound-icon">🔊</span><span class="hidden sm:inline">Âm thanh</span>
-          </button>
-          <select id="bgm-select" aria-label="Chọn nhạc nền" class="toon-btn px-2 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold cursor-pointer max-w-[162px]" title="Chọn nhạc nền">
-            <option value="off">🎵 Nhạc nền: Tắt</option>
-            <option value="ragtime">🎺 Hoạt hình 1930s</option>
-            <option value="jazz">☕ Jazz Cà Phê</option>
-            <option value="chiptune">🎮 Chiptune 8-bit</option>
-            <option value="lofi">🌊 Thư giãn Lo-Fi</option>
-          </select>
-          <button id="btn-mic" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold flex items-center gap-1.5" title="Bật/Tắt chế độ Mic (nói chuyện Online & ra lệnh giọng nói)">
-            <span id="mic-dot" class="w-2 h-2 rounded-full bg-slate-300 transition-transform"></span>
-            <span id="mic-label">🎙️ Mic: Tắt</span>
-          </button>
-          <button id="btn-ptt" type="button" class="hidden toon-btn px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center gap-1" title="Bấm để thu & gửi tin nhắn thoại">
-            <span id="ptt-label">📢 Gửi thoại</span>
-          </button>
-          <button id="btn-card-guide" class="toon-btn px-2.5 py-1.5 rounded-lg bg-[#e9f5fc] hover:bg-[#d7edf9] text-[#186492] text-xs font-bold">📚 Từ điển Thẻ</button>
-          <button id="btn-art-studio" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold">🎨 Ảnh nhân vật</button>
-          <button id="btn-guided-tutorial" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs" title="Hướng dẫn thao tác từng bước và chơi thử cho người mới">🎓 Tập chơi</button>
-          <button id="btn-test-deck" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-300 font-bold text-xs">🧪 Test bộ bài</button>
-          <button id="btn-records" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold" title="Kỷ lục cá nhân & Hướng dẫn nhanh 1 phút">🏆 Kỷ lục</button>
-          <button id="btn-rules" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold">📖 Luật & Thẻ</button>
         </div>
       </div>
     </header>
 
-    <!-- Market Strip (Open & Airy on Tabletop) -->
-    <section id="market-section" class="pt-1">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="font-cartoon text-base sm:text-lg text-[#2c3540] tracking-wide">Thị trường Nhân vật</span>
-          <span id="toon-deck-count" class="text-xs px-2 py-0.5 rounded-full bg-white text-slate-600 border border-[#e2dcd0] font-semibold">Toon Deck: 53</span>
-          <span id="round-indicator" class="text-xs px-2 py-0.5 rounded-full bg-[#e9f5fc] text-[#1c6fa0] font-bold">Vòng 1</span>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <div id="critics-choice-pill" class="text-xs px-2.5 py-0.5 rounded-full bg-white text-slate-600 border border-[#e2dcd0] font-semibold flex items-center gap-1.5">
-            <span>🏆 Giải Phê Bình (+3🪙):</span>
-            <span id="critics-owner" class="text-[#e87d2e] font-bold">Chưa có chủ</span>
-          </div>
-          <span id="challenge-pill" class="hidden text-xs px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold"></span>
-          <span id="goal-pill" class="text-xs px-2.5 py-0.5 rounded-full bg-[#fdf0e6] text-[#c25b12] font-bold">Mốc Lật Cuối: 30🪙</span>
-        </div>
-      </div>
-
-      <div id="market-row" class="grid grid-cols-5 gap-2 sm:gap-3">
-        <!-- Market slots injected by JS -->
-      </div>
-    </section>
-
-    <!-- Main Stage + Sidebar -->
-    <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 pt-1">
-      <!-- Player Stage (Clean Open Board) -->
-      <section id="stage-section" class="lg:col-span-8 toon-panel rounded-2xl p-3 sm:p-4 flex flex-col gap-3 relative">
-        <!-- Action Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#eee9de]">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <span class="font-cartoon text-lg text-[#2c3540] flex items-center gap-1.5">
-              <span id="stage-owner-label">⭐ Sân khấu của Bạn</span>
+    <!-- Main 3-Zone Tabletop: Left Control Rail + Center Full-Height 6-Card Stage + Right Big H-Scroll Market & Opponents -->
+    <main class="flex flex-col lg:flex-row gap-2.5 flex-1 min-h-0">
+      <!-- 1. Left Vertical Control Rail (Frees 100% vertical height for the 6-card Stage!) -->
+      <div id="stage-left-rail" class="toon-panel rounded-2xl p-2.5 flex flex-col justify-between gap-2 shrink-0">
+        <div class="flex flex-col gap-2">
+          <!-- Stage Owner & First Player -->
+          <div class="flex items-center justify-between gap-1.5 pb-1.5 border-b border-[#eee9de]">
+            <span class="font-cartoon text-sm text-[#2c3540] leading-tight flex items-center gap-1.5 flex-wrap">
+              <span id="stage-owner-label">Sân khấu của Bạn</span>
               <span id="first-player-tag" class="hidden inline-flex items-center" title="Người Đi Trước vòng này">
-                <img src="data:image/jpeg;base64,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" alt="First Player" class="h-7 w-auto rounded-md shadow-sm border border-[#2c3540]/20 object-cover" />
+                <img src="data:image/jpeg;base64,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" alt="First Player" class="h-5 w-auto rounded shadow-sm border border-[#2c3540]/20 object-cover" />
               </span>
             </span>
-            <button id="btn-fame-tracker" type="button" class="flex items-center gap-1.5 bg-[#eef7f8] hover:bg-[#dff0f2] px-2.5 py-1 rounded-full transition border border-[#197a82]/40" title="Bấm để mở toàn bộ Thước điểm 1–40 & Ký hiệu">
-              <span class="text-xs text-[#197a82] font-bold">📏 Thước điểm</span>
-              <span id="player-fame" class="font-cartoon text-base text-[#e87d2e] leading-none">0🪙</span>
+          </div>
+
+          <!-- Score & Round Leader & Actions Left -->
+          <div class="flex flex-col gap-1.5">
+            <button id="btn-fame-tracker" type="button" class="w-full flex items-center justify-between bg-[#eef7f8] hover:bg-[#dff0f2] px-2.5 py-1.5 rounded-xl transition border border-[#197a82]/40" title="Bấm để mở toàn bộ Thước điểm 1–40">
+              <span class="text-[11px] text-[#197a82] font-bold">Điểm vòng</span>
+              <span id="player-fame" class="font-cartoon text-lg text-[#e87d2e] leading-none">0🪙</span>
               <span id="player-fame-goal" class="hidden"></span>
             </button>
-            <span id="round-leader-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold round-leader-crown">👑 Nhất vòng</span>
-            <div id="actions-left-box" class="hidden items-center gap-1.5 bg-[#e9f5fc] px-2.5 py-1 rounded-full text-xs font-bold text-[#1c6fa0]">
-              <span>Hành động còn:</span>
-              <span id="actions-left" class="text-[#e87d2e] text-sm">2</span>
+
+            <div class="flex items-center gap-1 flex-wrap">
+              <span id="round-leader-badge" class="hidden inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[10px] font-extrabold round-leader-crown">Nhất vòng</span>
+              <div id="actions-left-box" class="hidden items-center justify-between w-full bg-[#e9f5fc] px-2.5 py-1 rounded-xl text-[11px] font-bold text-[#1c6fa0]">
+                <span>Hành động còn</span>
+                <span id="actions-left" class="text-[#e87d2e] text-sm font-extrabold">2</span>
+              </div>
+              <div id="market-timer-pill" class="hidden items-center justify-center w-full bg-amber-50 border border-amber-300 text-amber-800 px-2 py-0.5 rounded-lg text-[11px] font-extrabold">
+                <span id="market-timer-val">30s</span>
+              </div>
             </div>
-            <div id="market-timer-pill" class="hidden items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 px-2.5 py-1 rounded-full text-xs font-extrabold">
-              <span>⏱️</span>
-              <span id="market-timer-val">30s</span>
-            </div>
+
+            <!-- Compact Live Score Ruler (Safely inside Left Rail, never overlaps cards!) -->
+            <div id="player-live-ruler" class="cursor-pointer" title="Bấm để xem toàn bộ Thước điểm 1–40"></div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-start-flip" class="toon-btn px-4 py-1.5 rounded-xl bg-[#2b9bd8] hover:bg-[#228ac4] text-white font-cartoon text-base tracking-wide">
-              🎲 Lật bài!
+          <!-- Primary Turn Action Buttons -->
+          <div class="flex flex-col gap-1.5 pt-1.5 border-t border-[#eee9de]">
+            <button id="btn-start-flip" class="toon-btn w-full px-3 py-2 rounded-xl bg-[#2b9bd8] hover:bg-[#228ac4] text-white font-cartoon text-base tracking-wide">
+              Lật bài!
             </button>
-            <button id="btn-dismiss-mode" class="hidden toon-btn px-3 py-1.5 rounded-xl bg-[#e05a5a] hover:bg-[#cf4848] text-white font-bold text-xs">
-              🗑️ Loại bỏ (5🪙 / Sâu 3🪙)
+            <button id="btn-dismiss-mode" class="hidden toon-btn w-full px-2.5 py-1.5 rounded-xl bg-[#e05a5a] hover:bg-[#cf4848] text-white font-bold text-xs" title="Loại bỏ lá bài (5🪙; Sâu bướm / Bọ rùa chỉ 3🪙)">
+              Loại bỏ (5🪙/3🪙)
             </button>
-            <button id="btn-end-market" class="hidden toon-btn px-3 py-1.5 rounded-xl bg-white hover:bg-[#f8f6f0] text-slate-700 font-bold text-xs">
-              ⏭️ Xong lượt
+            <button id="btn-end-market" class="hidden toon-btn w-full px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#f8f6f0] text-slate-700 font-bold text-xs">
+              Xong lượt
             </button>
-            <button id="btn-big-button" class="hidden big-red-btn w-10 h-10 rounded-full text-white font-extrabold text-[10px] leading-tight flex items-center justify-center" title="Nút Đỏ Lật Lại: Xáo và lật lại toàn bộ sân khấu!">
-              LẬT LẠI
-            </button>
+            <div class="flex justify-center pt-0.5">
+              <button id="btn-big-button" class="hidden big-red-btn w-11 h-11 rounded-full text-white font-extrabold text-[9.5px] leading-tight flex items-center justify-center" title="Nút Đỏ Lật Lại: Xáo và lật lại toàn bộ sân khấu!">
+                LẬT LẠI
+              </button>
+            </div>
           </div>
         </div>
 
+        <!-- Bottom of Left Rail: Deck, Dismissed, Emotes & Hint (Moved from Stage bottom bar!) -->
+        <div class="flex flex-col gap-1.5 pt-2 border-t border-[#eee9de] text-xs relative">
+          <button id="btn-view-deck" class="toon-btn w-full px-2.5 py-1.5 rounded-xl bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-700 font-semibold flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5">
+              <img src="data:image/jpeg;base64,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" alt="Mặt sau lá bài" class="w-3.5 h-4 rounded-[2px] object-cover border border-white shadow-sm" />
+              <span>Bộ bài</span>
+            </span>
+            <span id="player-deck-info" class="text-[#1c6fa0] font-bold text-[11px]">6 lá (6 úp)</span>
+          </button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btn-view-dismissed" class="toon-btn px-2 py-1 rounded-lg bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-700 font-semibold text-[11px] flex items-center justify-center gap-1">
+              <span>Loại:</span>
+              <span id="player-dismissed-count" class="text-[#e87d2e] font-bold">0</span>
+            </button>
+            <div>
+              <button id="btn-toggle-emotes" type="button" class="toon-btn w-full px-2 py-1 rounded-lg bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-700 font-semibold text-[11px]">Biểu cảm</button>
+              <div id="emote-bar" class="emote-popover hidden">
+                <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-[#eee9de]">
+                  <span class="font-cartoon text-sm text-[#2c3540]">Biểu cảm nhanh</span>
+                  <button id="btn-close-emotes" type="button" class="w-6 h-6 rounded-full bg-[#f4f1ea] hover:bg-[#e8e2d5] text-slate-600 text-xs font-bold flex items-center justify-center">✕</button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" class="emote-btn px-2.5 py-1.5 rounded-xl bg-[#faf8f3] hover:bg-amber-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="😂" data-text="Hahaha!" data-sfx="laugh">Haha</button>
+                  <button type="button" class="emote-btn px-2.5 py-1.5 rounded-xl bg-[#faf8f3] hover:bg-sky-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="😱" data-text="Ối giời ơi!" data-sfx="gasp">Ối!</button>
+                  <button type="button" class="emote-btn px-2.5 py-1.5 rounded-xl bg-[#faf8f3] hover:bg-emerald-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="👏" data-text="Quá đỉnh!" data-sfx="clap">Quá đỉnh</button>
+                  <button type="button" class="emote-btn px-2.5 py-1.5 rounded-xl bg-[#faf8f3] hover:bg-orange-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="🔥" data-text="Cháy quá!" data-sfx="fire">Cháy quá</button>
+                  <button type="button" class="emote-btn px-2.5 py-1.5 rounded-xl bg-[#faf8f3] hover:bg-pink-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="🐷" data-text="Tặng bạn con Heo!" data-sfx="oink">Tặng Heo</button>
+                  <button type="button" class="emote-btn px-2.5 py-1.5 rounded-xl bg-[#faf8f3] hover:bg-rose-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="💣" data-text="Coi chừng Bom!" data-sfx="boom">Coi chừng Bom</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="hint-bar" class="text-[10.5px] text-slate-500 italic leading-snug px-0.5">Bấm "Lật bài!" để bắt đầu vòng đấu.</div>
+        </div>
+      </div>
+
+      <!-- 2. Center Full-Height Player Stage (100% Dedicated to the 6-Card Grid!) -->
+      <section id="stage-section" class="toon-panel rounded-2xl p-2 flex flex-col gap-1.5 relative min-h-0 flex-1">
         <!-- Multiplayer Human Switcher Tabs -->
-        <div id="stage-player-tabs" class="hidden flex flex-wrap items-center gap-1.5 bg-[#f8f6f0] p-1.5 rounded-xl"></div>
+        <div id="stage-player-tabs" class="hidden shrink-0 flex flex-wrap items-center gap-1.5 bg-[#f8f6f0] p-1 rounded-xl"></div>
 
-        <!-- Interactive 1-Minute Tutorial Banner -->
-        <div id="test-mode-banner" class="hidden mb-2.5 px-3 py-2 rounded-xl bg-purple-50 border-2 border-purple-300 text-xs font-bold text-purple-900 flex flex-wrap items-center justify-between gap-2">
-          <span id="test-mode-banner-text">🧪 <b>CHẾ ĐỘ TEST BỘ BÀI:</b> Chia đúng thứ tự đã chọn và tính điểm ngay trên bàn chơi!</span>
+        <!-- Contextual Banners (Only visible in Test Mode / Tutorial / Online Predict) -->
+        <div id="test-mode-banner" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-300 text-xs font-bold text-purple-900 flex flex-wrap items-center justify-between gap-2">
+          <span id="test-mode-banner-text"><b>CHẾ ĐỘ TEST BỘ BÀI:</b> Chia đúng thứ tự đã chọn và tính điểm ngay trên bàn chơi!</span>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btn-test-reflip" type="button" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold">▶ Lật đúng thứ tự</button>
-            <button id="btn-test-reflip-shuffle" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">🔀 Lật xáo ngẫu nhiên</button>
-            <button id="btn-test-edit" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 text-purple-800 border border-purple-300 text-[11px] font-bold">✏️ Chọn bài & Thứ tự</button>
-            <button id="btn-test-exit" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold">🚪 Thoát Test</button>
+            <button id="btn-test-reflip" type="button" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold">Lật đúng thứ tự</button>
+            <button id="btn-test-reflip-shuffle" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">Lật ngẫu nhiên</button>
+            <button id="btn-test-edit" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-purple-100 text-purple-800 border border-purple-300 text-[11px] font-bold">Chọn bài & Thứ tự</button>
+            <button id="btn-test-exit" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold">Thoát Test</button>
           </div>
         </div>
-        <div id="first-time-welcome-bar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border-2 border-emerald-300 rounded-xl px-3 py-2 text-xs text-emerald-950 shadow-sm">
+        <div id="first-time-welcome-bar" class="hidden shrink-0 flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-300 rounded-xl px-2.5 py-1 text-[11px] text-emerald-950">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px]">👋 NGƯỜI MỚI</span>
-            <span class="font-bold">Lần đầu chơi FlipToons? Thử ngay chế độ <b>Hướng dẫn thao tác & Chơi thử</b> (1 phút, có bàn tập riêng)!</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px]">NGƯỜI MỚI</span>
+            <span class="font-semibold">Lần đầu chơi FlipToons? Thử ngay chế độ <b>Hướng dẫn thao tác & Chơi thử</b> (1 phút)!</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <button id="btn-welcome-start-tut" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm">🎓 Bắt đầu tập chơi</button>
-            <button id="btn-welcome-dismiss" type="button" class="px-2 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-[11px] font-bold text-emerald-900">✕ Đã biết luật</button>
+            <button id="btn-welcome-start-tut" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Bắt đầu tập chơi</button>
+            <button id="btn-welcome-dismiss" type="button" class="px-2 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-[11px] font-bold text-emerald-900">Đã biết luật</button>
           </div>
         </div>
 
-        <div id="tutorial-banner" class="hidden flex flex-col gap-2 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-amber-950 shadow-sm">
+        <div id="tutorial-banner" class="hidden shrink-0 flex flex-col gap-1.5 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-400 rounded-xl px-3 py-2 text-xs text-amber-950">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10.5px]" id="tutorial-step-tag">Bước 1/6</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]" id="tutorial-step-tag">Bước 1/6</span>
               <div id="tutorial-dots" class="flex items-center gap-1"></div>
               <span id="tutorial-step-title" class="font-extrabold text-amber-950 text-xs">Lật bài lên sân khấu</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="btn-tut-next" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm">✅ Tiếp tục →</button>
-              <button id="btn-tut-focus" type="button" class="px-2 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900">📍 Chỉ vị trí</button>
-              <button id="btn-tut-restart" type="button" class="px-2 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900">🔄 Tập lại</button>
-              <button id="btn-close-tutorial" type="button" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-[11px] font-bold text-slate-800">🚪 Thoát</button>
+              <button id="btn-tut-next" type="button" class="hidden px-2.5 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Tiếp tục →</button>
+              <button id="btn-tut-focus" type="button" class="px-2 py-0.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900">Chỉ vị trí</button>
+              <button id="btn-tut-restart" type="button" class="px-2 py-0.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900">Tập lại</button>
+              <button id="btn-close-tutorial" type="button" class="px-2 py-0.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-[11px] font-bold text-slate-800">Thoát</button>
             </div>
           </div>
           <div class="space-y-0.5">
-            <div id="tutorial-step-text" class="font-bold text-slate-800 leading-snug">Bấm nút "🎲 Lật bài!" để lật 6 nhân vật lên sân khấu.</div>
+            <div id="tutorial-step-text" class="font-bold text-slate-800 leading-snug">Bấm nút "Lật bài!" để lật 6 nhân vật lên sân khấu.</div>
             <div id="tutorial-step-tip" class="text-[11px] text-amber-900/85 font-semibold"></div>
           </div>
         </div>
 
-        <!-- Live Flip Prediction Bar (Cược vui khi xem người khác lật) -->
-        <div id="flip-predict-bar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 text-xs">
-          <span id="flip-predict-label" class="font-bold text-indigo-900">🔮 Dự đoán vòng này:</span>
+        <div id="flip-predict-bar" class="hidden shrink-0 flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-1.5 text-xs">
+          <span id="flip-predict-label" class="font-bold text-indigo-900">Dự đoán vòng này:</span>
           <div class="flex items-center gap-1.5">
-            <button id="btn-predict-high" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[11px] shadow-sm">🔥 Ăn đậm (≥12🪙)</button>
-            <button id="btn-predict-low" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold text-[11px] shadow-sm">💀 Xịt rồi (&lt;12🪙)</button>
+            <button id="btn-predict-high" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[11px]">Ăn đậm (≥12🪙)</button>
+            <button id="btn-predict-low" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold text-[11px]">Xịt rồi (&lt;12🪙)</button>
           </div>
         </div>
 
-        <!-- Live Physical Score Track (Thước điểm trực tiếp) -->
-        <div id="player-live-ruler" class="cursor-pointer" title="Bấm để xem toàn bộ Thước điểm 1–40"></div>
+        <!-- Stage Grid Viewport (Maximum Height, Proportional Fit, Zero Clip, Zero Scroll) -->
+        <div id="stage-grid-viewport" class="flex-1 min-h-0 flex items-center justify-center">
+          <div id="stage-scale-inner" class="flex flex-col gap-2 w-full">
+            <div id="extra-row-wrapper" class="hidden shrink-0">
+              <div class="text-[11px] font-bold text-[#c25b12] bg-[#fdf0e6] rounded-lg px-2 py-0.5 mb-1 inline-flex items-center gap-1">
+                <span>Hàng phụ phía trên (Hàng Khỉ / Khỉ đột)</span>
+              </div>
+              <div id="extra-row-grid" class="grid grid-cols-3 gap-2.5"></div>
+            </div>
 
-        <!-- Extra Row (Monkey / Gorilla) -->
-        <div id="extra-row-wrapper" class="hidden">
-          <div class="text-xs font-bold text-[#c25b12] bg-[#fdf0e6] rounded-lg px-2.5 py-1 mb-1.5 inline-flex items-center gap-1">
-            <span>🐒🦍 Hàng phụ phía trên (Hàng Khỉ / Khỉ đột — không tính là ô chuẩn hay hàng trên)</span>
+            <div id="player-grid" class="relative grid grid-cols-3 gap-2.5 sm:gap-3 items-start">
+              <!-- Slots rendered dynamically -->
+            </div>
           </div>
-          <div id="extra-row-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3"></div>
-        </div>
-
-        <!-- Standard Grid (3x2 or 3x3) -->
-        <div id="player-grid" class="relative grid grid-cols-3 gap-2.5 sm:gap-3.5 flex-1 items-start">
-          <!-- Slots rendered dynamically -->
-        </div>
-
-        <!-- Quick Emote & Taunt Bar -->
-        <div id="emote-bar" class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[#eee9de] text-xs">
-          <div class="flex flex-wrap items-center gap-1">
-            <span class="text-[11px] font-bold text-slate-400 mr-1">Biểu cảm:</span>
-            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-amber-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="😂" data-text="Hahaha!" data-sfx="laugh">😂 Haha</button>
-            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-sky-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="😱" data-text="Ối giời ơi!" data-sfx="gasp">😱 Ối!</button>
-            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-emerald-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="👏" data-text="Quá đỉnh!" data-sfx="clap">👏 Đỉnh</button>
-            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-orange-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="🔥" data-text="Cháy quá!" data-sfx="fire">🔥 Cháy</button>
-            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-pink-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="🐷" data-text="Tặng bạn con Heo!" data-sfx="oink">🐷 Tặng Heo!</button>
-            <button type="button" class="emote-btn px-2 py-1 rounded-lg bg-[#faf8f3] hover:bg-rose-50 border border-[#e4ddd0] text-xs font-bold transition active:scale-95" data-emote="💣" data-text="Coi chừng Bom!" data-sfx="boom">💣 Coi chừng Bom!</button>
-          </div>
-          <span class="text-[10px] text-slate-400 hidden sm:inline">Giữ phím <kbd class="px-1 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-600 font-mono">Space</kbd> để nói khi bật Mic</span>
-        </div>
-
-        <!-- Player Deck & Dismissed Footer -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#eee9de] text-xs">
-          <div class="flex items-center gap-2 flex-wrap">
-            <button id="btn-view-deck" class="toon-btn px-2.5 py-1.5 rounded-lg bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-700 font-semibold flex items-center gap-1.5">
-              <img src="data:image/jpeg;base64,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" alt="Mặt sau lá bài" class="w-4 h-5 rounded-[3px] object-cover border border-white shadow-sm" />
-              <span>Bộ bài của bạn:</span>
-              <span id="player-deck-info" class="text-[#1c6fa0] font-bold">6 lá (còn 6 úp)</span>
-            </button>
-            <button id="btn-view-dismissed" class="toon-btn px-2.5 py-1.5 rounded-lg bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-700 font-semibold flex items-center gap-1.5">
-              <span>🗑️ Đã loại bỏ:</span>
-              <span id="player-dismissed-count" class="text-[#e87d2e] font-bold">0</span>
-            </button>
-          </div>
-          <div id="hint-bar" class="text-slate-500 italic">Bấm "Lật bài!" để bắt đầu vòng đấu.</div>
         </div>
       </section>
 
-      <!-- Right Sidebar: Opponents & Action Log -->
-      <aside class="lg:col-span-4 flex flex-col gap-3.5">
-        <!-- Opponents Panel -->
-        <div id="opponents-section" class="toon-panel rounded-2xl p-3.5">
-          <div class="flex items-center justify-between mb-2.5">
-            <h2 class="font-cartoon text-base text-[#2c3540] tracking-wide">Đối thủ <span class="text-xs font-normal text-slate-400">(bấm để soi)</span></h2>
-            <span id="mode-tag" class="text-[11px] font-bold text-[#1c6fa0] bg-[#e9f5fc] px-2.5 py-0.5 rounded-full">Lưới 3×2</span>
+      <!-- 3. Right Column: Big Horizontal-Scroll Market + Compact Opponents -->
+      <aside class="flex flex-col gap-2 min-h-0">
+        <!-- Market Panel (Big Full-Size Cards in Horizontal Scroll Strip) -->
+        <section id="market-section" class="toon-panel rounded-2xl p-2.5 flex flex-col min-h-0">
+          <div class="shrink-0 flex items-center justify-between gap-1.5 pb-1.5 mb-1 border-b border-[#eee9de]">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-cartoon text-base text-[#2c3540] tracking-wide whitespace-nowrap">Thị trường</span>
+              <div id="critics-choice-pill" class="text-[10.5px] px-2 py-0.5 rounded-full bg-[#faf8f3] text-slate-600 border border-[#e2dcd0] font-semibold flex items-center gap-1 truncate">
+                <span>Phê Bình (+3🪙):</span>
+                <span id="critics-owner" class="text-[#e87d2e] font-bold truncate">Chưa có</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="btn-mkt-prev" type="button" class="w-6 h-6 rounded-md bg-[#f8f6f0] hover:bg-[#efeae0] border border-[#e2dcd0] text-slate-700 font-bold text-[10px] flex items-center justify-center" title="Cuộn lên">▲</button>
+              <button id="btn-mkt-next" type="button" class="w-6 h-6 rounded-md bg-[#f8f6f0] hover:bg-[#efeae0] border border-[#e2dcd0] text-slate-700 font-bold text-[10px] flex items-center justify-center" title="Cuộn xuống">▼</button>
+            </div>
           </div>
-          <div id="opponents-list" class="flex flex-col gap-2">
+
+          <div id="market-body-split" class="flex-1 min-h-0 flex flex-row gap-2 overflow-hidden">
+            <div id="market-thumbs-col" class="hidden lg:flex flex-col gap-1.5" aria-label="Xem nhanh các lá trên Thị trường">
+              <!-- PowerPoint-style slide thumbnails injected by JS -->
+            </div>
+            <div id="market-viewport" class="flex-1 min-h-0">
+              <div id="market-row" class="flex flex-col items-center gap-3">
+                <!-- Market slots injected by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Opponents Panel -->
+        <div id="opponents-section" class="toon-panel rounded-2xl p-2 shrink-0 flex flex-col">
+          <div class="flex items-center justify-between mb-1 shrink-0">
+            <h2 class="font-cartoon text-sm text-[#2c3540] tracking-wide">Đối thủ <span class="text-[10.5px] font-sans font-normal text-slate-400">(bấm để soi)</span></h2>
+            <span id="mode-tag" class="text-[10px] font-bold text-[#1c6fa0] bg-[#e9f5fc] px-2 py-0.5 rounded-full">Lưới 3×2</span>
+          </div>
+          <div id="opponents-list" class="grid grid-cols-2 gap-1.5">
             <!-- Opponents injected by JS -->
           </div>
         </div>
 
-        <!-- Tabletop Fame Score Tracker & Icons Quick Reference -->
-        <details id="sidebar-tracker-details" class="toon-panel rounded-2xl p-3 text-xs">
-          <summary class="cursor-pointer font-cartoon text-sm text-[#2c3540] select-none flex items-center justify-between">
-            <span>📏 Thước điểm Fame & Ký hiệu gốc</span>
-            <span class="text-[10px] font-sans font-semibold text-[#2b9bd8]">Bấm mở / thu gọn</span>
-          </summary>
-          <div id="live-fame-tracker-body" class="mt-2.5 space-y-2.5"></div>
-        </details>
-
-        <!-- Live Action Log -->
-        <div id="log-section" class="toon-panel rounded-2xl p-3.5 flex-1 flex flex-col min-h-[220px] max-h-[380px]">
-          <div class="flex items-center justify-between mb-2">
+        <!-- On-Demand Slide-Over Match Log Drawer (Hidden by Default) -->
+        <div id="log-section" class="toon-panel rounded-2xl p-3 flex flex-col log-drawer-closed">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#eee9de] shrink-0">
             <h2 class="font-cartoon text-base text-[#2c3540] tracking-wide">Nhật ký trận đấu</h2>
-            <button id="btn-copy-seed" class="text-[11px] font-mono font-semibold text-slate-600 hover:text-[#2b9bd8] bg-[#f8f6f0] px-2 py-0.5 rounded-md border border-[#e2dcd0]" title="Sao chép mã phòng để gửi bạn bè chơi cùng bộ bài">
-              <span id="seed-display">Seed: —</span> 📋
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-copy-seed" class="text-[11px] font-mono font-semibold text-slate-600 hover:text-[#2b9bd8] bg-[#f8f6f0] px-2 py-0.5 rounded-md border border-[#e2dcd0]" title="Sao chép mã phòng để gửi bạn bè chơi cùng bộ bài">
+                <span id="seed-display">Seed: —</span>
+              </button>
+              <button id="btn-close-log-drawer" type="button" class="px-2 py-0.5 rounded-md bg-[#f8f6f0] hover:bg-[#efeae0] text-slate-600 text-xs font-bold border border-[#e2dcd0]">Đóng</button>
+            </div>
           </div>
           <div id="action-log" class="flex-1 overflow-y-auto space-y-1.5 text-xs pr-1">
             <!-- Logs -->
           </div>
-          <div id="online-chat-bar" class="hidden mt-2 pt-2 border-t border-[#eee9de] flex flex-col gap-1.5">
-            <div class="flex items-center gap-1">
-              <button data-quick-chat="👏 Hay quá!" class="online-quick-btn px-2 py-0.5 rounded-full bg-[#f8f6f0] hover:bg-[#efeae0] text-[11px] font-semibold">👏 Hay!</button>
-              <button data-quick-chat="🔥 Combo đỉnh!" class="online-quick-btn px-2 py-0.5 rounded-full bg-[#f8f6f0] hover:bg-[#efeae0] text-[11px] font-semibold">🔥 Đỉnh!</button>
-              <button data-quick-chat="😱 Trời ơi!" class="online-quick-btn px-2 py-0.5 rounded-full bg-[#f8f6f0] hover:bg-[#efeae0] text-[11px] font-semibold">😱 Trời!</button>
-              <button data-quick-chat="💣 Coi chừng Bom!" class="online-quick-btn px-2 py-0.5 rounded-full bg-[#f8f6f0] hover:bg-[#efeae0] text-[11px] font-semibold">💣 Bom!</button>
+          <div id="online-chat-bar" class="hidden mt-2 pt-2 border-t border-[#eee9de] flex flex-col gap-1.5 shrink-0">
+            <div class="flex items-center gap-1 flex-wrap">
+              <button data-quick-chat="Hay quá!" class="online-quick-btn px-2 py-0.5 rounded-full bg-[#f8f6f0] hover:bg-[#efeae0] text-[11px] font-semibold">Hay!</button>
+              <button data-quick-chat="Combo đỉnh!" class="online-quick-btn px-2 py-0.5 rounded-full bg-[#f8f6f0] hover:bg-[#efeae0] text-[11px] font-semibold">Đỉnh!</button>
+              <button data-quick-chat="Trời ơi!" class="online-quick-btn px-2 py-0.5 rounded-full bg-[#f8f6f0] hover:bg-[#efeae0] text-[11px] font-semibold">Trời!</button>
+              <button data-quick-chat="Coi chừng Bom!" class="online-quick-btn px-2 py-0.5 rounded-full bg-[#f8f6f0] hover:bg-[#efeae0] text-[11px] font-semibold">Bom!</button>
             </div>
             <div class="flex items-center gap-1.5">
               <input id="online-chat-input" type="text" placeholder="Nhắn nhanh trong phòng Online..." class="flex-1 bg-[#faf8f3] border border-[#dfd8c8] rounded-lg px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-[#2b9bd8]" />
@@ -1741,17 +2046,17 @@
   </div>
 
   <!-- Generic Interactive Choice / Inspection Modal -->
-  <div id="choice-modal" class="fixed inset-0 bg-sky-950/55 backdrop-blur-sm z-40 hidden items-center justify-center p-3">
-    <div class="toon-panel rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+  <div id="choice-modal" class="fixed inset-0 bg-sky-950/55 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5">
+    <div id="choice-modal-card" class="toon-panel rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden">
       <div class="toon-awning"></div>
-      <div class="p-4 sm:p-5 flex flex-col flex-1 min-h-0">
-        <div class="flex items-center justify-between mb-1.5">
-          <h3 id="choice-title" class="font-cartoon text-xl sm:text-2xl text-[#2c3540]">Chi tiết</h3>
+      <div class="p-3.5 sm:p-4 flex flex-col flex-1 min-h-0">
+        <div class="flex items-center justify-between mb-1 shrink-0">
+          <h3 id="choice-title" class="font-cartoon text-lg sm:text-xl text-[#2c3540]">Chi tiết</h3>
           <button id="btn-close-choice" class="w-8 h-8 rounded-full bg-[#f4f1ea] hover:bg-[#e8e2d5] text-slate-600 text-sm font-bold flex items-center justify-center">✕</button>
         </div>
-        <p id="choice-subtitle" class="text-xs text-slate-600 font-semibold mb-3"></p>
-        <div id="choice-body" class="overflow-y-auto flex-1 pr-1"></div>
-        <div id="choice-footer" class="mt-3 flex justify-end gap-2"></div>
+        <p id="choice-subtitle" class="text-xs text-slate-600 font-semibold mb-2 shrink-0"></p>
+        <div id="choice-body" class="overflow-y-auto flex-1 min-h-0 flex flex-col pr-1"></div>
+        <div id="choice-footer" class="mt-2 flex justify-end gap-2 shrink-0"></div>
       </div>
     </div>
   </div>
@@ -2384,6 +2689,7 @@
     function markOnboardingSeen() {
       try { localStorage.setItem('fliptoons_seen_onboarding_v1', '1'); } catch {}
       $('first-time-welcome-bar')?.classList.add('hidden');
+      if (typeof fitBoardToViewport === 'function') requestAnimationFrame(fitBoardToViewport);
     }
 
     function startGuidedTutorialMatch() {
@@ -2769,7 +3075,7 @@
         }).join('');
         return `
           <div class="flex items-center gap-2 bg-[#faf8f3] border border-[#dfd8c8] rounded-xl p-1.5 shadow-inner">
-            <span class="text-[10px] font-extrabold text-[#197a82] px-1.5 shrink-0 uppercase tracking-wide">📏 Thước điểm</span>
+            <span class="text-[10px] font-extrabold text-[#197a82] px-1.5 shrink-0 uppercase tracking-wide">Thước điểm</span>
             <div class="flex-1 flex rounded-lg overflow-hidden border-2 border-[#197a82] bg-white">${cells}</div>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${s >= targetFame ? 'bg-amber-400 text-slate-900' : 'bg-[#fdf0e6] text-[#c25b12]'} shrink-0">
               ${s >= targetFame ? '🏁 Đạt mốc!' : `Mốc ${targetFame}🪙`}
@@ -2821,7 +3127,36 @@
     function updatePlayerLiveRuler(score, targetFame) {
       const el = $('player-live-ruler');
       if (!el) return;
-      el.innerHTML = buildSingleRowFameTrackHTML(score, targetFame, true);
+      const s = Math.max(0, Number(score) || 0);
+      const base = s >= 21 ? 21 : 1;
+      let rows = '';
+      for (let i = 0; i < 10; i++) {
+        const lNum = base + i;
+        const rNum = base + 10 + i;
+        const lTeal = i % 2 === 0;
+        const rRed = i % 2 === 1;
+        const lAct = s === lNum;
+        const rAct = s === rNum;
+        rows += `
+          <div class="grid grid-cols-2 text-[11px] font-cartoon leading-none border-b border-[#197a82]/15 last:border-b-0">
+            <div class="py-[3px] text-center flex items-center justify-center gap-0.5 ${lTeal ? 'bg-[#2c7a82] text-white' : 'bg-white text-[#2c7a82]'} ${lAct ? 'ring-2 ring-inset ring-amber-400 font-extrabold' : ''}">
+              <span>${lNum}</span>${lAct ? '<span class="text-[8px]">◀</span>' : ''}
+            </div>
+            <div class="py-[3px] text-center flex items-center justify-center gap-0.5 ${rRed ? 'bg-[#b92b27] text-white' : 'bg-white text-[#b92b27]'} ${rAct ? 'ring-2 ring-inset ring-amber-400 font-extrabold' : ''}">
+              <span>${rNum}</span>${rAct ? '<span class="text-[8px]">◀</span>' : ''}
+            </div>
+          </div>
+        `;
+      }
+      const extraRow = s > 40
+        ? `<div class="bg-[#b92b27] text-white font-cartoon text-[11px] py-1 text-center ring-2 ring-inset ring-amber-400">${s}🪙 ◀</div>`
+        : '';
+      el.innerHTML = `
+        <div class="rounded-xl overflow-hidden border-[1.5px] border-[#2c7a82] bg-white shadow-sm">
+          ${rows}
+          ${extraRow}
+        </div>
+      `;
     }
 
     function renderSidebarFameTracker(vp) {
@@ -2832,7 +3167,7 @@
           ${buildPhysicalFameTrackerHTML(vp.fame || 0, false)}
           <div class="ft-ref-card border border-[#c5302a]/40 bg-[#fffafa]">
             <div class="bg-[#c5302a] text-white font-cartoon text-xs px-2 py-1 rounded-t-lg flex items-center justify-between">
-              <span>KÝ HIỆU</span><span>⬆️</span>
+              <span>KÝ HIỆU</span>
             </div>
             <div class="p-1.5 space-y-1.5 text-[10px] text-slate-700 leading-tight">
               <div class="flex items-center gap-1.5"><span class="text-slate-800">${FT_ICONS.NO_FLIP}</span><span>Không thể bị lật úp</span></div>
@@ -4538,7 +4873,7 @@
       }
 
       // Player Stats
-      $('stage-owner-label').textContent = `⭐ Sân khấu của ${vp.name}`;
+      $('stage-owner-label').textContent = `Sân khấu của ${vp.name}`;
       const stageSec = $('stage-section');
       if (stageSec) {
         stageSec.style.backgroundColor = vp.boardColor || '#ffffff';
@@ -4547,7 +4882,7 @@
       if (crownBadge) {
         const isLeader = Array.isArray(state.roundLeaderIds) && state.roundLeaderIds.includes(vp.id) && (state.roundLeaderScore || 0) > 0;
         crownBadge.classList.toggle('hidden', !isLeader);
-        if (isLeader) crownBadge.textContent = `👑 Nhất vòng (${state.roundLeaderScore}🪙)`;
+        if (isLeader) crownBadge.textContent = `Nhất (${state.roundLeaderScore}🪙)`;
       }
       syncMarketTimer();
       updatePredictionBarUI();
@@ -4568,16 +4903,16 @@
       const isMyOnlineFlipTurn = !isOnlineFlipPhase || (state.activeFlipIdx === onlineState.myIdx && !state.players[state.activeFlipIdx]?.isBot);
       $('btn-start-flip').classList.toggle('hidden', !isFlipWaitPhase || !isMyOnlineFlipTurn);
       $('btn-start-flip').disabled = isAnimating;
-      if (state.phase === 'FINAL_FLIP') $('btn-start-flip').textContent = isOnlineFlipPhase ? '🏁 Lật Lượt Cuối của bạn!' : '🏁 Lật Lượt Cuối!';
-      else if (state.phase === 'TIE_BREAKER') $('btn-start-flip').textContent = isOnlineFlipPhase ? '⚔️ Lật Đấu Phụ của bạn!' : '⚔️ Lật Đấu Phụ!';
-      else $('btn-start-flip').textContent = isOnlineFlipPhase ? '🎲 Lật bài của bạn!' : '🎲 Lật bài!';
+      if (state.phase === 'FINAL_FLIP') $('btn-start-flip').textContent = isOnlineFlipPhase ? 'Lật Lượt Cuối của bạn!' : 'Lật Lượt Cuối!';
+      else if (state.phase === 'TIE_BREAKER') $('btn-start-flip').textContent = isOnlineFlipPhase ? 'Lật Đấu Phụ của bạn!' : 'Lật Đấu Phụ!';
+      else $('btn-start-flip').textContent = isOnlineFlipPhase ? 'Lật bài của bạn!' : 'Lật bài!';
 
       $('actions-left-box').classList.toggle('hidden', !isMyMarket);
       $('actions-left-box').classList.toggle('flex', isMyMarket);
       $('actions-left').textContent = vp.actionsLeft;
 
       $('btn-dismiss-mode').classList.toggle('hidden', !isMyMarket);
-      $('btn-dismiss-mode').textContent = dismissMode ? '❌ Hủy chọn loại bỏ' : '🗑️ Loại bỏ (5🪙 / Sâu·Bọ rùa 3🪙)';
+      $('btn-dismiss-mode').textContent = dismissMode ? 'Hủy loại bỏ' : 'Loại bỏ (5🪙/3🪙)';
       $('btn-end-market').classList.toggle('hidden', !isMyMarket);
 
       // Big Red Button
@@ -4630,6 +4965,7 @@
       renderSidebarFameTracker(vp);
       renderLogs();
       if (typeof syncMobileQuickActionBtn === 'function') syncMobileQuickActionBtn();
+      if (typeof fitBoardToViewport === 'function') requestAnimationFrame(fitBoardToViewport);
       if (tutorialStep > 0 && !isAnimating) updateTutorialUI();
       if (onlineState.connected && onlineState.role === 'host' && !applyingRemoteSync && !isAnimating) {
         broadcastOnlineState();
@@ -4741,19 +5077,19 @@
         return;
       }
       const deckFull = state.config.maxDeckSize > 0 && countPlayerTotalCards(p0) >= state.config.maxDeckSize;
-      for (let i = 0; i < state.market.length; i++) {
+      const makeMarketSlot = (i) => {
         const card = state.market[i];
         const price = state.marketPrices[i];
         const canPlaceOpponent = card.defId === 'pig' || card.defId === 'bomber';
         const canBuy = isMyMarket && !dismissMode && p0.actionsLeft > 0 && budget >= price && (!deckFull || canPlaceOpponent);
         const wrap = document.createElement('div');
-        wrap.className = 'flex flex-col items-center gap-1.5';
+        wrap.className = 'market-slot-wrap flex flex-col items-center gap-1';
         wrap.innerHTML = `
-          <div class="price-pill text-white font-cartoon text-xs sm:text-sm px-2.5 py-0.5 rounded-full flex items-center gap-1">
+          <div class="price-pill text-white font-cartoon text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1">
             <span>${price}🪙</span>
           </div>
           <div class="w-full ${!canBuy && isMyMarket ? 'opacity-55' : ''}" data-market-idx="${i}">
-            ${renderCardHTML(card, { compact: true, selectable: canBuy })}
+            ${renderCardHTML(card, { compact: false, selectable: canBuy })}
           </div>
         `;
         const marketCardWrap = wrap.querySelector('[data-market-idx]');
@@ -4764,7 +5100,46 @@
           });
         }
         attachCardLongHover(marketCardWrap, card, null);
-        row.appendChild(wrap);
+        return wrap;
+      };
+
+      row.className = 'flex flex-col items-center gap-3';
+      const thumbsCol = $('market-thumbs-col');
+      if (thumbsCol) thumbsCol.innerHTML = '';
+      for (let i = 0; i < state.market.length; i++) {
+        const slotEl = makeMarketSlot(i);
+        slotEl.dataset.mktSlideIdx = String(i);
+        row.appendChild(slotEl);
+
+        if (thumbsCol) {
+          const card = state.market[i];
+          const def = CARD_DEFS[card.defId];
+          const price = state.marketPrices[i];
+          const canPlaceOpponent = card.defId === 'pig' || card.defId === 'bomber';
+          const canBuy = isMyMarket && !dismissMode && p0.actionsLeft > 0 && budget >= price && (!deckFull || canPlaceOpponent);
+          const thumbArt = customArtMap[card.defId]
+            ? `<img src="${customArtMap[card.defId]}" alt="${def.vi || def.name}" class="w-8 h-8 rounded-full object-cover border border-white shadow-sm shrink-0" />`
+            : `<span class="w-8 h-8 rounded-full flex items-center justify-center text-base shrink-0 border border-white shadow-sm" style="background:${def.bg}">${def.emoji}</span>`;
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.dataset.thumbIdx = String(i);
+          tBtn.className = `mkt-thumb-btn w-full text-left p-1 rounded-xl border border-[#e2dcd0] bg-white hover:border-[#2b9bd8] flex flex-col items-center gap-0.5 ${i === 0 ? 'active-slide' : ''} ${canBuy ? 'can-buy-slide' : (isMyMarket ? 'opacity-60' : '')}`;
+          tBtn.innerHTML = `
+            <div class="w-full flex items-center justify-between px-0.5">
+              <span class="text-[9px] font-bold text-slate-400">#${i + 1}</span>
+              <span class="text-[10px] font-cartoon px-1.5 py-0 rounded-full bg-[#e87d2e] text-white leading-tight">${price}🪙</span>
+            </div>
+            <div class="w-full rounded-lg py-1 flex items-center justify-center" style="background:${def.bg}">${thumbArt}</div>
+            <div class="w-full text-[9.5px] font-extrabold text-slate-800 text-center truncate leading-tight">${def.vi || def.name}</div>
+          `;
+          tBtn.addEventListener('click', () => {
+            const target = row.querySelector(`[data-mkt-slide-idx="${i}"]`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            thumbsCol.querySelectorAll('.mkt-thumb-btn').forEach(b => b.classList.remove('active-slide'));
+            tBtn.classList.add('active-slide');
+          });
+          thumbsCol.appendChild(tBtn);
+        }
       }
     }
 
@@ -4785,12 +5160,17 @@
 
       // Standard Grid
       const gridEl = $('player-grid');
+      gridEl.classList.toggle('dense-3x3', p0.grid.rows >= 3 || p0.grid.hasExtraRow);
       gridEl.innerHTML = '';
       for (let r = 0; r < p0.grid.rows; r++) {
         for (let c = 0; c < p0.grid.cols; c++) {
           const stack = p0.grid.cells[`${r},${c}`] || [];
           gridEl.appendChild(buildSlotElement(r, c, stack, p0, canDismissAny, budget, false));
         }
+      }
+      if (typeof fitBoardToViewport === 'function') {
+        fitBoardToViewport();
+        requestAnimationFrame(fitBoardToViewport);
       }
     }
 
@@ -4805,7 +5185,7 @@
           slot.innerHTML = `<div class="w-full h-full min-h-[40px] flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-400"><span>↑ Ô mở rộng ${c + 1}</span></div>`;
         } else {
           const idxLabel = `Ô ${r * player.grid.cols + c + 1}`;
-          slot.innerHTML = `<div class="w-full h-full min-h-[155px] flex flex-col items-center justify-center gap-1 text-xs font-cartoon text-slate-400"><span class="text-xl opacity-45">✨</span><span>${idxLabel}</span></div>`;
+          slot.innerHTML = `<div class="empty-slot-placeholder w-full h-full min-h-[145px] flex flex-col items-center justify-center gap-1 text-xs font-cartoon text-slate-400"><span>${idxLabel}</span></div>`;
         }
         return slot;
       }
@@ -4818,7 +5198,7 @@
       }
 
       const container = document.createElement('div');
-      container.className = `stack-container ${hasStack ? 'has-stack' : ''}`;
+      container.className = `stack-container ${hasStack ? 'has-stack' : ''} ${stack.length >= 3 ? 'deep-stack' : ''}`;
 
       stack.forEach((card, idx) => {
         const isBuried = hasStack && idx < stack.length - 1;
@@ -4915,15 +5295,15 @@
         item.role = 'button';
         item.tabIndex = 0;
         item.style.backgroundColor = isActive ? '#fdf0e6' : (p.boardColor || '#faf8f4');
-        item.className = `w-full text-left p-2.5 rounded-xl border transition cursor-pointer ${isActive ? 'border-[#e87d2e]' : 'border-[#ebe5d9] hover:border-[#2b9bd8]'} ${isSpeaking ? 'speaking-ring' : ''}`;
+        item.className = `w-full text-left p-2 rounded-xl border transition cursor-pointer ${isActive ? 'border-[#e87d2e]' : 'border-[#ebe5d9] hover:border-[#2b9bd8]'} ${isSpeaking ? 'speaking-ring' : ''}`;
         item.innerHTML = `
           <div class="flex items-center justify-between mb-1.5">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="w-2.5 h-2.5 rounded-full border border-slate-400/50 shrink-0" style="background:${p.boardColor || '#fffdf7'}"></span>
               <span class="font-bold text-xs text-[#2c3540]">${p.name}</span>
-              ${isRoundLeader ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full font-extrabold round-leader-crown">👑 Nhất vòng</span>' : ''}
+              ${isRoundLeader ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full font-extrabold round-leader-crown">Nhất vòng</span>' : ''}
               ${state.firstPlayerIdx === p.id ? `<img src="${FIRST_PLAYER_IMG}" alt="Người Đi Trước" title="Người Đi Trước" class="h-4 w-auto rounded-[3px] shadow-sm border border-slate-300" />` : ''}
-              ${state.criticsChoiceOwner === p.id ? '<span class="text-[9px] bg-[#fdf0e6] text-[#e87d2e] px-1.5 rounded-full font-bold">+3🏆</span>' : ''}
+              ${state.criticsChoiceOwner === p.id ? '<span class="text-[9px] bg-[#fdf0e6] text-[#e87d2e] px-1.5 rounded-full font-bold">+3🪙 Phê Bình</span>' : ''}
               ${(!p.isBot && onlineState.connected) ? `<button type="button" class="peer-mute-btn ml-0.5 px-1.5 py-0.5 rounded bg-white/80 hover:bg-white border border-slate-200 text-[10px]" data-peer-name="${p.name}" title="${isMutedPeer ? 'Bỏ tắt tiếng người này' : 'Tắt tiếng người này'}">${isMutedPeer ? '🔇' : '🔊'}</button>` : ''}
             </div>
             <div class="flex items-center gap-2 text-xs">
@@ -4951,9 +5331,16 @@
       }
     }
 
+    function cleanLogEmoji(str) {
+      return String(str || '')
+        .replace(/[👑🤖⭐🎬⚙️🎲🗑️⏭️📋⬆️📚🎨🎓🧪🏆📖📱🔊🔇🎵🎙️🌐📢✨⚡🔄🦘↩️🛒🏁⚔️🎯📣💬🔔]+/gu, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     function renderLogs() {
       const box = $('action-log');
-      if (!state) return;
+      if (!state || !box) return;
       const colorMap = {
         amber: 'text-amber-700 font-semibold',
         emerald: 'text-emerald-700 font-semibold',
@@ -4962,10 +5349,27 @@
         slate: 'text-slate-700'
       };
       box.innerHTML = state.logs.map(l => `
-        <div class="leading-snug border-b border-amber-200/80 pb-1 ${colorMap[l.tone] || 'text-slate-700'}">
-          <span class="text-[10px] font-mono text-slate-400 font-bold mr-1">[V${l.round}]</span>${l.msg}
+        <div class="leading-snug border-b border-[#efeae0] pb-1.5 ${colorMap[l.tone] || 'text-slate-700'}">
+          <span class="text-[10px] font-mono text-slate-400 font-bold mr-1">[V${l.round}]</span>${cleanLogEmoji(l.msg)}
         </div>
       `).join('');
+      const countPill = $('log-count-pill');
+      if (countPill) countPill.textContent = String(state.logs.length);
+      const preview = $('log-latest-preview');
+      if (preview) {
+        if (state.logs.length > 0) {
+          const tmp = document.createElement('div');
+          tmp.innerHTML = cleanLogEmoji(state.logs[0].msg);
+          preview.textContent = tmp.textContent || 'Bấm để mở nhật ký...';
+        } else {
+          preview.textContent = 'Bấm để mở nhật ký...';
+        }
+      }
+      const drawer = $('log-section');
+      const dot = $('log-unread-dot');
+      if (drawer && dot && drawer.classList.contains('log-drawer-closed') && state.logs.length > 0) {
+        dot.classList.remove('hidden');
+      }
     }
 
     // =========================================================================
@@ -5024,24 +5428,34 @@
       if (state.players[myIdx]) recordRoundBest(state.players[myIdx].fame || 0);
     }
 
+    let liveComboHideTimer = null;
     function showLiveComboBadge(comboStep) {
-      const stageHdr = $('stage-owner-label')?.parentElement;
-      if (!stageHdr) return;
+      const stageSec = $('stage-section');
+      if (!stageSec) return;
+      if (liveComboHideTimer) {
+        clearTimeout(liveComboHideTimer);
+        liveComboHideTimer = null;
+      }
       let pill = $('live-combo-pill');
       if (comboStep < 2) {
         if (pill) pill.remove();
         return;
       }
       if (!pill) {
-        pill = document.createElement('span');
+        pill = document.createElement('div');
         pill.id = 'live-combo-pill';
-        stageHdr.appendChild(pill);
+        stageSec.appendChild(pill);
       }
       pill.className = 'combo-live-pill';
-      pill.textContent = `🔥 COMBO ×${comboStep}`;
+      pill.textContent = `COMBO ×${comboStep}`;
       pill.style.animation = 'none';
       void pill.offsetWidth;
       pill.style.animation = '';
+      liveComboHideTimer = setTimeout(() => {
+        const cur = $('live-combo-pill');
+        if (cur) cur.remove();
+        liveComboHideTimer = null;
+      }, 1600);
     }
 
     function spawnFloatingUnit(el, text, tone = '') {
@@ -5714,6 +6128,7 @@
       }
 
       // Enter MARKET Phase
+      showLiveComboBadge(0);
       state.phase = 'MARKET_TURN';
       state.activeMarketIdx = state.firstPlayerIdx;
       const acts = state.config.actionsPerTurn || 2;
@@ -5976,6 +6391,7 @@
       }
 
       // Enter MARKET Phase
+      showLiveComboBadge(0);
       state.phase = 'MARKET_TURN';
       state.activeMarketIdx = state.firstPlayerIdx;
       const acts = state.config.actionsPerTurn || 2;
@@ -6271,20 +6687,55 @@
     }
 
     async function runPostMarketAndCleanup() {
-      // Post-Market Triggers: DONKEY (in lower row) & ALLIGATOR (dismiss card to right)
+      showLiveComboBadge(0);
+      isAnimating = true;
+      const vpId = getViewedPlayer()?.id ?? 0;
+      let anyPlayerDismissAnim = false;
+      let anyBotDismiss = false;
+
+      const triggerVisualAutoDismiss = async (p, victimCard, tagText, logMsg, tone) => {
+        const isViewed = p.id === vpId;
+        if (isViewed && speedMultiplier !== 0) {
+          const cardEl = document.querySelector(`#player-grid [data-uid="${victimCard.uid}"], #extra-row-grid [data-uid="${victimCard.uid}"]`);
+          if (cardEl) {
+            cardEl.classList.add('dismiss-target');
+            spawnFloatingUnit(cardEl, tagText, 'rose');
+            sfx.bad();
+            showToast(`${CARD_DEFS[victimCard.defId]?.vi || CARD_DEFS[victimCard.defId]?.name}: ${tagText}`);
+            await sleep(950);
+            animateCardRunAway(victimCard.uid, tagText);
+          }
+          executeDismiss(p, victimCard.uid, 0);
+          addLog(logMsg, tone);
+          renderPlayerGrid(p, false, 0);
+          anyPlayerDismissAnim = true;
+          await sleep(750);
+        } else {
+          executeDismiss(p, victimCard.uid, 0);
+          addLog(logMsg, tone);
+          anyBotDismiss = true;
+        }
+      };
+
+      // Post-Market Triggers: DONKEY (lower row), GROUNDHOG (corner), VULTURE (lowest rank), ALLIGATOR (card to right)
       for (const p of state.players) {
         const entries = allGridEntries(p.grid).filter(e => !e.card.isFaceDown);
         for (const e of entries) {
+          if (!findCardLocation(p.grid, e.card.uid)) continue;
           if (e.card.defId === 'donkey' && e.r === p.grid.rows - 1 && countPlayerTotalCards(p) >= MIN_DECK_SIZE) {
-            executeDismiss(p, e.card.uid, 0);
-            addLog(`🫏 <b>Donkey</b> của ${p.name} ở hàng dưới tự loại bỏ sau pha Market.`, 'amber');
+            await triggerVisualAutoDismiss(
+              p, e.card, 'Rời bộ bài (Hàng dưới)',
+              `<b>Chú lừa</b> của ${p.name} ở hàng dưới tự loại bỏ sau pha Thị trường.`, 'amber'
+            );
           }
           if (e.card.defId === 'groundhog' && countPlayerTotalCards(p) >= MIN_DECK_SIZE) {
             const isFirst = e.r === 0 && e.c === 0;
             const isLast = e.r === p.grid.rows - 1 && e.c === p.grid.cols - 1;
             if (isFirst || isLast) {
-              executeDismiss(p, e.card.uid, 0);
-              addLog(`🐿️ <b>Groundhog</b> của ${p.name} ở ô đầu/cuối lưới nên tự loại bỏ sau Market.`, 'amber');
+              await triggerVisualAutoDismiss(
+                p, e.card, 'Rời bộ bài (Ô đầu/cuối)',
+                `<b>Sóc đất</b> của ${p.name} ở ô đầu/cuối lưới nên tự loại bỏ sau pha Thị trường.`, 'amber'
+              );
             }
           }
           if (e.card.defId === 'vulture' && countPlayerTotalCards(p) >= MIN_DECK_SIZE) {
@@ -6292,8 +6743,10 @@
             if (victims.length > 0) {
               victims.sort((a, b) => CARD_DEFS[a.card.defId].rank - CARD_DEFS[b.card.defId].rank);
               const v = victims[0].card;
-              executeDismiss(p, v.uid, 0);
-              addLog(`🦅 <b>Vulture</b> của ${p.name} dọn sạch lá Rank thấp nhất: ${CARD_DEFS[v.defId].name}!`, 'rose');
+              await triggerVisualAutoDismiss(
+                p, v, 'Bị Kền kền loại bỏ!',
+                `<b>Kền kền</b> của ${p.name} dọn sạch lá Hạng thấp nhất: ${CARD_DEFS[v.defId].vi || CARD_DEFS[v.defId].name}!`, 'rose'
+              );
             }
           }
           if (e.card.defId === 'alligator' && countPlayerTotalCards(p) >= MIN_DECK_SIZE) {
@@ -6301,11 +6754,24 @@
             if (rightStack && rightStack.length > 0) {
               const victim = rightStack.find(c => !hasFlag(c, 'CANNOT_BE_DISMISSED'));
               if (victim) {
-                executeDismiss(p, victim.uid, 0);
-                addLog(`🐊 <b>Alligator</b> của ${p.name} nuốt chửng ${CARD_DEFS[victim.defId].name} bên phải!`, 'rose');
+                await triggerVisualAutoDismiss(
+                  p, victim, 'Bị Cá sấu nuốt!',
+                  `<b>Cá sấu</b> của ${p.name} loại bỏ ${CARD_DEFS[victim.defId].vi || CARD_DEFS[victim.defId].name} bên phải!`, 'rose'
+                );
               }
             }
           }
+        }
+      }
+
+      if (speedMultiplier !== 0) {
+        if (anyPlayerDismissAnim) {
+          await sleep(650);
+        } else if (anyBotDismiss) {
+          renderOpponents();
+          await sleep(800);
+        } else {
+          await sleep(450);
         }
       }
 
@@ -6348,6 +6814,7 @@
         if (state.onlineSequentialFlip) initOnlineFlipOrder('READY_TO_FLIP');
         else state.phase = 'READY_TO_FLIP';
       }
+      isAnimating = false;
       renderAll();
       if (state.onlineSequentialFlip && onlineState.role === 'host') {
         broadcastOnlineState();
@@ -6358,13 +6825,19 @@
     // =========================================================================
     // 11. MODALS (Skunk, Pig, Inspect Opponent, Deck, Rules, Game Over)
     // =========================================================================
-    function openModal(title, subtitle, bodyHTML, footerHTML = '') {
+    function openModal(title, subtitle, bodyHTML, footerHTML = '', fullHeight = false) {
       $('choice-title').textContent = title;
       $('choice-subtitle').textContent = subtitle;
-      $('choice-body').innerHTML = bodyHTML;
+      const bodyEl = $('choice-body');
+      const cardEl = $('choice-modal-card');
+      bodyEl.innerHTML = bodyHTML;
       $('choice-footer').innerHTML = footerHTML;
+      if (cardEl) cardEl.classList.toggle('h-[90vh]', Boolean(fullHeight));
+      bodyEl.classList.toggle('overflow-hidden', Boolean(fullHeight));
+      bodyEl.classList.toggle('overflow-y-auto', !fullHeight);
       $('choice-modal').classList.remove('hidden');
       $('choice-modal').classList.add('flex');
+      if (fullHeight) requestAnimationFrame(fitModalCardGrid);
     }
 
     function closeModal() {
@@ -6377,11 +6850,20 @@
         const candidates = allGridEntries(player.grid).filter(e => !e.card.isFaceDown && !hasFlag(e.card, 'CANNOT_BE_DISMISSED'));
         if (candidates.length === 0) return resolve();
 
-        const html = `<div class="grid grid-cols-3 gap-2.5">${candidates.map(e => `<div class="cursor-pointer" data-pick="${e.card.uid}">${renderCardHTML(e.card, { compact: true, dismissTarget: true })}</div>`).join('')}</div>`;
+        const cols = candidates.length > 6 ? 4 : 3;
+        const natW = cols === 4 ? 720 : 570;
+        const html = `
+          <div class="modal-full-grid-viewport">
+            <div class="modal-full-grid-inner grid ${cols === 4 ? 'grid-cols-4' : 'grid-cols-3'} gap-2.5" style="width:${natW}px">
+              ${candidates.map(e => `<div class="cursor-pointer" data-pick="${e.card.uid}">${renderCardHTML(e.card, { compact: false, dismissTarget: true })}</div>`).join('')}
+            </div>
+          </div>`;
         openModal(
-          customTitle || '🦨 Kỹ năng Chồn hôi (Skunk)!',
-          customSub || 'Bạn có tổng Fame thấp nhất duy nhất — hãy chọn 1 lá trên lưới để loại bỏ MIỄN PHÍ:',
-          html
+          customTitle || 'Kỹ năng Chồn hôi (Skunk)',
+          customSub || 'Bạn có tổng điểm thấp nhất duy nhất — bấm trực tiếp 1 lá bên dưới để loại bỏ MIỄN PHÍ:',
+          html,
+          '',
+          true
         );
         $('btn-close-choice').classList.add('hidden');
 
@@ -6450,8 +6932,15 @@
     function promptCrowFreeHire(player) {
       return new Promise(resolve => {
         if (state.market.length === 0) return resolve();
-        const html = `<div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">${state.market.map((c, idx) => `<div class="cursor-pointer" data-crow-idx="${idx}">${renderCardHTML(c, { compact: true, selectable: true })}</div>`).join('')}</div>`;
-        openModal('🐦‍⬛ Kỹ năng Quạ (Crow)!', `${player.name} vừa loại bỏ Crow — hãy chọn 1 thẻ BẤT KỲ trên Thị trường để lấy MIỄN PHÍ:`, html);
+        const cols = state.market.length >= 4 ? (state.market.length === 5 ? 5 : 4) : 3;
+        const natW = cols * 182;
+        const html = `
+          <div class="modal-full-grid-viewport">
+            <div class="modal-full-grid-inner grid gap-2.5" style="grid-template-columns:repeat(${cols},minmax(0,1fr));width:${natW}px">
+              ${state.market.map((c, idx) => `<div class="cursor-pointer" data-crow-idx="${idx}">${renderCardHTML(c, { compact: false, selectable: true })}</div>`).join('')}
+            </div>
+          </div>`;
+        openModal('Kỹ năng Quạ (Crow)', `${player.name} vừa loại bỏ Quạ — chọn 1 thẻ trên Thị trường để lấy MIỄN PHÍ:`, html, '', true);
         $('btn-close-choice').classList.add('hidden');
         $('choice-body').querySelectorAll('[data-crow-idx]').forEach(el => {
           el.addEventListener('click', () => {
@@ -6510,17 +6999,25 @@
 
     function inspectPlayerModal(player) {
       const entries = allGridEntries(player.grid);
+      const cols = entries.length > 6 ? 4 : 3;
+      const natW = cols === 4 ? 720 : 570;
       const gridHTML = entries.length
-        ? `<div class="grid grid-cols-3 gap-2">${entries.map(e => renderCardHTML(e.card, { compact: true, showScoreTag: player.lastFameBreakdown[e.card.uid]?.total ?? null })).join('')}</div>`
-        : '<p class="text-xs text-slate-400 italic">Chưa lật bài ở vòng này.</p>';
+        ? `<div class="modal-full-grid-viewport">
+             <div class="modal-full-grid-inner grid ${cols === 4 ? 'grid-cols-4' : 'grid-cols-3'} gap-2.5" style="width:${natW}px">
+               ${entries.map(e => renderCardHTML(e.card, { compact: false, showScoreTag: player.lastFameBreakdown[e.card.uid]?.total ?? null })).join('')}
+             </div>
+           </div>`
+        : '<div class="flex-1 flex items-center justify-center text-xs text-slate-400 italic">Chưa lật bài ở vòng này.</div>';
       const dismissedHTML = player.dismissed.length
-        ? `<div class="flex flex-wrap gap-1.5 mt-2">${player.dismissed.map(c => `<span class="text-xs px-2 py-0.5 rounded bg-slate-800 border border-white/10">${CARD_DEFS[c.defId].emoji} ${CARD_DEFS[c.defId].name}</span>`).join('')}</div>`
-        : '<span class="text-xs text-slate-400">Chưa có.</span>';
+        ? player.dismissed.map(c => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[#faf8f3] border border-[#e4ddd0] text-slate-700 font-semibold">${CARD_DEFS[c.defId].vi || CARD_DEFS[c.defId].name}</span>`).join('')
+        : '<span class="text-[11px] text-slate-400">Chưa có.</span>';
 
       openModal(
-        `🔎 Lưới của ${player.name} (${player.fame}🪙)`,
+        `Lưới của ${player.name} (${player.fame}🪙)`,
         `Tổng bộ bài: ${countPlayerTotalCards(player)} lá (${player.deck.length} úp) · Đã loại bỏ: ${player.dismissed.length} lá`,
-        `${gridHTML}<div class="mt-3 pt-2 border-t border-white/10"><div class="text-xs font-bold text-rose-300">Chồng đã loại bỏ (Dismissed):</div>${dismissedHTML}</div>`
+        `${gridHTML}<div class="shrink-0 mt-1.5 pt-1.5 border-t border-[#eee9de] flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-bold text-rose-600">Đã loại bỏ:</span>${dismissedHTML}</div>`,
+        '',
+        entries.length > 0
       );
     }
 
@@ -6845,7 +7342,7 @@
 
     $('btn-sound').addEventListener('click', () => {
       sfx.muted = !sfx.muted;
-      $('sound-icon').textContent = sfx.muted ? '🔇' : '🔊';
+      $('sound-icon').textContent = sfx.muted ? 'TẮT' : 'BẬT';
     });
 
     const bgmSelectEl = $('bgm-select');
@@ -11280,6 +11777,8 @@
       }
       if (mSec) mSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'board');
       if (sSec) sSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'board');
+      const rail = $('stage-left-rail');
+      if (rail) rail.classList.toggle('mobile-hide-tab', activeMobileTab !== 'board');
       if (oSec) oSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'opponents');
       if (tSec) tSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'opponents');
       if (lSec) lSec.classList.toggle('mobile-hide-tab', activeMobileTab !== 'log');
@@ -11322,7 +11821,7 @@
       const toggleBtn = $('btn-mobile-mode');
       const menuBtn = $('btn-mobile-menu');
       const extraTools = $('header-extra-tools');
-      if (toggleBtn) toggleBtn.textContent = mobileMode ? '💻 Bản PC' : '📱 Điện thoại';
+      if (toggleBtn) toggleBtn.textContent = mobileMode ? 'Bản Máy tính' : 'Bản Điện thoại';
       if (menuBtn) menuBtn.classList.toggle('hidden', !mobileMode);
       if (extraTools) {
         if (mobileMode) extraTools.classList.add('mobile-collapsed');
@@ -11375,15 +11874,127 @@
       if (window.innerWidth <= 640) setMobileMode(true, false);
     }
 
+    function fitBoardToViewport() {
+      const stageVp = $('stage-grid-viewport');
+      const stageInner = $('stage-scale-inner');
+      const mktVp = $('market-viewport');
+      const mktRow = $('market-row');
+      const isDesktop = window.innerWidth >= 1024 && !document.body.classList.contains('mobile-mode');
+      if (!isDesktop) {
+        if (stageInner) stageInner.style.transform = '';
+        if (mktRow) mktRow.style.removeProperty('--mkt-card-w');
+        return;
+      }
+      if (stageVp && stageInner) {
+        stageInner.style.transform = 'none';
+        const availW = stageVp.clientWidth - 10;
+        const availH = stageVp.clientHeight - 28;
+        const natW = stageInner.offsetWidth;
+        const natH = stageInner.offsetHeight;
+        if (availW > 40 && availH > 40 && natW > 0 && natH > 0) {
+          const s = Math.min(1.3, availW / natW, availH / natH);
+          stageInner.style.transform = `scale(${s.toFixed(4)})`;
+        }
+      }
+      fitModalCardGrid();
+    }
+
+    function fitModalCardGrid() {
+      const modal = $('choice-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      const vp = modal.querySelector('.modal-full-grid-viewport');
+      const inner = modal.querySelector('.modal-full-grid-inner');
+      if (!vp || !inner) return;
+      inner.style.transform = 'none';
+      const availW = vp.clientWidth - 12;
+      const availH = vp.clientHeight - 12;
+      const natW = inner.offsetWidth;
+      const natH = inner.offsetHeight;
+      if (availW > 40 && availH > 40 && natW > 0 && natH > 0) {
+        const s = Math.min(1.15, availW / natW, availH / natH);
+        inner.style.transform = `scale(${s.toFixed(4)})`;
+      }
+    }
+
+    $('btn-mkt-prev')?.addEventListener('click', () => {
+      $('market-viewport')?.scrollBy({ top: -280, behavior: 'smooth' });
+    });
+    $('btn-mkt-next')?.addEventListener('click', () => {
+      $('market-viewport')?.scrollBy({ top: 280, behavior: 'smooth' });
+    });
+    $('market-viewport')?.addEventListener('scroll', () => {
+      const vp = $('market-viewport');
+      const thumbsCol = $('market-thumbs-col');
+      if (!vp || !thumbsCol) return;
+      const vpRect = vp.getBoundingClientRect();
+      const vpMid = vpRect.top + vpRect.height / 2;
+      let bestIdx = 0, bestDist = Infinity;
+      vp.querySelectorAll('[data-mkt-slide-idx]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height / 2;
+        const d = Math.abs(mid - vpMid);
+        if (d < bestDist) { bestDist = d; bestIdx = Number(el.dataset.mktSlideIdx); }
+      });
+      thumbsCol.querySelectorAll('.mkt-thumb-btn').forEach(b => {
+        b.classList.toggle('active-slide', Number(b.dataset.thumbIdx) === bestIdx);
+      });
+    }, { passive: true });
+    $('btn-close-emotes')?.addEventListener('click', () => {
+      $('emote-bar')?.classList.add('hidden');
+    });
+    window.addEventListener('resize', () => requestAnimationFrame(fitBoardToViewport));
+
+    // === LOG DRAWER, MORE TOOLS POPOVER & EMOTE POPOVER WIRING ===
+    function toggleLogDrawer(forceOpen = null) {
+      const drawer = $('log-section');
+      const dot = $('log-unread-dot');
+      if (!drawer) return;
+      const shouldOpen = forceOpen === null ? drawer.classList.contains('log-drawer-closed') : Boolean(forceOpen);
+      drawer.classList.toggle('log-drawer-closed', !shouldOpen);
+      if (shouldOpen && dot) dot.classList.add('hidden');
+    }
+
+    $('btn-toggle-log')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleLogDrawer();
+    });
+    $('btn-close-log-drawer')?.addEventListener('click', () => {
+      toggleLogDrawer(false);
+    });
+
+    $('btn-more-tools')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('more-tools-popover')?.classList.toggle('hidden');
+      $('emote-bar')?.classList.add('hidden');
+    });
+    $('btn-toggle-emotes')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('emote-bar')?.classList.toggle('hidden');
+      $('more-tools-popover')?.classList.add('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      const mt = $('more-tools-popover');
+      const mtBtn = $('btn-more-tools');
+      if (mt && !mt.classList.contains('hidden') && !mt.contains(e.target) && !mtBtn?.contains(e.target)) {
+        mt.classList.add('hidden');
+      }
+      const em = $('emote-bar');
+      const emBtn = $('btn-toggle-emotes');
+      if (em && !em.classList.contains('hidden') && !em.contains(e.target) && !emBtn?.contains(e.target)) {
+        em.classList.add('hidden');
+      }
+    });
+    document.querySelectorAll('#emote-bar .emote-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $('emote-bar')?.classList.add('hidden');
+      });
+    });
+
     // Auto-start a ready-to-play 3x2 Season 1 (no homebrew) match on load
     state = createInitialState({ gridMode: '3x2', botCount: 2, pack: 's1', includeHomebrew: false, starterPack: 's1', bigButton: true });
-    addLog('🎬 Chào mừng tới FlipToons (Mùa 1 Chuẩn)! Bấm "🎲 Lật bài!" để bắt đầu hoặc "🎓 Tập chơi" nếu bạn chơi lần đầu.', 'amber');
+    addLog('Chào mừng tới FlipToons (Mùa 1 Chuẩn)! Bấm "Lật bài!" để bắt đầu hoặc "Tập chơi" nếu bạn chơi lần đầu.', 'amber');
     renderAll();
-    try {
-      if (!localStorage.getItem('fliptoons_seen_onboarding_v1')) {
-        $('first-time-welcome-bar')?.classList.remove('hidden');
-      }
-    } catch {}
+    // Keep stage clean on load (Tập chơi button is prominently available in the top bar)
   })();
   </script>
   <div id="card-hover-popover" aria-hidden="true"></div>

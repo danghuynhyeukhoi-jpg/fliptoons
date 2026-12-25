@@ -610,7 +610,35 @@
       box-shadow: 0 8px 22px rgba(69, 10, 10, 0.45), 0 0 14px rgba(248, 113, 113, 0.55);
     }
 
-    /* Card Long-Hover Popover */
+    /* Prevent native mobile long-press "Save Image / Copy" popup on cards */
+    .toon-card,
+    .toon-card *,
+    .market-slot-wrap {
+      -webkit-touch-callout: none !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+    }
+    .toon-card img,
+    .market-slot-wrap img {
+      pointer-events: none !important;
+      -webkit-user-drag: none;
+    }
+
+    /* Card Long-Hover / Mobile Long-Press Popover */
+    #card-hover-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 118;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    #card-hover-backdrop.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
     #card-hover-popover {
       position: fixed;
       z-index: 120;
@@ -631,6 +659,15 @@
     #card-hover-popover.visible {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+    #card-hover-popover.mobile-sheet-open {
+      pointer-events: auto;
+      overflow-y: auto;
+      width: min(94vw, 400px);
+      max-height: 84dvh;
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) scale(1) !important;
     }
 
     /* Card Guide Demo Board Animations */
@@ -733,11 +770,21 @@
     }
     /* Compact 1-Row Mobile Header (Zero Overflow) */
     body.mobile-mode header {
-      gap: 6px;
+      gap: 4px;
       padding-bottom: 6px;
     }
     body.mobile-mode header h1 {
-      font-size: 1.05rem;
+      font-size: 1rem;
+    }
+    body.mobile-mode #round-indicator,
+    body.mobile-mode #goal-pill {
+      font-size: 10.5px;
+      padding: 2px 7px;
+    }
+    body.mobile-mode #btn-new-game,
+    body.mobile-mode #btn-more-tools {
+      font-size: 11px;
+      padding: 4px 8px;
     }
     body.mobile-mode #phase-badge,
     body.mobile-mode #toon-deck-count,
@@ -850,58 +897,90 @@
       margin-top: 1px;
     }
 
-    /* Mobile Stage & 3x2 Card Grid */
+    /* Tighten Mobile HUD: hide redundant 'Sân khấu của Bạn' label (keep First Player tag) */
+    body.mobile-mode #stage-owner-label {
+      display: none !important;
+    }
+
+    /* Mobile Stage & 3x2 Card Grid: Keep exact desktop 560px card proportions via CSS scale! */
     body.mobile-mode #stage-section {
       padding: 8px !important;
-      overflow: visible;
+      overflow: hidden;
     }
     body.mobile-mode #stage-grid-viewport {
-      padding: 2px 0;
+      position: relative;
+      display: block !important;
+      width: 100%;
+      padding: 4px 0;
       overflow: visible;
     }
     body.mobile-mode #stage-scale-inner {
-      width: 100% !important;
-      transform: none !important;
+      width: 560px !important;
+      transform-origin: top left;
+      will-change: transform;
     }
     body.mobile-mode #player-grid,
     body.mobile-mode #extra-row-grid {
-      width: 100% !important;
-      gap: 6px !important;
+      width: 560px !important;
+      gap: 10px !important;
     }
     body.mobile-mode .empty-slot-placeholder,
     body.mobile-mode .empty-slot {
       aspect-ratio: 5 / 7;
-      min-height: 120px;
-    }
-    body.mobile-mode .toon-card {
-      padding: 3px;
-      border-radius: 10px;
+      min-height: 0 !important;
     }
     body.mobile-mode .toon-card:hover {
       transform: none;
     }
-    body.mobile-mode .toon-top {
-      padding: 3px 3px 16px;
+    body.mobile-mode .toon-panel { padding: 9px !important; border-radius: 16px; }
+
+    /* Visual Drag-and-Drop Card Slot Board (Compact Zero-Scroll 2-Column Test Deck Modal) */
+    .test-slot-card {
+      position: relative;
+      height: 86px;
+      border-radius: 11px;
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      overflow: hidden;
+      user-select: none;
     }
-    body.mobile-mode .toon-medallion {
-      width: auto;
-      height: 100%;
-      max-width: 68%;
-      margin-bottom: 0;
+    .test-slot-card.slot-compact-9 {
+      height: 66px;
     }
-    body.mobile-mode .toon-rank { font-size: 0.72rem; left: 4px; bottom: 2px; }
-    body.mobile-mode .toon-name { font-size: 0.54rem; bottom: 1px; max-width: calc(100% - 34px); }
-    body.mobile-mode .toon-count { font-size: 0.5rem; right: 3px; bottom: 2px; }
-    body.mobile-mode .toon-banner { font-size: 0.42rem; padding: 2px 3px; gap: 2px; line-height: 1.2; }
-    body.mobile-mode .toon-bottom { padding: 3px; gap: 3px; }
-    body.mobile-mode .fame-badge { width: 20px; height: 20px; font-size: 0.72rem; border-width: 1.5px; }
-    body.mobile-mode .toon-ability { font-size: 0.56rem; line-height: 1.18; }
-    body.mobile-mode .stack-peek-bar {
-      height: 22px;
-      font-size: 9px;
-      padding: 0 6px;
+    .test-slot-card.slot-reserve {
+      height: 64px;
     }
-    body.mobile-mode .toon-panel { padding: 10px !important; border-radius: 16px; }
+    .test-slot-card.occupied {
+      border-style: solid;
+      border-color: rgba(44, 53, 64, 0.22);
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      cursor: grab;
+    }
+    .test-slot-card.occupied:active {
+      cursor: grabbing;
+    }
+    .test-slot-card.slot-selected {
+      border-color: #7c3aed !important;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28) !important;
+      transform: translateY(-2px);
+    }
+    .test-slot-card.slot-dragover {
+      border-color: #2b9bd8 !important;
+      background: #e9f5fc !important;
+      transform: scale(1.03);
+      box-shadow: 0 0 0 3px rgba(43, 155, 216, 0.3) !important;
+    }
+    .test-slot-card.is-dragging {
+      opacity: 0.45;
+      transform: scale(0.95);
+    }
 
     /* Mobile Market: Smooth Horizontal Carousel in Board tab, Full 2-Col Grid in Market tab */
     body.mobile-mode aside {
@@ -937,8 +1016,8 @@
     }
     body.mobile-mode #market-row > .market-slot-wrap,
     body.mobile-mode #market-row > div {
-      flex: 0 0 146px !important;
-      width: 146px !important;
+      flex: 0 0 170px !important;
+      width: 170px !important;
       scroll-snap-align: start;
     }
     /* Full 2-Column Market View when user taps the "Chợ" tab */
@@ -1767,6 +1846,78 @@
     }
     .fd-peek-back .toon-card:hover {
       transform: none;
+    }
+
+    /* Deleted Card Pop-Up & Dissolve Overlay (Snake, Mongoose, etc.) */
+    .deleted-card-reveal-ghost {
+      position: fixed;
+      z-index: 105;
+      width: 152px;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: delCardPopIn 0.36s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+    .deleted-card-reveal-ghost .del-card-ribbon {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.38);
+      white-space: nowrap;
+      border: 1.5px solid #fff;
+    }
+    .deleted-card-reveal-ghost .del-card-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 13px;
+      box-shadow: 0 18px 40px rgba(24, 34, 48, 0.34), 0 0 0 3px #fb7185;
+      overflow: hidden;
+      background: #fff;
+    }
+    .deleted-card-reveal-ghost .del-card-stamp {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(190, 18, 60, 0.24);
+      opacity: 0;
+      transform: scale(1.6) rotate(-14deg);
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1.2, 0.36, 1);
+      z-index: 12;
+    }
+    .deleted-card-reveal-ghost .del-card-stamp span {
+      background: #e11d48;
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 2.5px solid #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .deleted-card-reveal-ghost.is-dissolving .del-card-stamp {
+      opacity: 1;
+      transform: scale(1) rotate(-10deg);
+    }
+    .deleted-card-reveal-ghost.is-dissolving {
+      animation: delCardDissolve 0.68s cubic-bezier(0.4, 0, 0.2, 1) 0.18s forwards;
+    }
+    @keyframes delCardPopIn {
+      0% { opacity: 0; transform: translate(-50%, -35%) scale(0.55) rotate(-5deg); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+    @keyframes delCardDissolve {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); filter: blur(0px); }
+      30% { opacity: 0.95; transform: translate(-50%, -54%) scale(1.04) rotate(4deg); filter: blur(0px); }
+      100% { opacity: 0; transform: translate(-50%, -82%) scale(0.42) rotate(14deg); filter: blur(5px); }
     }
 
     /* Bot Market Purchase Flying Card Ghost */
@@ -4496,14 +4647,15 @@
               if (!CARD_DEFS[botCard.defId].flags.includes('CANNOT_BE_DISMISSED')) {
                 player.deck.pop();
                 player.dismissed.push(botCard);
-                events.push({ type: 'TRIGGER_NOTE', playerId: player.id, uid: card.uid, text: `Mongoose cắt bỏ ${CARD_DEFS[botCard.defId].name} ở đáy bộ bài!` });
+                const delName = CARD_DEFS[botCard.defId].vi || CARD_DEFS[botCard.defId].name;
+                events.push({ type: 'TRIGGER_NOTE', playerId: player.id, uid: card.uid, deletedDefId: botCard.defId, deletedName: delName, sourceLabel: 'Cầy mangut', text: `Cầy mangut đã xóa lá ${delName} ở đáy bộ bài!` });
               }
             }
             if (state.toonDeck.length > 0) {
               const newTop = state.toonDeck.pop();
               newTop.ownerId = player.id;
               player.deck.unshift(newTop);
-              events.push({ type: 'TRIGGER_NOTE', playerId: player.id, uid: card.uid, text: `Mongoose thêm ${CARD_DEFS[newTop.defId].name} từ Bài Chợ lên đỉnh bộ bài!` });
+              events.push({ type: 'TRIGGER_NOTE', playerId: player.id, uid: card.uid, text: `Cầy mangut thêm ${CARD_DEFS[newTop.defId].vi || CARD_DEFS[newTop.defId].name} từ Bài Chợ lên đỉnh bộ bài!` });
             }
           }
 
@@ -4514,7 +4666,8 @@
               if (!CARD_DEFS[topCard.defId].flags.includes('CANNOT_BE_DISMISSED')) {
                 player.deck.shift();
                 player.dismissed.push(topCard);
-                events.push({ type: 'TRIGGER_NOTE', playerId: player.id, uid: card.uid, deletedName: CARD_DEFS[topCard.defId].vi || CARD_DEFS[topCard.defId].name, text: `Rắn ảo thuật đã xóa lá ${CARD_DEFS[topCard.defId].vi || CARD_DEFS[topCard.defId].name} khỏi bộ bài!` });
+                const delName = CARD_DEFS[topCard.defId].vi || CARD_DEFS[topCard.defId].name;
+                events.push({ type: 'TRIGGER_NOTE', playerId: player.id, uid: card.uid, deletedDefId: topCard.defId, deletedName: delName, sourceLabel: 'Rắn ảo thuật', text: `Rắn ảo thuật đã xóa lá ${delName} khỏi bộ bài!` });
               }
             }
             if (state.toonDeck.length > 0) {
@@ -5110,7 +5263,7 @@
       $('phase-badge').textContent = phaseNames[state.phase] || state.phase;
       $('round-indicator').textContent = state.isFinalFlip ? '🏁 FINAL FLIP' : `Vòng ${state.round}`;
       $('toon-deck-count').textContent = `Bài Chợ: ${state.toonDeck.length}`;
-      $('goal-pill').textContent = `Mốc Lật Cuối: ${state.config.targetFame}🪙`;
+      $('goal-pill').textContent = mobileMode ? `Mốc ${state.config.targetFame}🪙` : `Mốc Lật Cuối: ${state.config.targetFame}🪙`;
       const chBadge = $('challenge-pill');
       const chParts = [];
       if (state.config.challenge && state.config.challenge !== 'standard') chParts.push(CHALLENGE_LABELS[state.config.challenge] || state.config.challenge);
@@ -5277,14 +5430,23 @@
       if (cardHoverTimer) { clearTimeout(cardHoverTimer); cardHoverTimer = null; }
       if (cardHoverAnimLoop) { clearInterval(cardHoverAnimLoop); cardHoverAnimLoop = null; }
       const pop = $('card-hover-popover');
+      const bd = $('card-hover-backdrop');
       if (pop) {
-        pop.classList.remove('visible');
+        pop.querySelectorAll('[data-hover-demo-board]').forEach(b => { b._demoGen = (b._demoGen || 0) + 1; });
+        pop.classList.remove('visible', 'mobile-sheet-open');
         pop.setAttribute('aria-hidden', 'true');
+        pop.innerHTML = '';
+      }
+      if (bd) {
+        bd.classList.remove('visible');
+        bd.setAttribute('aria-hidden', 'true');
       }
     }
-    function showCardHoverPopover(anchorEl, card, scoreInfo) {
+    function showCardHoverPopover(anchorEl, card, scoreInfo, interactiveSheet = false) {
       const pop = $('card-hover-popover');
-      if (!pop || !card || card.isFaceDown) return;
+      const bd = $('card-hover-backdrop');
+      if (!pop || !card) return;
+      if (card.isFaceDown && !interactiveSheet) return;
       const d = CARD_DEFS[card.defId];
       if (!d) return;
       const info = (typeof CARD_EXAMPLES !== 'undefined' && CARD_EXAMPLES[d.id]) || {
@@ -5306,33 +5468,72 @@
       const comboBlock = comboHint
         ? `<div class="mb-2 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-[11px] font-bold leading-snug">${comboHint}</div>`
         : '';
+      const sheetCloseBtn = interactiveSheet
+        ? `<button type="button" id="btn-close-hover-sheet" class="w-7 h-7 rounded-full bg-[#f4f1ea] hover:bg-[#e8e2d5] text-slate-700 text-xs font-extrabold flex items-center justify-center shrink-0">✕</button>`
+        : '';
+      const sheetFooter = interactiveSheet
+        ? `<div class="mt-2 pt-2 border-t border-[#eee9de] flex items-center justify-between gap-2">
+             <span class="text-[10.5px] text-slate-500">Chạm ngoài hoặc ✕ để đóng</span>
+             <button type="button" id="btn-open-in-guide" class="px-2.5 py-1 rounded-lg bg-[#e9f5fc] text-[#186492] border border-[#cde6f7] text-[11px] font-bold">Mở Từ điển</button>
+           </div>`
+        : '';
+      const faceDownNote = card.isFaceDown
+        ? `<div class="mb-2 px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 text-[11px] font-bold text-center">Lá này đang bị úp mặt (0🪙 vòng này)</div>`
+        : '';
       pop.innerHTML = `
         <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-[#eee9de]">
-          <div class="font-cartoon text-base text-[#e87d2e] leading-tight">${d.emoji} ${d.vi || d.name}</div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f8f6f0] border border-[#e4ddd0] text-slate-700 shrink-0">Hạng ${d.rank} · ${d.baseFame}🪙</span>
+          <div class="font-cartoon text-base text-[#e87d2e] leading-tight truncate">${d.emoji} ${d.vi || d.name}</div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f8f6f0] border border-[#e4ddd0] text-slate-700">Hạng ${d.rank} · ${d.baseFame}🪙</span>
+            ${sheetCloseBtn}
+          </div>
         </div>
+        ${faceDownNote}
         ${scoreBlock}
         ${comboBlock}
         <div class="text-[11px] text-slate-700 leading-snug mb-2 px-1">${info.how}</div>
         ${demoHTML}
+        ${sheetFooter}
       `;
-      const rect = anchorEl.getBoundingClientRect();
-      pop.style.left = '0px';
-      pop.style.top = '0px';
+      pop.classList.toggle('mobile-sheet-open', Boolean(interactiveSheet));
+      if (interactiveSheet) {
+        pop.style.left = '';
+        pop.style.top = '';
+        if (bd) {
+          bd.classList.add('visible');
+          bd.setAttribute('aria-hidden', 'false');
+          bd.onclick = hideCardHoverPopover;
+        }
+        $('btn-close-hover-sheet')?.addEventListener('click', hideCardHoverPopover);
+        $('btn-open-in-guide')?.addEventListener('click', () => {
+          hideCardHoverPopover();
+          openCardGuideModal(d.id);
+        });
+      } else {
+        if (bd) {
+          bd.classList.remove('visible');
+          bd.setAttribute('aria-hidden', 'true');
+        }
+        const rect = anchorEl.getBoundingClientRect();
+        pop.style.left = '0px';
+        pop.style.top = '0px';
+        pop.classList.add('visible');
+        pop.setAttribute('aria-hidden', 'false');
+        const pw = pop.offsetWidth || 380;
+        const ph = pop.offsetHeight || 320;
+        let left = rect.right + 12;
+        if (left + pw > window.innerWidth - 12) left = rect.left - pw - 12;
+        if (left < 12) left = Math.max(12, Math.min(window.innerWidth - pw - 12, rect.left + (rect.width - pw) / 2));
+        let top = rect.top + (rect.height - ph) / 2;
+        if (top + ph > window.innerHeight - 12) top = window.innerHeight - ph - 12;
+        if (top < 12) top = 12;
+        pop.style.left = `${Math.round(left)}px`;
+        pop.style.top = `${Math.round(top)}px`;
+      }
       pop.classList.add('visible');
       pop.setAttribute('aria-hidden', 'false');
-      const pw = pop.offsetWidth || 380;
-      const ph = pop.offsetHeight || 320;
-      let left = rect.right + 12;
-      if (left + pw > window.innerWidth - 12) left = rect.left - pw - 12;
-      if (left < 12) left = Math.max(12, Math.min(window.innerWidth - pw - 12, rect.left + (rect.width - pw) / 2));
-      let top = rect.top + (rect.height - ph) / 2;
-      if (top + ph > window.innerHeight - 12) top = window.innerHeight - ph - 12;
-      if (top < 12) top = 12;
-      pop.style.left = `${Math.round(left)}px`;
-      pop.style.top = `${Math.round(top)}px`;
 
-      // Auto-play smoothly at calm pace, pause after finishing, then gently replay while hovered!
+      // Auto-play smoothly at calm pace, pause after finishing, then gently replay while visible!
       if (cardHoverAnimLoop) { clearInterval(cardHoverAnimLoop); cardHoverAnimLoop = null; }
       setTimeout(() => {
         const b = pop.querySelector('[data-hover-demo-board]');
@@ -5341,12 +5542,63 @@
     }
     function attachCardLongHover(el, card, scoreInfo) {
       if (!el || !card) return;
+      // Desktop hover
       el.addEventListener('mouseenter', () => {
+        if (mobileMode) return;
         if (cardHoverTimer) clearTimeout(cardHoverTimer);
-        cardHoverTimer = setTimeout(() => showCardHoverPopover(el, card, scoreInfo), 520);
+        cardHoverTimer = setTimeout(() => showCardHoverPopover(el, card, scoreInfo, false), 520);
       });
-      el.addEventListener('mouseleave', hideCardHoverPopover);
-      el.addEventListener('mousedown', hideCardHoverPopover);
+      el.addEventListener('mouseleave', () => {
+        if (!$('card-hover-popover')?.classList.contains('mobile-sheet-open')) hideCardHoverPopover();
+      });
+      el.addEventListener('mousedown', () => {
+        if (!$('card-hover-popover')?.classList.contains('mobile-sheet-open')) hideCardHoverPopover();
+      });
+
+      // Prevent native image/context menu on long-press (Android/iOS)
+      el.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+      });
+
+      // Mobile / Touch Long-Press (420ms) to open Card Guide Sheet
+      let holdTimer = null;
+      let startX = 0, startY = 0;
+      let heldOpen = false;
+      el.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        heldOpen = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        if (holdTimer) clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          heldOpen = true;
+          try { if (navigator.vibrate) navigator.vibrate(18); } catch (_) {}
+          showCardHoverPopover(el, card, scoreInfo, true);
+        }, 420);
+      }, { passive: true });
+      el.addEventListener('touchmove', (e) => {
+        if (!holdTimer || !e.touches || !e.touches.length) return;
+        const dx = Math.abs(e.touches[0].clientX - startX);
+        const dy = Math.abs(e.touches[0].clientY - startY);
+        if (dx > 12 || dy > 12) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+      }, { passive: true });
+      const cancelHold = () => {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      };
+      el.addEventListener('touchend', cancelHold, { passive: true });
+      el.addEventListener('touchcancel', cancelHold, { passive: true });
+      // Suppress accidental tap/buy click right after a long-press opened the guide sheet
+      el.addEventListener('click', (e) => {
+        if (heldOpen) {
+          e.preventDefault();
+          e.stopPropagation();
+          heldOpen = false;
+        }
+      }, true);
     }
 
     function renderMarket(isMyMarket, budget, vp) {
@@ -5850,8 +6102,8 @@
         return { mode: 'slots', uids: getAdjacentFaceUpCards(p0.grid, r, c).map(a => a.card.uid), unit: 2 };
       }
       if (id === 'rhinoceros') {
-        const adj = getAdjacentFaceUpCards(p0.grid, r, c).filter(a => a.card.defId !== 'rhinoceros');
-        return { mode: 'slots', uids: adj.map(a => a.card.uid), unit: 3 };
+        const adj = getAdjacentFaceUpCards(p0.grid, r, c).filter(a => (CARD_DEFS[a.card.defId]?.rank ?? 0) % 2 === 1);
+        return { mode: 'slots', uids: adj.map(a => a.card.uid), unit: 3, showRank: true };
       }
       if (id === 'camel') {
         const camels = allFaceUp.filter(e => e.card.defId === 'camel').map(e => e.card.uid);
@@ -5885,12 +6137,20 @@
       if (id === 'bear') {
         return { mode: 'slots', uids: allFaceUp.map(e => e.card.uid), unit: 1 };
       }
-      if (id === 'rooster' || id === 'hen') {
-        const uids = allFaceUp.filter(e => e.card.uid !== card.uid && (e.card.defId === 'rooster' || e.card.defId === 'hen' || e.card.defId === 'chicken')).map(e => e.card.uid);
-        return { mode: 'slots', uids, unit: 1 };
+      if (id === 'rooster') {
+        const uids = allFaceUp.filter(e => (CARD_DEFS[e.card.defId]?.rank ?? 99) <= 13).map(e => e.card.uid);
+        return { mode: 'slots', uids, unit: 1, showRank: true };
+      }
+      if (id === 'hen') {
+        const uids = allFaceUp.filter(e => (CARD_DEFS[e.card.defId]?.rank ?? 0) >= 6).map(e => e.card.uid);
+        return { mode: 'slots', uids, unit: 1, showRank: true };
       }
       if (id === 'goldfish' || id === 'shark') {
         const uids = allFaceUp.filter(e => hasFlag(e.card, 'FISH')).map(e => e.card.uid);
+        return { mode: 'slots', uids, unit: 1 };
+      }
+      if (id === 'director_duck') {
+        const uids = allFaceUp.filter(e => Boolean(CARD_DEFS[e.card.defId]?.banner)).map(e => e.card.uid);
         return { mode: 'slots', uids, unit: 1 };
       }
       if (id === 'hippopotamus') {
@@ -5898,8 +6158,21 @@
         return { mode: 'deck', count: rem, unit: 2, label: 'Chồng rút' };
       }
       if (id === 'octopus') {
-        const sameRow = allFaceUp.filter(e => e.r === r && e.card.uid !== card.uid).map(e => e.card.uid);
-        return { mode: 'slots', uids: sameRow, unit: 2 };
+        const chaosUids = [];
+        for (let col = 0; col < p0.grid.cols; col++) {
+          let repUid = null;
+          let hasChaos = false;
+          for (let row = -1; row < p0.grid.rows; row++) {
+            const st = p0.grid.cells[`${row},${col}`];
+            if (!st || st.length === 0) continue;
+            if (st.length > 1 || st.some(c => c.isFaceDown)) {
+              hasChaos = true;
+              repUid = st[st.length - 1].uid;
+            }
+          }
+          if (hasChaos && repUid) chaosUids.push(repUid);
+        }
+        return { mode: 'slots', uids: chaosUids, unit: 2 };
       }
       if (id === 'firefighter') {
         const negs = allFaceUp.filter(e => (CARD_DEFS[e.card.defId]?.baseFame || 0) < 0).map(e => e.card.uid);
@@ -5907,7 +6180,7 @@
       }
       if (id === 'magnet') {
         const hi = allFaceUp.filter(e => e.r === r && e.card.uid !== card.uid && (CARD_DEFS[e.card.defId]?.rank || 0) > 16).map(e => e.card.uid);
-        return { mode: 'slots', uids: hi, unit: 2 };
+        return { mode: 'slots', uids: hi, unit: 2, showRank: true };
       }
       return null;
     }
@@ -6105,23 +6378,30 @@
           updateLiveMeter(bonus);
         } else if (perInfo.mode === 'slots' && perInfo.uids.length > 0) {
           const targetEls = [];
+          const uidToEntry = new Map(allGridEntries(p0.grid).map(e => [e.card.uid, e]));
           for (let k = 0; k < perInfo.uids.length; k++) {
-            const tEl = document.querySelector(`#player-grid [data-uid="${perInfo.uids[k]}"], #extra-row-grid [data-uid="${perInfo.uids[k]}"]`);
+            const tUid = perInfo.uids[k];
+            const tEl = document.querySelector(`#player-grid [data-uid="${tUid}"], #extra-row-grid [data-uid="${tUid}"]`);
             if (tEl) {
               targetEls.push(tEl);
               tEl.classList.add('per-target-glow');
-              spawnFloatingUnit(tEl, `+${perInfo.unit}🪙`);
+              const tEntry = uidToEntry.get(tUid);
+              const tRank = tEntry ? CARD_DEFS[tEntry.card.defId]?.rank : null;
+              const unitLabel = (perInfo.showRank && tRank !== null && tRank !== undefined)
+                ? `R${tRank} · +${perInfo.unit}🪙`
+                : `+${perInfo.unit}🪙`;
+              spawnFloatingUnit(tEl, unitLabel);
               sfx.countStep(combo.step + k);
-              await sleep(520);
+              await sleep(480);
             }
           }
-          // Flash ALL counted targets together!
+          // Flash ALL counted targets together, then sum total on the scoring card!
           targetEls.forEach(tEl => tEl.classList.add('per-target-flash'));
-          await sleep(700);
+          await sleep(620);
           combo.step += 1;
           showLiveComboBadge(combo.step);
           sfx.countFinish(combo.step);
-          popCardScore(bonus, false, base > 0 ? 'Thưởng ' : '');
+          popCardScore(bonus, false, base > 0 ? 'Thưởng ' : 'Tổng ');
           updateLiveMeter(bonus);
         } else if (perInfo.mode === 'camel_count' && perInfo.uids.length > 0) {
           const targetEls = [];
@@ -6269,10 +6549,15 @@
           broadcastOnlineState();
           await sleep(360);
         } else if (ev.type === 'TRIGGER_NOTE') {
-          addLog(`⚡ ${ev.text}`, 'amber');
+          addLog(ev.deletedName ? `🗑️ ${ev.text}` : `⚡ ${ev.text}`, ev.deletedName ? 'rose' : 'amber');
           renderLogs();
           broadcastOnlineState();
-          await sleep(240);
+          if (ev.deletedDefId) {
+            const srcEl = ev.uid ? document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`) : null;
+            await showDeletedCardDissolveEffect(ev.deletedDefId, ev.sourceLabel || 'Hiệu ứng', srcEl);
+          } else {
+            await sleep(240);
+          }
         } else if (ev.type === 'FLIP_CARD_STATE') {
           const loc = findCardLocation(p0.grid, ev.uid);
           if (loc) loc.stack[loc.idx].isFaceDown = ev.isFaceDown;
@@ -6518,14 +6803,15 @@
             await sleep(480);
           } else if (ev.type === 'TRIGGER_NOTE') {
             addLog(ev.text, ev.deletedName ? 'rose' : 'amber');
-            if (ev.deletedName) {
+            if (ev.deletedDefId) {
               const srcEl = ev.uid ? document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`) : null;
-              if (srcEl) {
-                spawnFloatingUnit(srcEl, `Đã xóa: ${ev.deletedName}`, 'rose');
-              }
+              await showDeletedCardDissolveEffect(ev.deletedDefId, ev.sourceLabel || 'Hiệu ứng', srcEl);
+            } else if (ev.deletedName) {
+              const srcEl = ev.uid ? document.querySelector(`#player-grid [data-uid="${ev.uid}"], #extra-row-grid [data-uid="${ev.uid}"]`) : null;
+              if (srcEl) spawnFloatingUnit(srcEl, `Đã xóa: ${ev.deletedName}`, 'rose');
               sfx.dismiss();
-              showToast(`Rắn ảo thuật đã xóa: ${ev.deletedName}`);
-              await sleep(920);
+              showToast(`Đã xóa: ${ev.deletedName}`);
+              await sleep(900);
             } else {
               await sleep(240);
             }
@@ -6908,6 +7194,40 @@
       }
     }
 
+    async function showDeletedCardDissolveEffect(defId, sourceLabel = 'Hiệu ứng', anchorEl = null) {
+      const def = CARD_DEFS[defId];
+      if (!def) return;
+      const cardName = def.vi || def.name;
+      showToast(`${sourceLabel} đã xóa: ${cardName}`);
+      if (speedMultiplier === 0) {
+        sfx.dismiss();
+        return;
+      }
+      const stageEl = $('stage-section');
+      const refRect = (anchorEl || stageEl)?.getBoundingClientRect();
+      const cx = refRect ? Math.min(window.innerWidth - 96, Math.max(96, refRect.left + refRect.width / 2)) : window.innerWidth / 2;
+      const cy = refRect ? Math.min(window.innerHeight - 140, Math.max(140, refRect.top + refRect.height / 2)) : window.innerHeight / 2;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'deleted-card-reveal-ghost';
+      wrap.style.left = `${cx}px`;
+      wrap.style.top = `${cy}px`;
+      wrap.innerHTML = `
+        <div class="del-card-ribbon">🗑️ ${sourceLabel} xóa: ${cardName}</div>
+        <div class="del-card-frame">
+          ${renderCardHTML({ uid: 'del-fx-' + Date.now(), defId, isFaceDown: false }, false, false)}
+          <div class="del-card-stamp"><span>✕ ĐÃ XÓA</span></div>
+        </div>
+      `;
+      document.body.appendChild(wrap);
+      sfx.flip();
+      await sleep(900);
+      wrap.classList.add('is-dissolving');
+      sfx.dismiss();
+      await sleep(780);
+      wrap.remove();
+    }
+
     async function animateBotBuyCard(marketIdx, bot, card, price, targetPlayer = null) {
       if (speedMultiplier === 0 || !card) return;
       const def = CARD_DEFS[card.defId];
@@ -7216,8 +7536,16 @@
     }
 
     function closeModal() {
-      $('choice-modal').classList.add('hidden');
-      $('choice-modal').classList.remove('flex');
+      const modal = $('choice-modal');
+      if (modal) {
+        modal.querySelectorAll('#guide-demo-board, [data-hover-demo-board]').forEach(b => {
+          b._demoGen = (b._demoGen || 0) + 1;
+        });
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      const bodyEl = $('choice-body');
+      if (bodyEl) bodyEl.innerHTML = '';
     }
 
     function promptSkunkFreeDismiss(player, customTitle, customSub) {
@@ -7908,104 +8236,218 @@
     function openTestDeckModal() {
       let searchQ = '';
       let targetTab = 'deck'; // 'deck' | 'trash'
+      let packFilter = 'all'; // 'all' | 'starter' | 's1' | 's2' | 'bb' | 'homebrew'
+      let selectedSlotIdx = null;
+      let dragPayload = null; // { kind: 'slot' | 'picker', idx?: number, defId?: string }
+
       const presets = [
         { name: '🪲 Chuồn chuồn + Bọ rùa', deck: ['dragonfly', 'ladybug', 'bee', 'snail', 'camel', 'sheep', 'bee', 'snail'], trash: [] },
         { name: '🦩 Xếp chồng Đà điểu + Thỏ + Gấu', deck: ['ostrich', 'snail', 'eagle', 'caterpillar', 'rabbit', 'bear', 'sheep', 'camel'], trash: [] },
         { name: '🦅 Lật úp Đại bàng + Voi + Bò tót', deck: ['eagle', 'caterpillar', 'elephant', 'bull', 'swordfish', 'bee', 'snail'], trash: [] },
         { name: '🐱 Mèo + Hổ + Chồn túi (Thùng rác)', deck: ['cat', 'tiger', 'opossum', 'capybara', 'cow', 'elephant', 'bee', 'snail', 'camel'], trash: ['caterpillar', 'caterpillar', 'skunk', 'bee', 'spider', 'spider'] },
-        { name: '🫏 Chú lừa + Sóc đất + Kỳ nhông', deck: ['salamander', 'caterpillar', 'donkey', 'groundhog', 'monkey', 'snake', 'bee', 'snail'], trash: [] }
+        { name: '🐍 Rắn ảo thuật + Gà trống', deck: ['snake', 'rooster', 'snail', 'bee', 'goat', 'sheep', 'caterpillar', 'ostrich'], trash: [] }
       ];
+
+      const packDefs = [
+        { key: 'all', label: 'Tất cả' },
+        { key: 'starter', label: 'Khởi đầu' },
+        { key: 's1', label: 'Mùa 1' },
+        { key: 's2', label: 'Mùa 2' },
+        { key: 'bb', label: 'Big Button' },
+        { key: 'homebrew', label: 'Tự chế' }
+      ];
+
+      const getCardPackKey = (d) => {
+        if (d.starter) return 'starter';
+        if (d.pack === 's1') return 's1';
+        if (d.pack === 's2') return 's2';
+        if (d.pack === 'bigbutton' || d.pack === 'bigbutton2') return 'bb';
+        return 'homebrew';
+      };
+
+      const renderMiniSlotCard = (idx, label, isReserve = false, is9 = false) => {
+        const id = testDeckConfig.deckIds[idx];
+        const isSel = selectedSlotIdx === idx;
+        const sizeCls = isReserve ? 'slot-reserve' : (is9 ? 'slot-compact-9' : '');
+        if (!id) {
+          return `
+            <div class="test-slot-card ${sizeCls} ${isSel ? 'slot-selected' : ''}" data-slot-idx="${idx}">
+              <span class="px-1.5 py-0.2 rounded bg-slate-200/85 text-slate-600 text-[9px] font-extrabold mb-0.5">${label}</span>
+              <span class="text-[9px] font-semibold text-slate-400 text-center px-1 leading-tight">${isSel ? 'Chọn thẻ bên phải' : 'Kéo thả vào'}</span>
+            </div>
+          `;
+        }
+        const cd = CARD_DEFS[id] || CARD_DEFS.bee;
+        const artSize = (isReserve || is9) ? 'w-8 h-8' : 'w-10 h-10';
+        const art = customArtMap[id]
+          ? `<img src="${customArtMap[id]}" class="w-full h-full object-cover pointer-events-none" />`
+          : `<span class="${(isReserve || is9) ? 'text-base' : 'text-lg'}">${cd.emoji}</span>`;
+        return `
+          <div class="test-slot-card occupied ${sizeCls} ${isSel ? 'slot-selected' : ''}" draggable="true" data-slot-idx="${idx}" data-slot-def="${id}">
+            <div class="w-full flex-1 flex items-center justify-center relative px-1" style="background:${cd.bg}">
+              <span class="absolute top-0.5 left-1 px-1 py-0 rounded bg-black/50 text-white text-[8.5px] font-extrabold leading-tight">${label}</span>
+              <button type="button" data-rm-kind="deck" data-rm-idx="${idx}" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/45 hover:bg-rose-600 text-white text-[10px] font-bold leading-none flex items-center justify-center" title="Gỡ lá này">×</button>
+              <div class="${artSize} rounded-full bg-white border-2 border-white shadow-sm overflow-hidden flex items-center justify-center mt-1">${art}</div>
+            </div>
+            <div class="w-full bg-white px-1.5 py-0.5 flex items-center justify-between gap-1 border-t border-slate-100 shrink-0">
+              <span class="text-[9px] font-extrabold text-slate-800 truncate">${cd.vi || cd.name}</span>
+              <span class="text-[8.5px] font-bold text-[#c25b12] shrink-0">R${cd.rank}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      const renderPickerCard = (d) => `
+        <button type="button" draggable="true" data-add-card="${d.id}" class="text-left p-1.5 rounded-xl border border-[#e4ddd0] bg-white hover:border-purple-400 hover:bg-purple-50/40 flex items-center gap-1.5 transition cursor-grab active:cursor-grabbing">
+          <div class="w-7 h-7 rounded-full flex items-center justify-center overflow-hidden shrink-0 border border-white shadow-sm" style="background:${d.bg}">
+            ${customArtMap[d.id] ? `<img src="${customArtMap[d.id]}" class="w-full h-full object-cover pointer-events-none" />` : `<span class="text-sm">${d.emoji}</span>`}
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold text-slate-800 truncate leading-tight">${d.vi || d.name}</div>
+            <div class="text-[9px] text-slate-500 leading-tight">R${d.rank} · ${d.baseFame}🪙</div>
+          </div>
+        </button>
+      `;
 
       const renderModal = () => {
         const q = searchQ.trim().toLowerCase();
-        const defs = Object.values(CARD_DEFS).filter(d => !q || d.name.toLowerCase().includes(q) || (d.vi || '').toLowerCase().includes(q)).sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
-        const slotCount = testDeckConfig.gridMode === '3x3' ? 9 : 6;
+        const is9 = testDeckConfig.gridMode === '3x3';
+        const slotCount = is9 ? 9 : 6;
+        const reserveCount = Math.max(4, testDeckConfig.deckIds.length - slotCount + 1);
 
-        const renderOrderedDeckChips = (arr) => arr.length
-          ? arr.map((id, idx) => {
-              const cd = CARD_DEFS[id] || CARD_DEFS.bee;
-              const isOnBoard = idx < slotCount;
-              const posLabel = isOnBoard ? `Ô ${idx + 1}` : `Dự bị #${idx + 1}`;
-              return `
-                <div class="inline-flex items-center gap-1 pl-1.5 pr-1 py-0.5 rounded-xl text-[11px] font-bold text-white shadow-sm border ${isOnBoard ? 'border-white/90' : 'border-dashed border-white/60 opacity-90'}" style="background:${cd.bg}">
-                  <span class="px-1 py-0.2 rounded-md bg-black/25 text-[9.5px] font-extrabold">${posLabel}</span>
-                  <span>${cd.emoji} ${cd.name}</span>
-                  <button type="button" data-move-dir="-1" data-move-idx="${idx}" ${idx === 0 ? 'disabled' : ''} class="w-4 h-4 rounded bg-black/20 hover:bg-black/40 disabled:opacity-30 text-[9px] leading-none flex items-center justify-center" title="Dời lên trước">◀</button>
-                  <button type="button" data-move-dir="1" data-move-idx="${idx}" ${idx === arr.length - 1 ? 'disabled' : ''} class="w-4 h-4 rounded bg-black/20 hover:bg-black/40 disabled:opacity-30 text-[9px] leading-none flex items-center justify-center" title="Dời ra sau">▶</button>
-                  <button type="button" data-rm-kind="deck" data-rm-idx="${idx}" class="w-4 h-4 rounded bg-black/25 hover:bg-rose-600 text-[10px] leading-none flex items-center justify-center" title="Gỡ lá này">×</button>
+        const allFiltered = Object.values(CARD_DEFS).filter(d => {
+          const matchQ = !q || d.name.toLowerCase().includes(q) || (d.vi || '').toLowerCase().includes(q) || String(d.rank) === q;
+          const matchPack = packFilter === 'all' || getCardPackKey(d) === packFilter;
+          return matchQ && matchPack;
+        }).sort((a, b) => a.rank - b.rank || (a.vi || a.name).localeCompare(b.vi || b.name));
+
+        let pickerHTML = '';
+        if (packFilter === 'all' && !q) {
+          const groupOrder = [
+            { key: 'starter', title: 'Khởi đầu', badge: 'bg-slate-200 text-slate-700' },
+            { key: 's1', title: 'Mùa 1', badge: 'bg-[#e9f5fc] text-[#1c6fa0]' },
+            { key: 's2', title: 'Mùa 2', badge: 'bg-[#fdf0e6] text-[#c25b12]' },
+            { key: 'bb', title: 'Big Button', badge: 'bg-rose-100 text-rose-700' },
+            { key: 'homebrew', title: 'Tự chế', badge: 'bg-amber-100 text-amber-800' }
+          ];
+          pickerHTML = groupOrder.map(g => {
+            const items = allFiltered.filter(d => getCardPackKey(d) === g.key);
+            if (!items.length) return '';
+            return `
+              <div class="mb-2.5">
+                <div class="flex items-center gap-1.5 mb-1 sticky top-0 bg-[#faf8f3]/95 backdrop-blur py-0.5 z-10">
+                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${g.badge}">${g.title} (${items.length})</span>
                 </div>
-              `;
-            }).join('')
-          : `<span class="text-[11px] text-slate-400 italic">Trống — bấm lá bài bên dưới để thêm theo thứ tự Ô 1, Ô 2...</span>`;
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${items.map(renderPickerCard).join('')}</div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          pickerHTML = allFiltered.length
+            ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${allFiltered.map(renderPickerCard).join('')}</div>`
+            : `<div class="text-xs text-slate-400 italic text-center py-6">Không tìm thấy nhân vật phù hợp.</div>`;
+        }
+
+        const stageSlotsHTML = Array.from({ length: slotCount }, (_, i) => renderMiniSlotCard(i, `Ô ${i + 1}`, false, is9)).join('');
+        const reserveSlotsHTML = Array.from({ length: reserveCount }, (_, k) => {
+          const idx = slotCount + k;
+          return renderMiniSlotCard(idx, `Rút #${idx + 1}`, true, is9);
+        }).join('');
 
         const renderTrashChips = (arr) => arr.length
           ? arr.map((id, idx) => {
               const cd = CARD_DEFS[id] || CARD_DEFS.bee;
-              return `<button type="button" data-rm-kind="trash" data-rm-idx="${idx}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold text-white shadow-sm hover:opacity-80" style="background:${cd.bg}" title="Bấm để gỡ">${cd.emoji} ${cd.name} ×</button>`;
+              return `<button type="button" data-rm-kind="trash" data-rm-idx="${idx}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold text-white shadow-sm hover:opacity-80" style="background:${cd.bg}" title="Bấm để gỡ">${cd.vi || cd.name} ×</button>`;
             }).join('')
-          : `<span class="text-[11px] text-slate-400 italic">Trống — bấm lá bài bên dưới để thêm vào Thùng rác</span>`;
+          : `<span class="text-[10px] text-slate-400 italic">Kéo thả nhân vật vào đây hoặc bấm tab Thùng rác</span>`;
+
+        const smartHint = selectedSlotIdx !== null
+          ? (testDeckConfig.deckIds[selectedSlotIdx]
+              ? `Đang chọn ${selectedSlotIdx < slotCount ? `Ô ${selectedSlotIdx + 1}` : `Rút #${selectedSlotIdx + 1}`}: chạm ô khác để đổi chỗ hoặc bấm thẻ bên phải để thay.`
+              : `Đang chọn ${selectedSlotIdx < slotCount ? `Ô ${selectedSlotIdx + 1}` : `Rút #${selectedSlotIdx + 1}`}: bấm 1 thẻ bên phải để đặt vào.`)
+          : 'Kéo thẻ từ kho bên phải thả vào từng Ô, hoặc kéo qua lại giữa các Ô để đổi vị trí.';
+
+        const useFullHeight = window.innerWidth >= 768 && !mobileMode;
 
         const html = `
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#faf8f3] border border-[#e4ddd0] rounded-xl px-2.5 py-2">
+          <div class="flex flex-col gap-2 ${useFullHeight ? 'flex-1 min-h-0 overflow-hidden' : ''}">
+            <!-- Top Compact Action & Preset Bar -->
+            <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 bg-[#faf8f3] border border-[#e4ddd0] rounded-xl px-2.5 py-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-test-grid="3x2" class="px-2 py-1 rounded-lg text-[11px] font-bold ${!is9 ? 'bg-[#2b9bd8] text-white shadow-sm' : 'bg-white text-slate-600 border border-[#dfd8c8]'}">3×2</button>
+                <button type="button" data-test-grid="3x3" class="px-2 py-1 rounded-lg text-[11px] font-bold ${is9 ? 'bg-[#2b9bd8] text-white shadow-sm' : 'bg-white text-slate-600 border border-[#dfd8c8]'}">3×3</button>
+                <label class="inline-flex items-center gap-1 text-[11px] font-bold text-purple-900 cursor-pointer select-none ml-1">
+                  <input id="chk-test-preserve-order" type="checkbox" ${testDeckConfig.preserveOrder ? 'checked' : ''} class="w-3.5 h-3.5 accent-purple-600 rounded" />
+                  <span>🔒 Đúng thứ tự</span>
+                </label>
+                <select id="test-preset-select" class="bg-purple-50 border border-purple-200 text-purple-900 rounded-lg px-2 py-1 text-[11px] font-bold cursor-pointer">
+                  <option value="">✨ Bộ bài mẫu nhanh...</option>
+                  ${presets.map((pr, i) => `<option value="${i}">${pr.name}</option>`).join('')}
+                </select>
+              </div>
               <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-extrabold text-slate-700">Bàn chơi:</span>
-                <button type="button" data-test-grid="3x2" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${testDeckConfig.gridMode === '3x2' ? 'bg-[#2b9bd8] text-white shadow-sm' : 'bg-white text-slate-600 border border-[#dfd8c8]'}">3×2 (6 ô)</button>
-                <button type="button" data-test-grid="3x3" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${testDeckConfig.gridMode === '3x3' ? 'bg-[#2b9bd8] text-white shadow-sm' : 'bg-white text-slate-600 border border-[#dfd8c8]'}">3×3 (9 ô)</button>
-              </div>
-              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-900 cursor-pointer select-none">
-                <input id="chk-test-preserve-order" type="checkbox" ${testDeckConfig.preserveOrder ? 'checked' : ''} class="w-4 h-4 accent-purple-600 rounded" />
-                <span>🔒 Chia đúng thứ tự đã xếp (không xáo)</span>
-              </label>
-            </div>
-
-            <div class="flex flex-wrap gap-1.5">
-              ${presets.map((pr, i) => `<button type="button" data-preset="${i}" class="px-2.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-900 text-[11px] font-bold">${pr.name}</button>`).join('')}
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-              <div class="md:col-span-2 p-2.5 rounded-2xl border-2 ${targetTab === 'deck' ? 'border-blue-500 bg-blue-50/40' : 'border-[#e4ddd0] bg-white'}">
-                <div class="flex items-center justify-between mb-1.5">
-                  <button type="button" data-tab="deck" class="text-xs font-extrabold text-blue-800">🃏 Thứ tự chia bài (${testDeckConfig.deckIds.length} lá · bấm ◀ ▶ để đổi vị trí)</button>
-                  <button type="button" id="btn-clear-test-deck" class="text-[10px] font-bold text-rose-600 hover:underline">Xóa hết</button>
-                </div>
-                <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">${renderOrderedDeckChips(testDeckConfig.deckIds)}</div>
-              </div>
-              <div class="p-2.5 rounded-2xl border-2 ${targetTab === 'trash' ? 'border-rose-500 bg-rose-50/40' : 'border-[#e4ddd0] bg-white'}">
-                <div class="flex items-center justify-between mb-1.5">
-                  <button type="button" data-tab="trash" class="text-xs font-extrabold text-rose-700">🗑️ Thùng rác (${testDeckConfig.trashIds.length} lá)</button>
-                  <button type="button" id="btn-clear-test-trash" class="text-[10px] font-bold text-rose-600 hover:underline">Xóa hết</button>
-                </div>
-                <div class="flex flex-wrap gap-1 max-h-28 overflow-y-auto">${renderTrashChips(testDeckConfig.trashIds)}</div>
+                <button type="button" id="btn-load-test-only" class="px-2.5 py-1 rounded-xl bg-white hover:bg-purple-50 text-purple-800 border border-purple-300 font-bold text-xs">📋 Nạp lên bàn</button>
+                <button type="button" id="btn-run-test-deck" class="toon-btn px-3.5 py-1 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-sm">▶ Chia bài & Tính điểm!</button>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <input id="test-deck-search" type="text" value="${searchQ}" placeholder="🔍 Tìm tên nhân vật để thêm vào ${targetTab === 'deck' ? 'Thứ tự chia bài' : 'Thùng rác'}..." class="flex-1 min-w-[180px] bg-white border border-[#dfd8c8] rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800" />
-              <button type="button" id="btn-load-test-only" class="px-3 py-1.5 rounded-xl bg-white hover:bg-purple-50 text-purple-800 border border-purple-300 font-bold text-xs">📋 Nạp lên bàn</button>
-              <button type="button" id="btn-run-test-deck" class="toon-btn px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-sm">▶ Chia bài & Tính điểm ngay!</button>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 max-h-56 overflow-y-auto pr-1">
-              ${defs.map(d => `
-                <button type="button" data-add-card="${d.id}" class="text-left p-1.5 rounded-xl border border-[#e4ddd0] bg-white hover:border-purple-400 hover:bg-purple-50/40 flex items-center gap-1.5 transition">
-                  <div class="w-8 h-8 rounded-full flex items-center justify-center overflow-hidden shrink-0 border border-white shadow-sm" style="background:${d.bg}">
-                    ${customArtMap[d.id] ? `<img src="${customArtMap[d.id]}" class="w-full h-full object-cover" />` : `<span class="text-base">${d.emoji}</span>`}
+            <!-- Main 2-Column Workspace: LEFT = Stage Slots + Reserve + Trash Below | RIGHT = Categorized Card Picker -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 ${useFullHeight ? 'flex-1 min-h-0 overflow-hidden' : ''}">
+              <!-- LEFT COLUMN: Stage Card Frames + Reserve + Trash at Bottom -->
+              <div class="md:col-span-6 flex flex-col gap-2 ${useFullHeight ? 'min-h-0 overflow-hidden' : ''}">
+                <div class="p-2.5 rounded-2xl border-2 flex flex-col ${useFullHeight ? 'flex-1 min-h-0 overflow-y-auto' : ''} ${targetTab === 'deck' ? 'border-blue-500 bg-blue-50/30' : 'border-[#e4ddd0] bg-white'}">
+                  <div class="flex items-center justify-between gap-2 mb-1 shrink-0">
+                    <button type="button" data-tab="deck" class="text-xs font-extrabold text-blue-800">🃏 Khung chia bài (${testDeckConfig.deckIds.length} lá)</button>
+                    <button type="button" id="btn-clear-test-deck" class="text-[10px] font-bold text-rose-600 hover:underline">Xóa hết</button>
                   </div>
-                  <div class="min-w-0">
-                    <div class="text-[10.5px] font-bold text-slate-800 truncate">${d.name}</div>
-                    <div class="text-[9.5px] text-slate-500">H${d.rank} · ${d.baseFame}🪙</div>
+                  <div class="text-[10px] text-slate-500 font-medium mb-1.5 shrink-0">${smartHint}</div>
+                  <div class="grid grid-cols-3 gap-1.5 shrink-0">${stageSlotsHTML}</div>
+                  <div class="mt-2 pt-1.5 border-t border-blue-200/70 shrink-0">
+                    <div class="text-[9.5px] font-extrabold text-slate-500 uppercase tracking-wide mb-1">Chồng rút dự bị (Rắn, Đà điểu, Hà mã...)</div>
+                    <div class="grid grid-cols-4 gap-1.5">${reserveSlotsHTML}</div>
                   </div>
-                </button>
-              `).join('')}
+                </div>
+
+                <!-- TRASH DROPZONE BELOW STAGE -->
+                <div id="test-trash-dropzone" class="shrink-0 p-2 rounded-2xl border-2 ${targetTab === 'trash' ? 'border-rose-500 bg-rose-50/40' : 'border-[#e4ddd0] bg-white'}">
+                  <div class="flex items-center justify-between mb-1">
+                    <button type="button" data-tab="trash" class="text-[11px] font-extrabold text-rose-700">🗑️ Thùng rác (${testDeckConfig.trashIds.length} lá)</button>
+                    <button type="button" id="btn-clear-test-trash" class="text-[10px] font-bold text-rose-600 hover:underline">Xóa hết</button>
+                  </div>
+                  <div class="flex flex-wrap gap-1 max-h-16 overflow-y-auto">${renderTrashChips(testDeckConfig.trashIds)}</div>
+                </div>
+              </div>
+
+              <!-- RIGHT COLUMN: Categorized Card Picker (Drag & Drop source) -->
+              <div class="md:col-span-6 p-2.5 rounded-2xl border border-[#e4ddd0] bg-[#faf8f3] flex flex-col ${useFullHeight ? 'min-h-0 overflow-hidden' : ''}">
+                <div class="shrink-0 space-y-1.5 mb-2">
+                  <div class="flex items-center gap-1.5">
+                    <input id="test-deck-search" type="text" value="${searchQ}" placeholder="🔍 Tìm tên hoặc hạng để kéo thả..." class="flex-1 bg-white border border-[#dfd8c8] rounded-xl px-2.5 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-purple-500" />
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    ${packDefs.map(p => `<button type="button" data-tpack="${p.key}" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold transition ${packFilter === p.key ? 'bg-[#2b9bd8] text-white shadow-sm' : 'bg-white border border-[#e4ddd0] text-slate-600 hover:border-[#2b9bd8]'}">${p.label}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="${useFullHeight ? 'flex-1 min-h-0 overflow-y-auto' : 'max-h-60 overflow-y-auto'} pr-0.5">
+                  ${pickerHTML}
+                </div>
+              </div>
             </div>
           </div>
         `;
         openModal(
-          '🧪 Phòng Test Bộ Bài (Chạy thử ngoài bàn chơi)',
-          'Chọn từng lá theo đúng thứ tự chia bài (Ô 1 → Ô 6/9), dùng ◀ ▶ để sắp xếp rồi bấm chạy để bàn chơi tự lật và tính điểm.',
-          html
+          '🧪 Phòng Test Bộ Bài (Kéo thả trực quan)',
+          'Kéo thả nhân vật từ kho bên phải vào khung Ô bên trái (hoặc Thùng rác ở dưới), kéo qua lại để đổi thứ tự rồi bấm Chạy!',
+          html,
+          '',
+          useFullHeight
         );
+
+        const placeCardAtSlot = (slotIdx, defId) => {
+          while (testDeckConfig.deckIds.length < slotIdx) testDeckConfig.deckIds.push('bee');
+          testDeckConfig.deckIds[slotIdx] = defId;
+          sfx.flip();
+        };
 
         $('test-deck-search')?.addEventListener('input', e => {
           searchQ = e.target.value;
@@ -8014,45 +8456,163 @@
           const inp = $('test-deck-search');
           if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
         });
+        $('test-preset-select')?.addEventListener('change', e => {
+          if (e.target.value === '') return;
+          const pr = presets[Number(e.target.value)];
+          if (pr) {
+            testDeckConfig.deckIds = [...pr.deck];
+            testDeckConfig.trashIds = [...pr.trash];
+            selectedSlotIdx = null;
+            renderModal();
+          }
+        });
         $('chk-test-preserve-order')?.addEventListener('change', e => {
           testDeckConfig.preserveOrder = e.target.checked;
         });
         document.querySelectorAll('[data-test-grid]').forEach(b => b.addEventListener('click', () => {
           testDeckConfig.gridMode = b.dataset.testGrid;
+          selectedSlotIdx = null;
+          renderModal();
+        }));
+        document.querySelectorAll('[data-tpack]').forEach(b => b.addEventListener('click', () => {
+          packFilter = b.dataset.tpack;
           renderModal();
         }));
         $('btn-run-test-deck')?.addEventListener('click', () => launchTestDeckMatch(true));
         $('btn-load-test-only')?.addEventListener('click', () => launchTestDeckMatch(false));
-        $('btn-clear-test-deck')?.addEventListener('click', () => { testDeckConfig.deckIds = []; renderModal(); });
+        $('btn-clear-test-deck')?.addEventListener('click', () => { testDeckConfig.deckIds = []; selectedSlotIdx = null; renderModal(); });
         $('btn-clear-test-trash')?.addEventListener('click', () => { testDeckConfig.trashIds = []; renderModal(); });
         document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { targetTab = b.dataset.tab; renderModal(); }));
-        document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
-          const pr = presets[Number(b.dataset.preset)];
-          testDeckConfig.deckIds = [...pr.deck];
-          testDeckConfig.trashIds = [...pr.trash];
-          renderModal();
-        }));
-        document.querySelectorAll('[data-add-card]').forEach(b => b.addEventListener('click', () => {
-          if (targetTab === 'deck') testDeckConfig.deckIds.push(b.dataset.addCard);
-          else testDeckConfig.trashIds.push(b.dataset.addCard);
-          sfx.flip();
-          renderModal();
-        }));
-        document.querySelectorAll('[data-move-dir]').forEach(b => b.addEventListener('click', () => {
-          const idx = Number(b.dataset.moveIdx);
-          const dir = Number(b.dataset.moveDir);
-          const next = idx + dir;
-          if (next >= 0 && next < testDeckConfig.deckIds.length) {
-            const arr = testDeckConfig.deckIds;
-            [arr[idx], arr[next]] = [arr[next], arr[idx]];
-            sfx.flip();
+
+        // Picker cards: click to place OR drag onto any slot/trash
+        document.querySelectorAll('[data-add-card]').forEach(b => {
+          b.addEventListener('dragstart', e => {
+            dragPayload = { kind: 'picker', defId: b.dataset.addCard };
+            try { e.dataTransfer.setData('text/plain', b.dataset.addCard); } catch (_) {}
+          });
+          b.addEventListener('click', () => {
+            const defId = b.dataset.addCard;
+            if (targetTab === 'trash') {
+              testDeckConfig.trashIds.push(defId);
+              sfx.flip();
+              renderModal();
+              return;
+            }
+            if (selectedSlotIdx !== null) {
+              placeCardAtSlot(selectedSlotIdx, defId);
+              const nextEmpty = selectedSlotIdx + 1;
+              selectedSlotIdx = nextEmpty < slotCount && !testDeckConfig.deckIds[nextEmpty] ? nextEmpty : null;
+            } else {
+              testDeckConfig.deckIds.push(defId);
+              sfx.flip();
+            }
             renderModal();
-          }
-        }));
-        document.querySelectorAll('[data-rm-kind]').forEach(b => b.addEventListener('click', () => {
+          });
+        });
+
+        // Slot cards: Drag-and-drop reorder/replace + Tap-to-Swap
+        document.querySelectorAll('[data-slot-idx]').forEach(slotEl => {
+          const idx = Number(slotEl.dataset.slotIdx);
+          slotEl.addEventListener('dragstart', e => {
+            if (!testDeckConfig.deckIds[idx]) { e.preventDefault(); return; }
+            dragPayload = { kind: 'slot', idx };
+            slotEl.classList.add('is-dragging');
+            try { e.dataTransfer.setData('text/plain', String(idx)); } catch (_) {}
+          });
+          slotEl.addEventListener('dragend', () => {
+            slotEl.classList.remove('is-dragging');
+            document.querySelectorAll('.slot-dragover').forEach(el => el.classList.remove('slot-dragover'));
+          });
+          slotEl.addEventListener('dragover', e => {
+            e.preventDefault();
+            slotEl.classList.add('slot-dragover');
+          });
+          slotEl.addEventListener('dragleave', () => {
+            slotEl.classList.remove('slot-dragover');
+          });
+          slotEl.addEventListener('drop', e => {
+            e.preventDefault();
+            slotEl.classList.remove('slot-dragover');
+            if (!dragPayload) return;
+            if (dragPayload.kind === 'picker' && dragPayload.defId) {
+              placeCardAtSlot(idx, dragPayload.defId);
+              selectedSlotIdx = null;
+              dragPayload = null;
+              renderModal();
+            } else if (dragPayload.kind === 'slot' && dragPayload.idx !== idx) {
+              const fromIdx = dragPayload.idx;
+              const arr = testDeckConfig.deckIds;
+              if (idx < arr.length) {
+                [arr[fromIdx], arr[idx]] = [arr[idx], arr[fromIdx]];
+              } else {
+                const [moved] = arr.splice(fromIdx, 1);
+                arr.push(moved);
+              }
+              sfx.flip();
+              selectedSlotIdx = null;
+              dragPayload = null;
+              renderModal();
+            }
+          });
+          slotEl.addEventListener('click', e => {
+            if (e.target.closest('[data-rm-kind]')) return;
+            targetTab = 'deck';
+            if (selectedSlotIdx === null) {
+              selectedSlotIdx = idx;
+              renderModal();
+            } else if (selectedSlotIdx === idx) {
+              selectedSlotIdx = null;
+              renderModal();
+            } else {
+              const arr = testDeckConfig.deckIds;
+              if (arr[selectedSlotIdx] && arr[idx]) {
+                [arr[selectedSlotIdx], arr[idx]] = [arr[idx], arr[selectedSlotIdx]];
+                sfx.flip();
+                selectedSlotIdx = null;
+              } else if (arr[selectedSlotIdx] && !arr[idx]) {
+                const [moved] = arr.splice(selectedSlotIdx, 1);
+                arr.push(moved);
+                sfx.flip();
+                selectedSlotIdx = null;
+              } else {
+                selectedSlotIdx = idx;
+              }
+              renderModal();
+            }
+          });
+        });
+
+        // Trash Dropzone below Stage
+        const trashZone = $('test-trash-dropzone');
+        if (trashZone) {
+          trashZone.addEventListener('dragover', e => { e.preventDefault(); trashZone.classList.add('ring-2', 'ring-rose-400'); });
+          trashZone.addEventListener('dragleave', () => { trashZone.classList.remove('ring-2', 'ring-rose-400'); });
+          trashZone.addEventListener('drop', e => {
+            e.preventDefault();
+            trashZone.classList.remove('ring-2', 'ring-rose-400');
+            if (!dragPayload) return;
+            if (dragPayload.kind === 'picker' && dragPayload.defId) {
+              testDeckConfig.trashIds.push(dragPayload.defId);
+            } else if (dragPayload.kind === 'slot' && testDeckConfig.deckIds[dragPayload.idx]) {
+              const [moved] = testDeckConfig.deckIds.splice(dragPayload.idx, 1);
+              testDeckConfig.trashIds.push(moved);
+            }
+            sfx.dismiss();
+            dragPayload = null;
+            selectedSlotIdx = null;
+            renderModal();
+          });
+        }
+
+        document.querySelectorAll('[data-rm-kind]').forEach(b => b.addEventListener('click', e => {
+          e.stopPropagation();
           const idx = Number(b.dataset.rmIdx);
-          if (b.dataset.rmKind === 'deck') testDeckConfig.deckIds.splice(idx, 1);
-          else testDeckConfig.trashIds.splice(idx, 1);
+          if (b.dataset.rmKind === 'deck') {
+            testDeckConfig.deckIds.splice(idx, 1);
+            if (selectedSlotIdx === idx) selectedSlotIdx = null;
+          } else {
+            testDeckConfig.trashIds.splice(idx, 1);
+          }
           renderModal();
         }));
       };
@@ -9595,9 +10155,12 @@
       boardEl._demoGen = gen;
 
       const isAlive = () => {
-        if (!boardEl.isConnected || boardEl._demoGen !== gen) return false;
+        if (document.hidden || !boardEl.isConnected || boardEl._demoGen !== gen) return false;
+        const choiceModal = $('choice-modal');
+        if (choiceModal && choiceModal.contains(boardEl) && choiceModal.classList.contains('hidden')) return false;
         const hoverPop = $('card-hover-popover');
         if (hoverPop && hoverPop.contains(boardEl) && !hoverPop.classList.contains('visible')) return false;
+        if (boardEl.offsetParent === null) return false;
         return true;
       };
       // Calm, easy-to-follow pace for guide animations
@@ -12176,23 +12739,23 @@
       const endBtn = $('btn-end-market');
       if (flipBtn && !flipBtn.classList.contains('hidden')) {
         qBtn.disabled = flipBtn.disabled;
-        qBtn.textContent = flipBtn.textContent;
-        qBtn.className = 'flex-[1.35] py-2 px-2.5 rounded-xl bg-[#2b9bd8] hover:bg-[#228ac4] text-white font-cartoon text-sm shadow-sm truncate';
+        qBtn.textContent = flipBtn.textContent.trim();
+        qBtn.className = 'flex-[1.65] py-2 px-2 rounded-xl bg-[#2b9bd8] hover:bg-[#228ac4] text-white font-cartoon text-[13px] shadow-sm whitespace-nowrap';
         qBtn.dataset.action = 'flip';
       } else if (endBtn && !endBtn.classList.contains('hidden')) {
         qBtn.disabled = false;
-        qBtn.textContent = '⏭️ Xong lượt';
-        qBtn.className = 'flex-[1.35] py-2 px-2.5 rounded-xl bg-[#e87d2e] hover:bg-[#d86d1f] text-white font-cartoon text-sm shadow-sm truncate';
+        qBtn.textContent = 'Xong lượt';
+        qBtn.className = 'flex-[1.65] py-2 px-2 rounded-xl bg-[#e87d2e] hover:bg-[#d86d1f] text-white font-cartoon text-[13px] shadow-sm whitespace-nowrap';
         qBtn.dataset.action = 'end';
       } else if (state.phase === 'GAME_OVER') {
         qBtn.disabled = false;
-        qBtn.textContent = '⚙️ Ván mới';
-        qBtn.className = 'flex-[1.35] py-2 px-2.5 rounded-xl bg-emerald-500 text-white font-cartoon text-sm shadow-sm truncate';
+        qBtn.textContent = 'Ván mới';
+        qBtn.className = 'flex-[1.65] py-2 px-2 rounded-xl bg-emerald-500 text-white font-cartoon text-[13px] shadow-sm whitespace-nowrap';
         qBtn.dataset.action = 'new';
       } else {
         qBtn.disabled = true;
-        qBtn.textContent = '⏳ Chờ lượt...';
-        qBtn.className = 'flex-[1.35] py-2 px-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs truncate';
+        qBtn.textContent = 'Chờ lượt...';
+        qBtn.className = 'flex-[1.65] py-2 px-2 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs whitespace-nowrap';
         qBtn.dataset.action = 'none';
       }
     }
@@ -12202,9 +12765,15 @@
       document.body.classList.toggle('mobile-mode', mobileMode);
       const toggleBtn = $('btn-mobile-mode');
       if (toggleBtn) toggleBtn.textContent = mobileMode ? 'Bản Máy tính' : 'Bản Điện thoại';
+      if (state && $('goal-pill')) {
+        $('goal-pill').textContent = mobileMode ? `Mốc ${state.config.targetFame}🪙` : `Mốc Lật Cuối: ${state.config.targetFame}🪙`;
+      }
       applyMobileTabVisibility();
       syncMobileQuickActionBtn();
-      if (typeof fitBoardToViewport === 'function') requestAnimationFrame(fitBoardToViewport);
+      if (typeof fitBoardToViewport === 'function') {
+        fitBoardToViewport();
+        requestAnimationFrame(fitBoardToViewport);
+      }
       if (savePref) {
         try { localStorage.setItem('fliptoons_mobile_mode', mobileMode ? '1' : '0'); } catch (e) {}
       }
@@ -12265,9 +12834,29 @@
     function fitBoardToViewport() {
       const stageVp = $('stage-grid-viewport');
       const stageInner = $('stage-scale-inner');
-      const mktVp = $('market-viewport');
       const mktRow = $('market-row');
-      const isDesktop = window.innerWidth >= 1024 && !document.body.classList.contains('mobile-mode');
+      const isMobileLayout = document.body.classList.contains('mobile-mode');
+      const isDesktop = window.innerWidth >= 1024 && !isMobileLayout;
+      if (isMobileLayout) {
+        if (mktRow) mktRow.style.removeProperty('--mkt-card-w');
+        if (stageVp && stageInner) {
+          stageInner.style.transform = 'none';
+          stageVp.style.height = 'auto';
+          const availW = stageVp.clientWidth;
+          const natW = stageInner.offsetWidth || 560;
+          const natH = stageInner.offsetHeight;
+          if (availW > 60 && natW > 0 && natH > 0) {
+            const s = Math.min(1, availW / natW);
+            const scaledW = natW * s;
+            const offsetX = Math.max(0, (availW - scaledW) / 2);
+            stageInner.style.transform = `translateX(${offsetX.toFixed(1)}px) scale(${s.toFixed(4)})`;
+            stageVp.style.height = `${Math.ceil(natH * s) + 10}px`;
+          }
+        }
+        fitModalCardGrid();
+        return;
+      }
+      if (stageVp) stageVp.style.height = '';
       if (!isDesktop) {
         if (stageInner) stageInner.style.transform = '';
         if (mktRow) mktRow.style.removeProperty('--mkt-card-w');
@@ -12392,6 +12981,7 @@
     // Keep stage clean on load (Tập chơi button is prominently available in the top bar)
   })();
   </script>
+  <div id="card-hover-backdrop" aria-hidden="true"></div>
   <div id="card-hover-popover" aria-hidden="true"></div>
 </body>
 </html>

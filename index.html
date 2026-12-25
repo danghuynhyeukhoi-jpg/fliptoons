@@ -1207,6 +1207,39 @@
       transform: scale(0.84) !important;
       pointer-events: none !important;
     }
+    /* Guided Tutorial & Practice Mode Spotlight */
+    @keyframes tutSpotlightPulse {
+      0%, 100% { box-shadow: 0 0 0 3px #f59e0b, 0 0 0 8px rgba(251, 191, 36, 0.35), 0 8px 20px rgba(245, 158, 11, 0.35); }
+      50% { box-shadow: 0 0 0 4px #d97706, 0 0 0 13px rgba(251, 191, 36, 0.15), 0 10px 26px rgba(245, 158, 11, 0.55); }
+    }
+    .tut-spotlight-target {
+      position: relative !important;
+      z-index: 35 !important;
+      animation: tutSpotlightPulse 1.15s ease-in-out infinite !important;
+      border-radius: 12px;
+    }
+    @keyframes tutPointerBounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -6px); }
+    }
+    .tut-pointer-badge {
+      position: absolute;
+      left: 50%;
+      top: -30px;
+      transform: translateX(-50%);
+      z-index: 60;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.45);
+      pointer-events: none;
+      animation: tutPointerBounce 0.9s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-300 selection:text-slate-900">
@@ -1259,6 +1292,7 @@
           </button>
           <button id="btn-card-guide" class="toon-btn px-2.5 py-1.5 rounded-lg bg-[#e9f5fc] hover:bg-[#d7edf9] text-[#186492] text-xs font-bold">📚 Từ điển Thẻ</button>
           <button id="btn-art-studio" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold">🎨 Ảnh nhân vật</button>
+          <button id="btn-guided-tutorial" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs" title="Hướng dẫn thao tác từng bước và chơi thử cho người mới">🎓 Tập chơi</button>
           <button id="btn-test-deck" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-300 font-bold text-xs">🧪 Test bộ bài</button>
           <button id="btn-records" type="button" class="toon-btn px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold" title="Kỷ lục cá nhân & Hướng dẫn nhanh 1 phút">🏆 Kỷ lục</button>
           <button id="btn-rules" class="toon-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f8f6f0] text-slate-700 text-xs font-semibold">📖 Luật & Thẻ</button>
@@ -1347,12 +1381,35 @@
             <button id="btn-test-exit" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold">🚪 Thoát Test</button>
           </div>
         </div>
-        <div id="tutorial-banner" class="hidden flex flex-wrap items-center justify-between gap-2 bg-amber-50 border-2 border-amber-400 rounded-xl px-3 py-2 text-xs text-amber-950 shadow-sm">
+        <div id="first-time-welcome-bar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border-2 border-emerald-300 rounded-xl px-3 py-2 text-xs text-emerald-950 shadow-sm">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]" id="tutorial-step-tag">Bước 1/3</span>
-            <span id="tutorial-step-text" class="font-bold">Bấm nút "🎲 Lật bài!" để lật 6 nhân vật lên sân khấu.</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px]">👋 NGƯỜI MỚI</span>
+            <span class="font-bold">Lần đầu chơi FlipToons? Thử ngay chế độ <b>Hướng dẫn thao tác & Chơi thử</b> (1 phút, có bàn tập riêng)!</span>
           </div>
-          <button id="btn-close-tutorial" type="button" class="px-2 py-0.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900">Đóng hướng dẫn</button>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-welcome-start-tut" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm">🎓 Bắt đầu tập chơi</button>
+            <button id="btn-welcome-dismiss" type="button" class="px-2 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-[11px] font-bold text-emerald-900">✕ Đã biết luật</button>
+          </div>
+        </div>
+
+        <div id="tutorial-banner" class="hidden flex flex-col gap-2 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-amber-950 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10.5px]" id="tutorial-step-tag">Bước 1/6</span>
+              <div id="tutorial-dots" class="flex items-center gap-1"></div>
+              <span id="tutorial-step-title" class="font-extrabold text-amber-950 text-xs">Lật bài lên sân khấu</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-tut-next" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm">✅ Tiếp tục →</button>
+              <button id="btn-tut-focus" type="button" class="px-2 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900">📍 Chỉ vị trí</button>
+              <button id="btn-tut-restart" type="button" class="px-2 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900">🔄 Tập lại</button>
+              <button id="btn-close-tutorial" type="button" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-[11px] font-bold text-slate-800">🚪 Thoát</button>
+            </div>
+          </div>
+          <div class="space-y-0.5">
+            <div id="tutorial-step-text" class="font-bold text-slate-800 leading-snug">Bấm nút "🎲 Lật bài!" để lật 6 nhân vật lên sân khấu.</div>
+            <div id="tutorial-step-tip" class="text-[11px] text-amber-900/85 font-semibold"></div>
+          </div>
         </div>
 
         <!-- Live Flip Prediction Bar (Cược vui khi xem người khác lật) -->
@@ -1627,10 +1684,10 @@
           <div>
             <label for="select-pack" class="block text-xs font-bold uppercase text-slate-500 mb-1">Gói nhân vật</label>
             <select id="select-pack" class="w-full bg-white border border-[#dfd8c8] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-800">
-              <option value="s1">Mùa 1 Chuẩn</option>
+              <option value="s1" selected>Mùa 1 Chuẩn (Mặc định)</option>
               <option value="s2">Mùa 2 Độc lập</option>
               <option value="combined">Gộp Mùa 1 + Mùa 2</option>
-              <option value="all" selected>Gộp M1 + M2 (Mặc định có Tự chế)</option>
+              <option value="all">Gộp M1 + M2 (Có Tự chế)</option>
               <option value="homebrew_only">Chỉ Lá bài Tự chế</option>
             </select>
           </div>
@@ -1649,7 +1706,7 @@
         <div id="homebrew-filter-box" class="bg-[#faf8f3] border border-[#e4ddd0] rounded-2xl p-3">
           <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
             <label class="flex items-center gap-1.5 cursor-pointer">
-              <input id="chk-include-homebrew" type="checkbox" checked class="w-4 h-4 accent-[#e87d2e]" />
+              <input id="chk-include-homebrew" type="checkbox" class="w-4 h-4 accent-[#e87d2e]" />
               <span id="homebrew-filter-title" class="text-[11px] font-bold uppercase text-[#1c6fa0]">🛠️ Trộn thêm lá tự chế (Độc lập)</span>
             </label>
             <div class="flex items-center gap-1">
@@ -2302,24 +2359,188 @@
       savePersonalRecords(rec);
     }
 
-    // Interactive 1-Minute Tutorial State
-    let tutorialStep = 0; // 0 = off, 1 = flip, 2 = market, 3 = end turn
+    // Interactive Guided Tutorial & Practice Mode for First-Time Players
+    let isTutorialMode = false;
+    let tutorialStep = 0; // 0 = off, 1 = flip, 2 = read score, 3 = hire market, 4 = dismiss weak card, 5 = end turn, 6 = free practice to 20🪙
+    let lastTutorialSpotlightEl = null;
+
+    function clearTutorialSpotlight() {
+      document.querySelectorAll('.tut-spotlight-target').forEach(el => el.classList.remove('tut-spotlight-target'));
+      document.querySelectorAll('.tut-pointer-badge').forEach(el => el.remove());
+      lastTutorialSpotlightEl = null;
+    }
+
+    function applyTutorialSpotlight(el, pointerText = '👇 Bấm vào đây!') {
+      clearTutorialSpotlight();
+      if (!el || el.classList.contains('hidden')) return;
+      el.classList.add('tut-spotlight-target');
+      const badge = document.createElement('div');
+      badge.className = 'tut-pointer-badge';
+      badge.textContent = pointerText;
+      el.appendChild(badge);
+      lastTutorialSpotlightEl = el;
+    }
+
+    function markOnboardingSeen() {
+      try { localStorage.setItem('fliptoons_seen_onboarding_v1', '1'); } catch {}
+      $('first-time-welcome-bar')?.classList.add('hidden');
+    }
+
+    function startGuidedTutorialMatch() {
+      markOnboardingSeen();
+      if (onlineState.connected) disconnectOnline(true);
+      clearMarketTimer();
+      isTestMode = false;
+      $('test-mode-banner')?.classList.add('hidden');
+      isTutorialMode = true;
+      tutorialStep = 1;
+      dismissMode = false;
+      state = createInitialState({
+        gridMode: '3x2',
+        humanCount: 1,
+        botCount: 1,
+        targetFame: 20,
+        marketSize: 5,
+        maxDeckSize: 0,
+        actionsPerTurn: 2,
+        pack: 's1',
+        includeHomebrew: false,
+        starterPack: 's1',
+        bigButton: true,
+        turnTimerSec: 0
+      });
+      const p0 = state.players[0];
+      p0.name = 'Bạn (Tập chơi)';
+      p0.deck = ['caterpillar', 'sheep', 'bee', 'snail', 'dragonfly', 'caterpillar'].map(id => makeInstance(id, 0));
+      if (state.players[1]) state.players[1].name = '🤖 Bot Tập sự';
+      const curatedMarketIds = ['camel', 'cat', 'ostrich', 'goat', 'bull'];
+      state.market = curatedMarketIds.map(id => makeInstance(id, null));
+      viewedPlayerIdx = 0;
+      closeModal();
+      renderAll();
+      addLog('🎓 <b>Chế độ Hướng dẫn & Chơi thử (Mùa 1):</b> Bàn tập 3×2 (mốc <b>20🪙</b>) đã sẵn sàng! Làm theo từng bước ở thanh hướng dẫn màu vàng nhé.', 'sky');
+      showToast('🎓 Chào mừng bạn! Làm theo mũi tên vàng để chơi thử ván đầu tiên.');
+    }
+
+    function exitGuidedTutorial(startFreshGame = false) {
+      isTutorialMode = false;
+      tutorialStep = 0;
+      clearTutorialSpotlight();
+      $('tutorial-banner')?.classList.add('hidden');
+      if (startFreshGame) {
+        $('btn-new-game')?.click();
+      }
+    }
+
     function updateTutorialUI() {
       const box = $('tutorial-banner');
       if (!box) return;
-      if (!tutorialStep) { box.classList.add('hidden'); return; }
+      if (!tutorialStep) {
+        box.classList.add('hidden');
+        clearTutorialSpotlight();
+        return;
+      }
       box.classList.remove('hidden');
       const tag = $('tutorial-step-tag');
+      const titleEl = $('tutorial-step-title');
       const txt = $('tutorial-step-text');
+      const tip = $('tutorial-step-tip');
+      const dotsEl = $('tutorial-dots');
+      const nextBtn = $('btn-tut-next');
+
+      if (dotsEl) {
+        dotsEl.innerHTML = [1, 2, 3, 4, 5, 6].map(n =>
+          `<span class="w-2 h-2 rounded-full ${n < tutorialStep ? 'bg-emerald-500' : (n === tutorialStep ? 'bg-amber-500 ring-2 ring-amber-300' : 'bg-amber-200')}"></span>`
+        ).join('');
+      }
+
+      if (state && state.phase === 'GAME_OVER' && isTutorialMode) {
+        clearTutorialSpotlight();
+        const youWon = state.winnerIds.includes(0);
+        tag.textContent = 'Hoàn thành!';
+        if (titleEl) titleEl.textContent = youWon ? '🏆 Chúc mừng! Bạn đã thắng ván tập đầu tiên!' : '🎉 Hoàn thành ván chơi thử!';
+        txt.textContent = 'Bạn đã nắm trọn cách chơi FlipToons: Lật bài → Thuê nhân vật mạnh → Loại bỏ lá yếu 0🪙 → Chạm mốc điểm để thắng!';
+        if (tip) tip.textContent = 'Mẹo: Bấm "Ván mới" để đấu 3–4 người hoặc mở "📚 Từ điển Thẻ" để xem hoạt họa kỹ năng từng nhân vật.';
+        if (nextBtn) {
+          nextBtn.textContent = '🎮 Vào chơi ván thật!';
+          nextBtn.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const p0 = state ? state.players[0] : null;
+      const budget = p0 ? Math.max(0, p0.fame - p0.fameSpent) : 0;
+      if (nextBtn) nextBtn.classList.add('hidden');
+
       if (tutorialStep === 1) {
-        tag.textContent = 'Bước 1/3';
-        txt.textContent = 'Bấm nút "🎲 Lật bài!" bên phải để lật 6 nhân vật lên sân khấu và xem điểm tự động cộng!';
+        tag.textContent = 'Bước 1/6';
+        if (titleEl) titleEl.textContent = '🎲 Lật bài lên sân khấu';
+        txt.textContent = 'Bấm nút "🎲 Lật bài!" để tự động chia 6 nhân vật từ bộ bài vào sân khấu 3×2 và tính điểm Danh tiếng (🪙).';
+        if (tip) tip.textContent = '💡 Mẹo: Khi chia xong, game sẽ tự kích hoạt hiệu ứng từng lá (như Cừu bông ở cột giữa ăn +5🪙!).';
+        if (state && state.phase === 'READY_TO_FLIP') applyTutorialSpotlight($('btn-start-flip'), '👇 Bấm Lật bài!');
+        else clearTutorialSpotlight();
       } else if (tutorialStep === 2) {
-        tag.textContent = 'Bước 2/3';
-        txt.textContent = 'Rất tốt! Giờ hãy bấm vào 1 thẻ trên Thị trường để mua (hoặc bấm Loại bỏ để dọn lá 0🪙).';
+        tag.textContent = 'Bước 2/6';
+        if (titleEl) titleEl.textContent = '⭐ Đọc điểm & Ngân sách mua sắm';
+        txt.textContent = `Tuyệt lắm! Vòng này bạn vừa kiếm được ${p0 ? p0.fame : 0}🪙. Số 🪙 này vừa là điểm đua tới mốc 20🪙, vừa là tiền để mua sắm ngay bây giờ!`;
+        if (tip) tip.textContent = '💡 Mỗi vòng bạn có 2 hành động ở Pha Thị trường (Thuê bài mới hoặc Loại bỏ lá yếu).';
+        if (nextBtn) { nextBtn.textContent = '✅ Hiểu rồi, đi mua bài →'; nextBtn.classList.remove('hidden'); }
+        applyTutorialSpotlight($('player-fame'), '⭐ Điểm & Tiền của bạn');
       } else if (tutorialStep === 3) {
-        tag.textContent = 'Bước 3/3';
-        txt.textContent = 'Tuyệt vời! Bấm "⏭️ Xong lượt" để qua vòng mới. Ai chạm mốc 30🪙 trước sẽ mở Lượt Lật Cuối!';
+        tag.textContent = 'Bước 3/6';
+        if (titleEl) titleEl.textContent = '🛒 Thuê nhân vật mới trên Thị trường';
+        txt.textContent = `Bạn đang có ${budget}🪙. Hãy bấm vào 1 thẻ có giá màu cam đang sáng trên "Thị trường Nhân vật" phía trên để thuê về bộ bài!`;
+        if (tip) tip.textContent = '💡 Rê chuột vào bất kỳ thẻ nào để xem minh họa hoạt họa cách tính điểm của nó trước khi mua.';
+        const affordableCard = document.querySelector('#market-row .toon-card.selectable');
+        if (affordableCard) applyTutorialSpotlight(affordableCard, '👇 Bấm thuê lá này!');
+        else { clearTutorialSpotlight(); if (nextBtn) { nextBtn.textContent = '⏭️ Sang bước tiếp'; nextBtn.classList.remove('hidden'); } }
+      } else if (tutorialStep === 4) {
+        tag.textContent = 'Bước 4/6';
+        if (titleEl) titleEl.textContent = '🗑️ Loại bỏ lá yếu 0🪙 (Dọn bộ bài)';
+        if (p0 && p0.actionsLeft > 0 && budget >= 3) {
+          if (!dismissMode) {
+            txt.textContent = 'Bộ bài có lá Sâu bướm 0🪙 làm giảm điểm vòng sau. Bấm nút đỏ "🗑️ Loại bỏ" để chọn xóa 1 lá Sâu bướm (chỉ tốn 3🪙)!';
+            if (tip) tip.textContent = '💡 Loại bỏ lá 0🪙 giúp các lá mạnh của bạn xuất hiện thường xuyên hơn ở các vòng sau.';
+            applyTutorialSpotlight($('btn-dismiss-mode'), '👇 Bấm bật Loại bỏ!');
+          } else {
+            txt.textContent = 'Đang bật chế độ Loại bỏ! Giờ hãy bấm trực tiếp vào lá Sâu bướm (0🪙) đang viền đỏ trên sân khấu của bạn để xóa vĩnh viễn.';
+            if (tip) tip.textContent = '💡 Muốn hủy chọn? Bấm lại nút "❌ Hủy chọn loại bỏ".';
+            const weakTarget = Array.from(document.querySelectorAll('#player-grid .toon-card.dismiss-target')).find(c => {
+              const uid = c.dataset.uid;
+              const loc = p0 ? findCardLocation(p0.grid, uid) : null;
+              return loc && loc.stack[loc.idx].defId === 'caterpillar';
+            }) || document.querySelector('#player-grid .toon-card.dismiss-target');
+            if (weakTarget) applyTutorialSpotlight(weakTarget, '👇 Bấm xóa lá 0🪙 này!');
+          }
+          if (nextBtn) { nextBtn.textContent = '⏭️ Bỏ qua bước này'; nextBtn.classList.remove('hidden'); }
+        } else {
+          txt.textContent = 'Bạn đã dùng hết hành động hoặc tiền vòng này rồi — rất chuẩn! Hãy chuyển sang bước tiếp theo.';
+          if (tip) tip.textContent = '💡 Ở các vòng sau, nhớ dùng nút "🗑️ Loại bỏ" để dọn bớt lá Sâu bướm 0🪙 nhé!';
+          clearTutorialSpotlight();
+          if (nextBtn) { nextBtn.textContent = '⏭️ Bước tiếp theo →'; nextBtn.classList.remove('hidden'); }
+        }
+      } else if (tutorialStep === 5) {
+        tag.textContent = 'Bước 5/6';
+        if (titleEl) titleEl.textContent = '⏭️ Kết thúc lượt & Sang vòng mới';
+        if (state && state.phase === 'MARKET_TURN' && state.activeMarketIdx === 0) {
+          txt.textContent = 'Bấm "⏭️ Xong lượt" để Bot Tập sự mua sắm và chuyển sang Vòng 2!';
+          if (tip) tip.textContent = '💡 Nếu bạn dùng hết 2 hành động, lượt cũng sẽ tự động kết thúc.';
+          applyTutorialSpotlight($('btn-end-market'), '👇 Bấm Xong lượt!');
+        } else {
+          txt.textContent = 'Đang chuyển sang Vòng 2... Chuẩn bị lật bộ bài mới đã nâng cấp của bạn!';
+          if (tip) tip.textContent = '';
+          clearTutorialSpotlight();
+        }
+      } else if (tutorialStep === 6) {
+        tag.textContent = 'Bước 6/6';
+        if (titleEl) titleEl.textContent = '🔥 Tự do chơi thử tới chiến thắng (Mốc 20🪙)!';
+        txt.textContent = 'Bạn đã nắm hết thao tác! Giờ hãy tự lật bài, mua sắm và thử vượt mốc 20🪙 trước Bot Tập sự để mở Lượt Lật Cuối nhé!';
+        if (tip) tip.textContent = '💡 Bí kíp: Nếu vòng nào lật bài xui quá, bạn có thể bấm nút tròn đỏ "LẬT LẠI" (dùng 1 lần) để xáo lật lại cả bàn!';
+        if (state && (state.phase === 'READY_TO_FLIP' || state.phase === 'FINAL_FLIP')) {
+          applyTutorialSpotlight($('btn-start-flip'), '🎲 Lật tiếp Vòng ' + state.round + '!');
+        } else {
+          clearTutorialSpotlight();
+        }
       }
     }
 
@@ -3372,7 +3593,7 @@
     function resolvePlayerFlip(state, player) {
       const events = [];
       player.grid = createEmptyGrid(state.config.rows, state.config.cols);
-      if (!(isTestMode && player.id === 0 && testDeckConfig.preserveOrder)) {
+      if (!(isTestMode && player.id === 0 && testDeckConfig.preserveOrder) && !(isTutorialMode && player.id === 0 && state.round === 1)) {
         player.deck = seededShuffle(player.deck, state.rng);
       }
       for (const c of player.deck) {
@@ -4409,6 +4630,7 @@
       renderSidebarFameTracker(vp);
       renderLogs();
       if (typeof syncMobileQuickActionBtn === 'function') syncMobileQuickActionBtn();
+      if (tutorialStep > 0 && !isAnimating) updateTutorialUI();
       if (onlineState.connected && onlineState.role === 'host' && !applyingRemoteSync && !isAnimating) {
         broadcastOnlineState();
       }
@@ -4478,14 +4700,12 @@
       pop.style.left = `${Math.round(left)}px`;
       pop.style.top = `${Math.round(top)}px`;
 
-      // Auto-play and gently loop the board animation while hovered!
-      if (cardHoverAnimLoop) clearInterval(cardHoverAnimLoop);
-      const triggerPopAnim = () => {
+      // Auto-play smoothly at calm pace, pause after finishing, then gently replay while hovered!
+      if (cardHoverAnimLoop) { clearInterval(cardHoverAnimLoop); cardHoverAnimLoop = null; }
+      setTimeout(() => {
         const b = pop.querySelector('[data-hover-demo-board]');
-        if (b && pop.classList.contains('visible')) playDemoBoardAnim(b, d.id);
-      };
-      setTimeout(triggerPopAnim, 120);
-      cardHoverAnimLoop = setInterval(triggerPopAnim, 2300);
+        if (b && pop.classList.contains('visible')) playDemoBoardAnim(b, d.id, true);
+      }, 160);
     }
     function attachCardLongHover(el, card, scoreInfo) {
       if (!el || !card) return;
@@ -5802,7 +6022,7 @@
       const def = CARD_DEFS[hired.defId];
       sfx.hire();
 
-      if (tutorialStep === 2) { tutorialStep = 3; updateTutorialUI(); }
+      if (tutorialStep === 2 || tutorialStep === 3) { tutorialStep = 4; updateTutorialUI(); }
       // Special ON_HIRE triggers
       if (def.id === 'pig' || def.id === 'bomber') {
         if (p0.stats) p0.stats.pigsBombsSent += 1;
@@ -5908,7 +6128,7 @@
 
       player.dismissed.push(removed);
       if (player.stats) player.stats.totalDismissed += 1;
-      if (tutorialStep === 2) { tutorialStep = 3; updateTutorialUI(); }
+      if (tutorialStep === 4) { tutorialStep = 5; updateTutorialUI(); }
       if (def.id === 'crow' && player.isBot && state.market.length > 0) {
         // Bot takes highest-rank non-pig card from Market for free
         let bestI = 0;
@@ -5929,10 +6149,10 @@
 
     async function finishCurrentMarketTurn() {
       clearMarketTimer();
-      if (tutorialStep === 3) {
-        tutorialStep = 0;
+      if (tutorialStep >= 2 && tutorialStep <= 5) {
+        tutorialStep = 6;
         updateTutorialUI();
-        showToast('🎓 Hoàn thành hướng dẫn 1 phút! Chúc bạn chơi vui vẻ!');
+        showToast('🎓 Tuyệt vời! Bạn đã nắm hết thao tác — hãy tự chơi nốt ván tập tới 20🪙 nhé!');
       }
       dismissMode = false;
       refillMarket(state);
@@ -6690,10 +6910,45 @@
     if ($('btn-predict-high')) $('btn-predict-high').addEventListener('click', () => castPrediction('high'));
     if ($('btn-predict-low')) $('btn-predict-low').addEventListener('click', () => castPrediction('low'));
 
+    if ($('btn-guided-tutorial')) {
+      $('btn-guided-tutorial').addEventListener('click', startGuidedTutorialMatch);
+    }
+    if ($('btn-welcome-start-tut')) {
+      $('btn-welcome-start-tut').addEventListener('click', startGuidedTutorialMatch);
+    }
+    if ($('btn-welcome-dismiss')) {
+      $('btn-welcome-dismiss').addEventListener('click', markOnboardingSeen);
+    }
+    if ($('btn-tut-restart')) {
+      $('btn-tut-restart').addEventListener('click', startGuidedTutorialMatch);
+    }
+    if ($('btn-tut-focus')) {
+      $('btn-tut-focus').addEventListener('click', () => {
+        updateTutorialUI();
+        if (lastTutorialSpotlightEl) {
+          lastTutorialSpotlightEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          sfx.flip();
+        }
+      });
+    }
+    if ($('btn-tut-next')) {
+      $('btn-tut-next').addEventListener('click', () => {
+        if (state && state.phase === 'GAME_OVER' && isTutorialMode) {
+          exitGuidedTutorial(true);
+          return;
+        }
+        if (tutorialStep === 2) tutorialStep = 3;
+        else if (tutorialStep === 3) tutorialStep = 4;
+        else if (tutorialStep === 4) tutorialStep = 5;
+        else if (tutorialStep === 5) tutorialStep = 6;
+        updateTutorialUI();
+        sfx.flip();
+      });
+    }
     if ($('btn-close-tutorial')) {
       $('btn-close-tutorial').addEventListener('click', () => {
-        tutorialStep = 0;
-        updateTutorialUI();
+        exitGuidedTutorial(false);
+        showToast('Đã tắt thanh hướng dẫn. Bạn có thể bấm "🎓 Tập chơi" bất cứ lúc nào!');
       });
     }
 
@@ -6978,12 +7233,7 @@
         );
         if ($('btn-close-rec-ok')) $('btn-close-rec-ok').addEventListener('click', closeModal);
         if ($('btn-start-tutorial')) {
-          $('btn-start-tutorial').addEventListener('click', () => {
-            closeModal();
-            tutorialStep = state && state.phase === 'MARKET_TURN' ? 2 : 1;
-            updateTutorialUI();
-            showToast('🎓 Đã bật hướng dẫn 1 phút ngay trên sân khấu!');
-          });
+          $('btn-start-tutorial').addEventListener('click', startGuidedTutorialMatch);
         }
       });
     }
@@ -8467,7 +8717,7 @@
       };
 
 
-    function playDemoBoardAnim(boardEl, defId) {
+    function playDemoBoardAnim(boardEl, defId, autoLoop = false) {
       if (!boardEl || !defId) return;
       const gen = (boardEl._demoGen || 0) + 1;
       boardEl._demoGen = gen;
@@ -8478,7 +8728,10 @@
         if (hoverPop && hoverPop.contains(boardEl) && !hoverPop.classList.contains('visible')) return false;
         return true;
       };
-      const wait = (ms) => new Promise(res => setTimeout(res, ms));
+      // Calm, easy-to-follow pace for guide animations
+      const DEMO_PACE = 1.42;
+      const wait = (ms) => new Promise(res => setTimeout(res, Math.round(ms * DEMO_PACE)));
+      const waitRaw = (ms) => new Promise(res => setTimeout(res, ms));
 
       const mainGrid = boardEl.querySelector('#guide-demo-grid, [data-hover-demo-grid]');
       const slots = mainGrid ? Array.from(mainGrid.querySelectorAll(':scope > .demo-slot')) : Array.from(boardEl.querySelectorAll('.demo-slot'));
@@ -9369,7 +9622,11 @@
           popScore(focusEl, 0);
           sfx.flip();
         }
-      })();
+      })().then(async () => {
+        if (!autoLoop || !isAlive()) return;
+        await waitRaw(2600);
+        if (isAlive()) playDemoBoardAnim(boardEl, defId, true);
+      });
     }
 
     function openCardGuideModal(initialFocusId = null) {
@@ -9476,7 +9733,7 @@
       );
 
       const playGuideDemoAnim = (defId) => {
-        playDemoBoardAnim($('guide-demo-board'), defId);
+        playDemoBoardAnim($('guide-demo-board'), defId, true);
       };
 
       const bindCaseTabs = () => {
@@ -9562,8 +9819,9 @@
         marketSize: 7,
         maxDeckSize: 0,
         actionsPerTurn: 2,
-        pack: 'all',
-        starterPack: 'auto',
+        pack: 's1',
+        includeHomebrew: false,
+        starterPack: 's1',
         bigButton: true
       }
     };
@@ -11117,10 +11375,15 @@
       if (window.innerWidth <= 640) setMobileMode(true, false);
     }
 
-    // Auto-start a ready-to-play 3x2 match on load
-    state = createInitialState({ gridMode: '3x2', botCount: 2, pack: 'all', bigButton: true });
-    addLog('🎬 Chào mừng tới FlipToons! Bấm "🎲 Lật bài!" để bắt đầu hoặc "⚙️ Ván mới" để đổi sang lưới 3×3 (9 lá) / Solo.', 'amber');
+    // Auto-start a ready-to-play 3x2 Season 1 (no homebrew) match on load
+    state = createInitialState({ gridMode: '3x2', botCount: 2, pack: 's1', includeHomebrew: false, starterPack: 's1', bigButton: true });
+    addLog('🎬 Chào mừng tới FlipToons (Mùa 1 Chuẩn)! Bấm "🎲 Lật bài!" để bắt đầu hoặc "🎓 Tập chơi" nếu bạn chơi lần đầu.', 'amber');
     renderAll();
+    try {
+      if (!localStorage.getItem('fliptoons_seen_onboarding_v1')) {
+        $('first-time-welcome-bar')?.classList.remove('hidden');
+      }
+    } catch {}
   })();
   </script>
   <div id="card-hover-popover" aria-hidden="true"></div>
